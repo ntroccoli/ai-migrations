@@ -81,8 +81,10 @@ Field rules (all checked):
   partnership with the tool's vendor; `user-of-tool`; `independent` (no stake in the work or
   the tools). A company whose non-AI product the case used, and which promotes that product in
   the source as part of an AI workflow, counts as `seller-of-tool` too (LaunchDarkly's flag
-  platform, promoted as the control layer of its agents' work). A seller's case weighs less; its
-  Source section says what is sold.
+  platform, promoted as the control layer of its agents' work), when it promotes it as the way to
+  do the work, not as one option among any (monday.com's board, with any database or spreadsheet
+  said to do, stays `user-of-tool`); the Source section says which test the case met. A seller's
+  case weighs less; its Source section says what is sold.
 - `evidence`: how far a reader can check the claims. `independent-data` (someone outside the
   company measured it), `shown-in-source` (the source shows the data, logs, benchmark or method
   behind its numbers), `assertion-only` (numbers are stated, not shown).
@@ -149,4 +151,6 @@ words are not checked. The full rule is in the comment above `checkUnits` in
 Own words, checked (**maintainer only**: it needs the source text):
 `node scripts/check-copy.mjs <case> <source text files>` lists every run of 5 or more consecutive
 words the case shares with its source, outside "In their words" and the values of `models:` and
-`tools:` (verbatim by rule). Run it on each new or changed case.
+`tools:` (verbatim by rule). Run it on each new or changed case. Own words also means the source's
+own mood: a talk's warning, typical case or rationale is never written as what happened (sweep 4's
+outside review found five such slips in two talk cases and one post).

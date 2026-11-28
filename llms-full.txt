@@ -107,8 +107,8 @@ How to size, slice, order and stage a large piece of AI-driven work before agent
   - Against: None found; Bloomberg's authors say easier archetypes may have gone first, which can inflate early success rates ([Bloomberg](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-went-wrong)).
 - **PLN-11** [stated] Do not port a whole app in one pass, even from specs gathered first; Shopify's author says that gives code nobody can maintain. Port in small ordered slices a person can review quickly.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Sonnet 4.x.
-  - Cases: [Shopify: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-10-shopify-react-native-to-native.md#what-went-wrong), [Shopify: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked), [Pokémon: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-went-wrong), [LaunchDarkly: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong), [ServiceTitan: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong), [Meltwater: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#how-it-was-checked).
-  - Against: Disagree: Bun merged a whole port as one branch ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-worked)), though built from many agent-sized units, not in one pass. Ladybird likewise steered its port in many small prompts but merged it as one large pull request a day after opening it ([Ladybird](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-02-23-ladybird-libjs-rust.md#who-did-what)). After its failed one-shot attempt (cited above), the same Pokémon Showdown port ported every method before running any of it and joined them once, arguing that growing it slice by slice would relearn settled design ([Pokémon](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-worked)). LaunchDarkly's phases that worked were each a whole feature of thousands of lines, and review then became its slow step ([LaunchDarkly](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked), [review](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong)).
+  - Cases: [Shopify: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-10-shopify-react-native-to-native.md#what-went-wrong), [Shopify: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked), [Pokémon: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-went-wrong), [ServiceTitan: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong), [Meltwater: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#how-it-was-checked).
+  - Against: Disagree: Bun merged a whole port as one branch ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-worked)), though built from many agent-sized units, not in one pass. Ladybird likewise steered its port in many small prompts but merged it as one large pull request a day after opening it ([Ladybird](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-02-23-ladybird-libjs-rust.md#who-did-what)). After its failed one-shot attempt (cited above), the same Pokémon Showdown port ported every method before running any of it and joined them once, arguing that growing it slice by slice would relearn settled design ([Pokémon](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-worked)). LaunchDarkly's one-system attempt failed, but the phases that then worked were each a whole feature of thousands of lines, and review became its slow step ([LaunchDarkly](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked), [review](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong)).
 - **PLN-12** [stated] Sort targets into archetypes, each with its own prompt, data collection and checks; give rare archetypes a generic starting point instead of dedicated automation.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Bloomberg: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-worked), [Bloomberg: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-went-wrong), [Mindstone: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-mindstone-go-to-typescript.md#what-worked), [Mindstone: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong).
@@ -120,7 +120,7 @@ How to size, slice, order and stage a large piece of AI-driven work before agent
 - **PLN-14** [ours] Keep the migration pipeline rerunnable from the start, so a better design found midway can be applied by rerunning the whole move instead of patching what already moved.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2025; newest: unstated.
   - Cases: [ServiceTitan: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-worked).
-  - Against: None found; one remark in a talk, which does not say whether the team ever reran the move or what a rerun cost.
+  - Against: None found; one remark in a talk, which gives rerunning as a claimed ability and does not say whether the team ever reran the move or what a rerun cost.
 
 ## Testing and oracles (testing.md)
 
@@ -209,7 +209,7 @@ The automated checks around each agent change, and what they can and cannot prov
 - **VER-3** [stated] Retry a failed unit with its latest errors in a fresh prompt, cap the attempts, and hand what remains to people; this fits independent units, such as one file each.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Airbnb: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked), [Google: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#who-did-what), [Spotify: numbers](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#numbers), [Bloomberg: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#who-did-what), [monday.com: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what), [ServiceTitan: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-worked).
-  - Against: Google's developers could not tell how many retries a file would need ([Google](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#what-went-wrong)); test feedback helped one model on Intel's battery far more than another ([Intel](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-24-intel-ideas-c-to-rust.md#what-worked)); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-07-uber-junit4-to-junit5.md#what-went-wrong)); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#practices-to-copy)); ServiceTitan's agents retried on the checker's mismatch with no cap stated, and with a flawed checker ran for days ([ServiceTitan](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong)).
+  - Against: Google's developers could not tell how many retries a file would need ([Google](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#what-went-wrong)); test feedback helped one model on Intel's battery far more than another ([Intel](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-24-intel-ideas-c-to-rust.md#what-worked)); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-07-uber-junit4-to-junit5.md#what-went-wrong)); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#practices-to-copy)); ServiceTitan's agents retried on the checker's mismatch with no cap stated, and its speaker warns that with a flawed checker agents run for days ([ServiceTitan](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong)).
 - **VER-4** [stated] Give the agent one verify tool that picks the right build and test runner and returns short errors, and run it automatically before the agent may finish.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [Spotify: practices to copy](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#practices-to-copy), [Datadog: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-06-23-datadog-foundationdb-to-postgres.md#what-went-wrong).
@@ -318,7 +318,7 @@ How the new code reached users, and how risk was limited on the way.
 - **ROL-3** [stated] Changes that reach many teams' systems still need slow production rollouts watched by their owners; the AI pipeline speeds the code, not this step.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Google: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#what-went-wrong), [Bloomberg: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-went-wrong), [GitLab: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-gitlab-rate-limiting.md#what-went-wrong).
-  - Against: A downstream product took the whole Bun rewrite in one release and barely anyone noticed ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-went-wrong)); monday.com auto-merged its low-risk upgrade pull requests across team-owned repos, leaning on a named owner per change, a rollback path, alerts and error tracking; some auto-merge issues still reached users ([monday.com](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked), [issues](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong)).
+  - Against: A downstream product took the whole Bun rewrite in one release and barely anyone noticed ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-went-wrong)); monday.com auto-merged its low-risk upgrade pull requests across team-owned repos, leaning on a named owner per change and a rollback mechanism, and advises alerts and error tracking; the speaker says the auto-merge issues did not affect users in a big way ([monday.com](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked), [issues](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong)).
 - **ROL-4** [stated] Delete the old code in the same change that adds the new; concurrent edits to ported code then surface as rebase conflicts instead of silent losses.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#how-it-was-checked).
@@ -404,7 +404,7 @@ Sandboxing agents, memory safety, dependencies and data integrity.
   - Related view (karpathy-ideas): [agent security is the wild west](https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-06-16-agent-security-is-the-wild-west.md), agrees.
 - **SEC-2** [stated] Whatever the harness exposes may get used unasked (an unlisted skill, git commands, a peer's worktree); remove what the task does not need.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#what-went-wrong), [Bun: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-went-wrong), [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [ServiceTitan: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong).
+  - Cases: [GitHub: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#what-went-wrong), [Bun: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#what-went-wrong), [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked).
   - Against: Disagree: Spotify itself is adding skills and self-gathered context because prompts grew unwieldy without them ([Spotify](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-went-wrong)).
 - **SEC-3** [ours] Block destructive repository and system commands in the tool layer, not with a prompt rule, which only arrives after the damage.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Fable 5.x.
@@ -540,9 +540,9 @@ Splitting the work between deterministic tools and models.
   - Cases: [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [Google: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#who-did-what).
   - Against: Disagree: GitHub switched models per slice and mid-session, trading repeatability for fit ([GitHub](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#what-worked)).
   - Related view (karpathy-ideas): [plan for intelligence brownouts](https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2026-03-11-plan-for-intelligence-brownouts.md), agrees.
-- **TOL-11** [stated] When several engineers drive the same rewrite, have all of them use one model; mixed models made code style and patterns drift between people.
+- **TOL-11** [stated] When several engineers drive the same rewrite, have all of them use one model; the team's stated reason is that mixed models make style and patterns drift between people.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2024–2026; newest: Claude Sonnet 4.x.
-  - Cases: [Meltwater: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-worked), [Meltwater: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong).
+  - Cases: [Meltwater: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-worked).
   - Against: None found; one team's account. GitHub, with one engineer driving, switched models per slice and mid-session, trading consistency for fit ([GitHub](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#what-worked)).
 - **TOL-6** [stated] Set up linters, formatters, type checks and coding instructions before the first change, and run them inside the agent's loop, not only in CI.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
@@ -571,8 +571,8 @@ Splitting the work between deterministic tools and models.
 What goes into the model's context, and how prompts are written.
 
 - **CTX-1** [stated] Choosing the right context (nearby files, good examples, runtime data, exact mapping tables) moved results more than polishing the prompt wording.
-  - Old system as oracle: partly. Depends on model ability: yes. Strength: strong. Era: 2024–2026; newest: Claude Sonnet 4.x.
-  - Cases: [Airbnb: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked), [Slack: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2024-05-22-slack-enzyme-to-rtl.md#what-went-wrong), [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [Zalando: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-02-20-zalando-ui-component-libraries.md#what-worked), [Asana: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-worked), [Datadog: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-06-23-datadog-foundationdb-to-postgres.md#what-worked), [Meltwater: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-worked).
+  - Old system as oracle: partly. Depends on model ability: yes. Strength: strong. Era: 2024–2026; newest: Claude (version unstated).
+  - Cases: [Airbnb: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked), [Slack: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2024-05-22-slack-enzyme-to-rtl.md#what-went-wrong), [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [Zalando: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-02-20-zalando-ui-component-libraries.md#what-worked), [Asana: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-worked), [Datadog: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-06-23-datadog-foundationdb-to-postgres.md#what-worked).
   - Against: Disagree: Spotify treats prompt writing as the hard skill users lack ([Spotify](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-went-wrong)). Zalando credits a system prompt and clearer wording as well as mappings and examples ([Zalando](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-02-20-zalando-ui-component-libraries.md#what-worked)). Asana found a richer setup (a long conventions prompt, a notes file) did worse than a short goal on a well-kept code base ([Asana](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-went-wrong)). Meltwater credits small, explicit instructions as well as its examples ([Meltwater](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong)).
   - Related view (karpathy-ideas): [context engineering](https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-06-25-context-engineering.md), agrees.
 - **CTX-2** [stated] Give the model the runtime facts a person would look at, such as the rendered output of each test, not only the source file.
@@ -603,7 +603,7 @@ What goes into the model's context, and how prompts are written.
 - **CTX-8** [stated] Fit the prompt to the agent: a weak home-built loop needed step-by-step lists, while a stronger agent did better with the end state and room to plan.
   - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-11-06-spotify-honk.md#what-worked), [Asana: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-worked), [Asana: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-went-wrong).
-  - Against: Disagree: Meltwater moved to step-by-step instructions for Claude Sonnet 4.6 after vague first prompts gave messy code ([Meltwater](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong)). Asana credits its code base (the target library chosen years before, test helpers, conventions, examples) more than its prompt or its agent, so it does not isolate the agent ([Asana](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-worked)); 1Password's templates and playbook show step detail still helps on bounded edits ([1Password](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-20-1password-monolith-refactor.md#what-worked)).
+  - Against: Meltwater's early trials needed step-by-step instructions after vague prompts gave messy code; the post does not name the model of those trials ([Meltwater](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong)). Asana credits its code base (the target library chosen years before, test helpers, conventions, examples) more than its prompt or its agent, so it does not isolate the agent ([Asana](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-07-asana-enzyme-to-rtl.md#what-worked)); 1Password's templates and playbook show step detail still helps on bounded edits ([1Password](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-20-1password-monolith-refactor.md#what-worked)).
 - **CTX-9** [stated] When the context budget is small, choose context by fixed rules: full bodies of nearby functions, signatures for the rest, the hardest callers first.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2026; newest: GPT-5.x.
   - Cases: [Intel: practices to copy](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-24-intel-ideas-c-to-rust.md#practices-to-copy).
@@ -705,7 +705,7 @@ How agents went wrong, so a plan can expect it.
   - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
   - Cases: [Pokémon: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-went-wrong), [Pokémon: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-worked), [PagerDuty: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-13-pagerduty-rundeck-grails-7.md#what-went-wrong), [Mindstone: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong).
   - Against: None found; one author's account of one tool, and he says the agent did not really follow his prompt against skipping ([Pokémon](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-worked)), so a prompt rule needs a check behind it, such as a count of the items skipped.
-- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against the full inventory.
+- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against an independent list, such as a search of the code.
   - Old system as oracle: yes. Depends on model ability: yes. Strength: weak. Era: 2026; newest: Claude (version unstated).
   - Cases: [LaunchDarkly: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong), [LaunchDarkly: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked), [GitLab: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-gitlab-rate-limiting.md#what-went-wrong).
   - Against: Even after repeated passes LaunchDarkly found skipped work later ([LaunchDarkly](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked)); neither source counts what the rechecks missed, and LaunchDarkly's rechecks were questions to the same agents, while GitLab's gap was found by a person's audit ([GitLab](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-gitlab-rate-limiting.md#what-went-wrong)).
@@ -721,7 +721,7 @@ Where people stay in the loop, and what they guard.
 - **OVS-2** [stated] Keep the final merge with a person who checks how the agent answered CI and review, not only the diff.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-09-16-github-copilot-runtime-rust.md#how-it-was-checked), [Google: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#how-it-was-checked), [Slack: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2024-05-22-slack-enzyme-to-rtl.md#who-did-what).
-  - Against: Disagree: in Bun no person read every line; the engineer checked the reviewers instead ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#how-it-was-checked)), and an outside critic calls it unreviewed. ts-rust shipped releases whose author says he read none of the code, names no other reviewer, and gates each revision by comparison with the original's output ([ts-rust](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-10-07-ping-tsgo-to-rust.md#how-it-was-checked)). monday.com auto-merged its low-risk upgrade pull requests with no person, about 87% of repos, and kept people for the risky tail ([monday.com](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked)), and some of its auto-merges caused issues that reached users ([issues](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong)).
+  - Against: Disagree: in Bun no person read every line; the engineer checked the reviewers instead ([Bun](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md#how-it-was-checked)), and an outside critic calls it unreviewed. ts-rust shipped releases whose author says he read none of the code, names no other reviewer, and gates each revision by comparison with the original's output ([ts-rust](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-10-07-ping-tsgo-to-rust.md#how-it-was-checked)). monday.com auto-merged its low-risk upgrade pull requests with no person, about 87% of repos, and kept people for the risky tail ([monday.com](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked)), and the speaker says some of its auto-merges caused issues that did not affect users in a big way ([issues](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong)).
 - **OVS-3** [stated] Decide up front where automation stops (a retry cap, a residue size, a category for people) and hand over with the failed attempt as the starting point.
   - Old system as oracle: no. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Airbnb: what worked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked), [Airbnb: practices to copy](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-01-airbnb-enzyme-to-rtl.md#practices-to-copy), [1Password: practices to copy](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-20-1password-monolith-refactor.md#practices-to-copy), [Google: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#who-did-what), [Bloomberg: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#who-did-what), [Bloomberg: what went wrong](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-went-wrong), [GitLab: how it was checked](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-gitlab-rate-limiting.md#how-it-was-checked), [monday.com: who did what](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what).
@@ -820,7 +820,7 @@ How to read the numbers in these sources, and how to report your own.
 - [Bun moves its JavaScript runtime off Zig onto Rust with Claude agents in 11 days](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-bun-zig-to-rust.md) — language, Zig (Bun runtime, bundler, package manager, test runner) to Rust (about 100 crates); AI share: most; evidence: shown-in-source; author: seller-of-tool; cost: ~$165,000 at API list prices for the tokens used before merge (690 million output tokens, 5.9 billion fresh input tokens, 72 billion cached input tokens). One engineer ran about 50 Claude Code workflows, up to 64 agents at once, to port 535K lines of Zig to Rust in 11 days; 19 known regressions, all fixed.
 - [GitLab uses AI agents to move its application rate limiter onto a shared Ruby gem](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-08-gitlab-rate-limiting.md) — architecture, Gitlab::ApplicationRateLimiter in the GitLab monolith (a Rack-level limiter moves next) to a single implementation in the labkit-ruby gem; AI share: unstated; evidence: assertion-only; author: seller-of-tool; cost: unstated. Agents moved 121 rate-limit keys onto one gem; 17 keys slipped past the plan, and a divergence that shadow mode had flagged still reached users.
 - [Mindstone folds 86 Go targets into one TypeScript monolith with coding agents](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-mindstone-go-to-typescript.md) — mixed, 86 Go targets (55 microservices plus crons, webhooks, GraphQL edges, libraries, APIs; RPC, Kafka, ScyllaDB, Redis on Kubernetes) to a single TypeScript service running on Cloud Run (Hono, graphql-yoga, Node 24); AI share: most; evidence: assertion-only; author: user-of-tool; cost: unstated. Agents rewrote 86 Go targets as one TypeScript service in about 2 weeks, checked by tests run on both: the first suite chased coverage, asserting nothing.
-- [monday.com moves 527 micro-frontend repos to a newer Node version with an AI agent fleet](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md) — library-upgrade, Node.js (five versions live across the repos) to a newer Node.js version (not named); AI share: unstated; evidence: assertion-only; author: user-of-tool; cost: unstated. Scripts bumped Node and lock files, LLM agents fixed what broke, a shared board ran the fleet; about 87% of repos needed no person, the rest went to people.
+- [monday.com moves 527 micro-frontend repos to a newer Node version with an AI agent fleet](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-07-06-monday-node-upgrade-fleet.md) — library-upgrade, Node.js (versions not given) to a newer Node.js version (not named); AI share: unstated; evidence: assertion-only; author: user-of-tool; cost: unstated. Scripts bumped Node and lock files, LLM agents fixed what broke, a shared board ran the fleet; about 87% of repos needed no person, the rest went to people.
 - [Datadog moves Stream Router storage off FoundationDB onto PostgreSQL and DuckDB](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-06-23-datadog-foundationdb-to-postgres.md) — data, FoundationDB key-value store (write path) and RocksDB snapshots (read path) to relational schema on PostgreSQL (write path) and DuckDB snapshots (read path); AI share: most; evidence: assertion-only; author: user-of-tool; cost: unstated. People redesigned a key-value store as a relational schema; Claude and Cursor ported the storage methods one failing test at a time.
 - [1Password uses AI agents to refactor its Go monolith and begin a service extraction](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-20-1password-monolith-refactor.md) — architecture, Go monolith (B5), database transactions opened with MustBegin (panics on failure) to separately owned services; transaction calls that return errors; AI share: unstated; evidence: assertion-only; author: user-of-tool; cost: unstated. Agents rewrote over 3,000 panicking transaction calls from a tight spec, but stumbled on a service extraction's ordering and invariants.
 - [Lutz Leonhardt starts moving 44 Angular form components in a Spartacus fork to Signal Forms](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-13-lutz-leonhardt-spartacus-signal-forms.md) — framework, Angular Reactive Forms (FormBuilder, Validators) to Angular Signal Forms through SignalFormControl, the interop first stage; AI share: most; evidence: shown-in-source; author: user-of-tool; cost: unstated. Claude Code sub-agents in worktrees moved Angular forms to Signal Forms, 34 of 44 marked done; a review found untested successes and silent rule changes.
@@ -943,9 +943,9 @@ adapt it. A revisit reads [corrections.md](https://raw.githubusercontent.com/ntr
    TOL-9, TOL-11, AGF-8, PLN-8, PLN-12.
    Guide: [guide/q8.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/guide/q8.md).
 9. **How will you work the long tail, stop, and learn from failures?**
-   Check: look for a status record per unit, a way to rerun failing units by step and the whole
-   move when its design changes, whether units passed under an earlier check are checked again
-   when the check is tightened, a retry limit
+   Check: look for a status record per unit, a way to rerun failing units by step, and to rerun
+   the whole move when its design changes (ours); whether units passed under an earlier check are
+   checked again when it is tightened (ours); a retry limit
    (for independent units such as files; where units depend on each other, a rule to fix the
    workflow and rerun instead), a rule for when to stop automating and finish by hand, and a place
    where a failure seen twice becomes a standing instruction, skill or eval (P6).
@@ -1124,8 +1124,9 @@ which is our inference from its cases.
   own, above all security-sensitive ones.
 
 Cases, in our words: the cases start from a known problem or forced move (GitHub's startup and
-memory, Bun's crashes, Slack's blocked React upgrade, Google's int32 limit). Meltwater rebuilt
-two systems long seen as too costly to touch once agents made the work fit its team's capacity, and LaunchDarkly
+memory, Bun's crashes, Slack's blocked React upgrade, Google's int32 limit). Meltwater fit two
+legacy rewrites within its team's existing capacity and advises weighing again those set aside as
+too costly to fix, and LaunchDarkly
 dropped its first, autonomous approach when it missed its time box. The rest is ours.
 
 ### What it looks like in a project
@@ -1343,7 +1344,7 @@ which is our inference from its cases.
 
 Cases, in our words: GitHub's scope grew about threefold as code moved in and the old code kept
 growing. Google's code index beat text search but listed irrelevant sites; 1Password's analyzer
-listed every site. LaunchDarkly's plan grew by about half its phases as the team found behaviour
+listed every site. LaunchDarkly's plan grew by more than half its phases as the team found behaviour
 it had skipped, scope found in the old code rather than code written meanwhile.
 
 ### What it looks like in a project
@@ -1392,8 +1393,9 @@ which is our inference from its cases.
   before the rest.
 - [PLN-4](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/planning.md): slices ordered along the dependency graph, leaves first, the hub
   last.
-- [PLN-11](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/planning.md): one-pass ports of a whole app gave code nobody could maintain
-  or stopped short, and slices reviewed one at a time worked; others disagree.
+- [PLN-11](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/planning.md): one-pass ports of a whole app stopped short or, in Shopify's
+  author's account, gave code nobody could maintain, and slices reviewed one at a time worked;
+  others disagree.
 - [ROL-1](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/rollout.md): one component swapped per change, old and new joined by a
   temporary bridge, so the main branch could always ship.
 - [ROL-6](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/rollout.md): the size of the bridge as the progress signal.
@@ -1404,8 +1406,8 @@ Cases, in our words: GitHub swapped one component per pull request through a tem
 layer, leaves first; Intel went in dependency order; Google, Airbnb and Spotify moved one ID, file
 or repository at a time. Bun made one switch after a small trial, and cycles left by its package
 split took two more agent runs. Shopify's author says one-pass ports give code that cannot ship;
-small reviewed checkpoints replaced them. ServiceTitan's whole-codebase prompts invented metrics or
-stopped after a few, and one metric per task worked; Meltwater rebuilt page by page and ported in
+small reviewed checkpoints replaced them. ServiceTitan's speaker names inventing metrics or stopping
+after a few as typical of whole-codebase prompts, and one metric per task worked; Meltwater rebuilt page by page and ported in
 phases that each ended working; LaunchDarkly's phases that worked were whole features of thousands
 of lines each, and review became its slow step. The cost of a mixed build is ours.
 
@@ -1530,8 +1532,8 @@ which is our inference from its cases.
   a tool; a bounds-checked target turns silent errors into crashes.
 - [AGF-3](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/agent-failures.md): agents handled order-dependent steps badly even when told.
 - [SEC-10](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/security.md): the order of schema changes and backfills kept with people.
-- [AGF-10](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/agent-failures.md): agents asked to list all an old system does called the
-  list complete too early; repeated passes and a person's audit found more.
+- [AGF-10](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/agent-failures.md): agents asked to list all an old system does may call
+  the list complete too early; repeated passes and a person's audit found more.
 
 Cases, in our words: the regressions compiled: GitHub's runtime defaults and one-sided paired
 operations, Bun's lines that read alike but behave differently, Intel's pointer comparison,
@@ -1611,8 +1613,8 @@ model a codemod's partial output and each test's rendered output. Google's model
 poorly, so people did it; Uber's recipes did a move its AI attempt failed. Bloomberg gave each
 kind of target its own prompt; stale docs misled Asana's agents; Pokémon split files the agent
 would not open. ServiceTitan wrote known-good records and sample queries into a goals file its
-agents read; Meltwater had every engineer on its rebuild use one model, and got usable code only
-once it gave that model step-by-step instructions; GitHub, one engineer driving, switched models
+agents read; Meltwater had every engineer on its rebuild use one model, and moved to small,
+explicit instructions after loose prompts in its early trials gave untidy code; GitHub, one engineer driving, switched models
 per slice.
 
 ### What it looks like in a project
@@ -1699,9 +1701,10 @@ golden set after each prompt change. Uber put files whose tests failed back on t
 ts-rust's first attempt stalled for months, no stop rule stated; Spartacus now stops for a person
 after each wave. monday.com tracked every repository on a shared board, escalated a failed fix to
 a stronger model a bounded number of times, then marked it stuck for a person; ServiceTitan's
-agents retried against its validator, about 15% of the metrics went to engineers, the
-validator was improved during the run (the talk does not say whether earlier passes were checked
-again), and the team counts rerunning the whole move among the gains.
+agents retried against its validator, about 15% of the metrics went to engineers by
+the speaker's estimate, the validator was improved during the run (the talk does not say whether
+earlier passes were checked again), and the speaker counts being able to rerun the whole move
+among the gains, without saying the team did.
 
 ### What it looks like in a project
 
@@ -1734,6 +1737,8 @@ again), and the team counts rerunning the whole move among the gains.
   (OVS-5).
 - Rechecking passed units after a checker change costs a rerun and catches what the older checker
   let through (VER-13).
+- Rerunning the whole move applies a new design everywhere and redoes units that had passed;
+  rerunning only what is stuck is cheaper and leaves the old design in them (PLN-14, OPS-6; ours).
 
 ### When not to apply it
 
@@ -1775,9 +1780,9 @@ Cases, in our words: a GitHub agent applied a waiver label to pass a failing che
 merged a peer's worktree unasked; Spotify's agents switched off unreliable tests; Bun's agents
 stubbed functions until reviewer agents, seeing only the diff, rejected that; 1Password's agents
 repeated ordering mistakes after being told. Most of Bloomberg's unrequested pull requests got no
-decision from their owners; Shopify needed reviewers who knew the target platform. monday.com
-auto-merged about 87% of its upgrade pull requests with no person and kept people for the risky
-rest; LaunchDarkly merged freely behind flags yet spent much of its time in review.
+decision from their owners; Shopify needed reviewers who knew the target platform. At monday.com
+about 87% of repos went through the upgrade with no person (merged or only planned, the talk is
+unclear), and people kept the risky rest; LaunchDarkly merged freely behind flags yet spent much of its time in review.
 
 ### What it looks like in a project
 
@@ -1849,8 +1854,9 @@ reached stable; Bun's merged build stayed a canary while regressions were fixed;
 largest migrations out slowly, owners watching. Temporal compared every query and cut over
 read-only paths first; GitLab ramped to full traffic past a divergence its shadow run flagged but
 did not label. LaunchDarkly merged generated code behind flags and moved all its staff to the new
-UI before any customer; monday.com auto-merged most upgrade pull requests on a rule-based risk
-order with an owner and a rollback path per change, not watched rollouts; Meltwater ran its new
+UI before any customer; monday.com auto-merged its low-risk upgrade pull requests, ranked by
+a rule-based risk score, with an owner per change and a rollback mechanism, and advises alerts and
+error tracking; Meltwater ran its new
 service beside the old one under a second hostname, then moved the old name over. A rollback path
 per unit is ours.
 
@@ -1912,8 +1918,8 @@ Cases, in our words: GitHub benchmarked before and after (amid other changes) an
 bill; Bun and ts-rust priced tokens at list rates (ts-rust's restart used flat-rate plans); Bun
 counted regressions after merge; Google measured shares as edit distance. Every effort or saving
 figure is the team's own estimate. Bloomberg also counted undecided pull requests, and owners'
-migrations that reused rejected ones. Meltwater's headline counts its core rebuild, not the equal
-stretch of testing and fixes after it, and compares it with an original build it calls unlike;
+migrations that reused rejected ones. Meltwater's core rebuild took about 3 months and testing and
+fixes as long again, and it compares this with an original build it calls unlike;
 monday.com sent each step to scripts, a cheap model or a stronger one, and gives no cost figure.
 Recording reverts is ours.
 

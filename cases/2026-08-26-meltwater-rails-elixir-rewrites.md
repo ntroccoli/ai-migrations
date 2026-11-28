@@ -41,7 +41,7 @@ for the team's conventions, and went live by an ingress switch the assistant pro
 A post on Meltwater's engineering blog by Alinur Goksel, dated 2026-08-26. Meltwater does not
 sell the AI tools it used. The post states its results without data, logs or code; its figures
 are four diagrams (two architectures, the page workflow, the cutover) with no numbers. It names
-one model, for the Rails rebuild only, and no tool by product name. This is one case for both
+one model, for the Rails rebuild only, and no AI coding tool by product name. This is one case for both
 moves because the post treats them as one cleanup by one team, with one shared lessons section;
 each move alone has too little detail to stand as a case
 ([source](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#what-we-learned)).
@@ -128,8 +128,8 @@ each move alone has too little detail to stand as a case
 - A spike in late 2024, giving the model screenshots of existing pages to copy, was enough
   for a backend team to commit to the full rebuild by mid-2025
   ([rewrite](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
-- One model for every engineer: the authors say that with mixed models the code began to look
-  different from engineer to engineer, and they chose Claude Sonnet 4.6 for keeping to scope and making targeted edits
+- One model for every engineer, a constraint set up front: the authors give as its reason that
+  mixed models make style and patterns drift between engineers, and they chose Claude Sonnet 4.6 for keeping to scope and making targeted edits
   ([rewrite](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
 - Treating the model as a junior colleague: small, explicit instructions, each result reviewed
   like a colleague's change, once loose first attempts had given untidy code
@@ -142,7 +142,8 @@ each move alone has too little detail to stand as a case
   ([port](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite-1)).
 - The ingress cutover: the authors report no broken links, no client change and no maintenance
   window ([result](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-result-1)).
-- Both moves fit inside the team's existing capacity
+- Both moves fit inside the team's existing capacity, and the authors advise teams to weigh again
+  the rewrites they had set aside as too costly to fix
   ([lessons](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#what-we-learned));
   the Rails rebuild took no one off the roadmap
   ([result](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-result)).
@@ -152,8 +153,6 @@ each move alone has too little detail to stand as a case
 - Loose prompts in the first trials gave untidy code, which is why the team moved to
   small, explicit instructions
   ([rewrite](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
-- When engineers used different models, their code diverged in style, which led to the
-  one-model rule ([rewrite](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
 - The Rails rebuild needed as long again after the core work: 3 more months of heavy
   testing and fixing. The post does not say what the bugs were or how many came from generated
   code ([result](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-result)).
@@ -189,13 +188,15 @@ each move alone has too little detail to stand as a case
 ## In their words
 
 > "The model never made a single architectural decision on our behalf."
-> — Alinur Goksel, Meltwater, [2026-08-26](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#what-we-learned)
+> — Alinur Goksel, author, Meltwater, [2026-08-26](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#what-we-learned)
 
 ## Context
 
 - Model era: a spike in late 2024, a full rebuild from mid-2025, Claude Sonnet 4.6 named as the
   one model, and a post in August 2026 that says the work ran over the past year
   ([source](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
+  The post does not say when the team settled on that model, so it may not be the one used from
+  the start of the rebuild; check its release date before reading the era from it.
 - Related: another app port in gated checkpoints,
   [Shopify React Native to native](2026-09-10-shopify-react-native-to-native.md); ports checked
   against the old system by machine (golden files, tests run on both) rather than by eye,

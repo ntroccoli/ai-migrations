@@ -541,8 +541,10 @@ test('a provenance row without what it prevents fails', 1,
   d => edit(CL(d), P8_ROW, P8_ROW.replace('a bulk run on an untried loop', '')), null, 'P8: "Prevents" is empty');
 test('a provenance row without its blind failure fails', 1,
   d => edit(CL(d), P8_ROW, P8_ROW.replace('taking three files as pilot enough for code of several kinds (Q8)', '')), null, 'P8: "Blind failure" is empty');
+// The row's Source is cut to one case link and no lesson, so the test does not depend on how many
+// cases a lesson cites (sweep 4: PLN-3 briefly cited two and this test passed by accident).
 test('"published cases" on one case fails', 1,
-  d => edit(CL(d), '| P7 | [GitHub][], PLN-3 | published case |', '| P7 | [GitHub][], PLN-3 | published cases |'), null, 'P7: "published cases" needs two or more cases');
+  d => edit(CL(d), '| P7 | [GitHub][], PLN-3 | published case |', '| P7 | [GitHub][] | published cases |'), null, 'P7: "published cases" needs two or more cases');
 test('"others\' measurement" without a link fails', 1,
   d => edit(CL(d), '| P1 | ours | ours |', "| P1 | ours | others' measurement |"), null, 'needs a link to that measurement');
 test('a provenance source naming an unknown lesson fails', 1,

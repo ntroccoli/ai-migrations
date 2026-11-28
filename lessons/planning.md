@@ -49,8 +49,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found; Bloomberg's authors say easier archetypes may have gone first, which can inflate early success rates ([Bloomberg][bbg-wrong]).
 - **PLN-11** [stated] Do not port a whole app in one pass, even from specs gathered first; Shopify's author says that gives code nobody can maintain. Port in small ordered slices a person can review quickly.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Sonnet 4.x.
-  - Cases: [Shopify: what went wrong][shp-wrong], [Shopify: how it was checked][shp-checked], [Pokémon: what went wrong][vjx-wrong], [LaunchDarkly: what went wrong][ld-wrong], [ServiceTitan: what went wrong][stn-wrong], [Meltwater: how it was checked][mlt-checked].
-  - Against: Disagree: Bun merged a whole port as one branch ([Bun][bun-worked]), though built from many agent-sized units, not in one pass. Ladybird likewise steered its port in many small prompts but merged it as one large pull request a day after opening it ([Ladybird][lb-who]). After its failed one-shot attempt (cited above), the same Pokémon Showdown port ported every method before running any of it and joined them once, arguing that growing it slice by slice would relearn settled design ([Pokémon][vjx-worked]). LaunchDarkly's phases that worked were each a whole feature of thousands of lines, and review then became its slow step ([LaunchDarkly][ld-worked], [review][ld-wrong]).
+  - Cases: [Shopify: what went wrong][shp-wrong], [Shopify: how it was checked][shp-checked], [Pokémon: what went wrong][vjx-wrong], [ServiceTitan: what went wrong][stn-wrong], [Meltwater: how it was checked][mlt-checked].
+  - Against: Disagree: Bun merged a whole port as one branch ([Bun][bun-worked]), though built from many agent-sized units, not in one pass. Ladybird likewise steered its port in many small prompts but merged it as one large pull request a day after opening it ([Ladybird][lb-who]). After its failed one-shot attempt (cited above), the same Pokémon Showdown port ported every method before running any of it and joined them once, arguing that growing it slice by slice would relearn settled design ([Pokémon][vjx-worked]). LaunchDarkly's one-system attempt failed, but the phases that then worked were each a whole feature of thousands of lines, and review became its slow step ([LaunchDarkly][ld-worked], [review][ld-wrong]).
 - **PLN-12** [stated] Sort targets into archetypes, each with its own prompt, data collection and checks; give rare archetypes a generic starting point instead of dedicated automation.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Bloomberg: what worked][bbg-worked], [Bloomberg: what went wrong][bbg-wrong], [Mindstone: what worked][mnd-worked], [Mindstone: what went wrong][mnd-wrong].
@@ -62,7 +62,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **PLN-14** [ours] Keep the migration pipeline rerunnable from the start, so a better design found midway can be applied by rerunning the whole move instead of patching what already moved.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2025; newest: unstated.
   - Cases: [ServiceTitan: what worked][stn-worked].
-  - Against: None found; one remark in a talk, which does not say whether the team ever reran the move or what a rerun cost.
+  - Against: None found; one remark in a talk, which gives rerunning as a claimed ability and does not say whether the team ever reran the move or what a rerun cost.
 
 [air-numbers]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#numbers
 [air-who]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#who-did-what

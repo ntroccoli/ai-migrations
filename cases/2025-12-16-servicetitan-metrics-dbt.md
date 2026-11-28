@@ -116,8 +116,8 @@ metrics were rolled out to customers
   dense, example queries) raised agents' success rate
   ([talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
 - Among the situations met along the way, the speaker names finding midway that the design could
-  have been better, and counts restarting and rerunning the whole migration as a gain of
-  automation; the transcript does not say how often the team did so
+  have been better, and counts the chance to start again and rerun the whole migration as a gain
+  of automation, a claimed ability; the transcript does not say whether the team did so
   ([talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
 
 ## What went wrong
@@ -139,7 +139,7 @@ metrics were rolled out to customers
 - He names agents believing they had succeeded on tasks they had failed as the first problem; the
   fix was a better validator, which was improved several times during the run
   ([talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
-- Agents often got stuck when they could not find test data covering a metric's edge cases, or
+- Agents sometimes got stuck when they could not find test data covering a metric's edge cases, or
   example queries to check against; the team frequently went back to supply known-good IDs and
   time ranges ([talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
 - About 15% of the metrics, by the speaker's estimate, were too complex for agents and needed an
@@ -186,8 +186,9 @@ metrics were rolled out to customers
   ([session page](https://newyork.qcon.ai/presentation/newyork2025/moving-mountains-migrating-legacy-code-weeks-instead-years),
   [talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
 - Outcome: `completed` follows the talk's past tense (the metrics "we moved"); the abstract,
-  written before the talk, still calls the work in progress, and the talk says almost all, not
-  all, of the remaining metrics were finished by agents
+  written before the talk, still calls the work in progress, the talk says it covered a large
+  share of the reporting metrics, not every one, and almost all, not all, of the remaining metrics
+  were finished by agents
   ([talk](https://www.infoq.com/presentations/refactoring-ai-agents/)).
 - The old system served as the oracle: the legacy reports were the reference each new metric had
   to match.

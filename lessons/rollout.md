@@ -17,7 +17,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **ROL-3** [stated] Changes that reach many teams' systems still need slow production rollouts watched by their owners; the AI pipeline speeds the code, not this step.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Google: what went wrong][goo-wrong], [Bloomberg: what went wrong][bbg-wrong], [GitLab: what went wrong][glb-wrong].
-  - Against: A downstream product took the whole Bun rewrite in one release and barely anyone noticed ([Bun][bun-wrong]); monday.com auto-merged its low-risk upgrade pull requests across team-owned repos, leaning on a named owner per change, a rollback path, alerts and error tracking; some auto-merge issues still reached users ([monday.com][mon-checked], [issues][mon-wrong]).
+  - Against: A downstream product took the whole Bun rewrite in one release and barely anyone noticed ([Bun][bun-wrong]); monday.com auto-merged its low-risk upgrade pull requests across team-owned repos, leaning on a named owner per change and a rollback mechanism, and advises alerts and error tracking; the speaker says the auto-merge issues did not affect users in a big way ([monday.com][mon-checked], [issues][mon-wrong]).
 - **ROL-4** [stated] Delete the old code in the same change that adds the new; concurrent edits to ported code then surface as rebase conflicts instead of silent losses.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: how it was checked][gh-checked].

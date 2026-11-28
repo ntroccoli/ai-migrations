@@ -105,9 +105,9 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
    TOL-9, TOL-11, AGF-8, PLN-8, PLN-12.
    Guide: [guide/q8.md](guide/q8.md).
 9. **How will you work the long tail, stop, and learn from failures?**
-   Check: look for a status record per unit, a way to rerun failing units by step and the whole
-   move when its design changes, whether units passed under an earlier check are checked again
-   when the check is tightened, a retry limit
+   Check: look for a status record per unit, a way to rerun failing units by step, and to rerun
+   the whole move when its design changes (ours); whether units passed under an earlier check are
+   checked again when it is tightened (ours); a retry limit
    (for independent units such as files; where units depend on each other, a rule to fix the
    workflow and rerun instead), a rule for when to stop automating and finish by hand, and a place
    where a failure seen twice becomes a standing instruction, skill or eval (P6).

@@ -9,7 +9,7 @@ source_type: talk
 author_relation: user-of-tool
 evidence: assertion-only
 kind: library-upgrade
-from: Node.js (five versions live across the repos)
+from: Node.js (versions not given)
 to: a newer Node.js version (not named)
 from_languages: [unstated]
 size: 527 repos (micro frontends)
@@ -45,7 +45,9 @@ page's full transcript, machine-made and split into timed sections by GitNation 
 short summaries are GitNation's); the slides and video are not archived, and the transcript just
 mentions the board screenshot, the orchestrator code and the diagrams it showed. monday.com sells
 the work-management boards the fleet used as its control plane; the speaker says any database or
-spreadsheet would do, and the AI tools are not monday.com's, so the case is filed as a tool user's.
+spreadsheet would do, so it offers the board as one option among any, not as the way to do the work
+(the line the seller rule in `docs/case-format.md` draws), and the AI tools are not monday.com's;
+the case is filed as a tool user's.
 A search found no monday.com post about this migration; its engineering blog refuses automated reading, so
 it was not checked directly. The talk states its numbers without showing the data behind them.
 
@@ -53,8 +55,7 @@ it was not checked directly. The talk states its numbers without showing the dat
 
 More than 500 micro-frontend apps, 527 repositories counted, each to be moved to a newer Node version.
 The speaker tells, as a story of how a one-day bump grows, of five different Node versions in use,
-a native add-on that built on a single laptop, a lock file nobody had touched since the pandemic
-lockdowns, and repos with no tests; its details may be illustrative. Each micro frontend lives in its own repo or
+a native add-on that built on a single laptop, a lock file nobody had touched since lockdown, and repos with no tests; its details may be illustrative. Each micro frontend lives in its own repo or
 in a monorepo owned by its team
 ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
 
@@ -83,8 +84,8 @@ running tests several times to set flaky ones aside; it then fixed only failures
 caused. The stated rule for a repo without a build, CI or real coverage was to add tests first or
 pass it to people; how often that happened is not said. After the
 change, the same gates ran again before a pull request opened, CI had to pass twice in a row before
-an auto-merge, and only low-risk pull requests merged without a person. A rollback path, alerts and
-error tracking guarded production. The talk gives no count of defects found or rollbacks used
+an auto-merge, and only low-risk pull requests merged without a person. A rollback mechanism
+guarded production; the speaker also advises alerts and error tracking. The talk gives no count of defects found or rollbacks used
 ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
 
 ## Numbers
@@ -133,7 +134,7 @@ error tracking guarded production. The talk gives no count of defects found or r
   answers are a comparison against the baseline and more tests
   ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
 - Auto-merge caused some issues. Asked for the most memorable, the speaker names none; he says they
-  barely touched end users (so some did reach them), and that what they taught was the
+  did not affect end users to any great degree, and that what they taught was the
   green-CI lesson above, since the upgrade touches runtime execution. He does not say what broke or
   how many there were
   ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
@@ -165,7 +166,8 @@ error tracking guarded production. The talk gives no count of defects found or r
   ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
 - **Not reported:** the models; the cost of model calls; team size; the target Node version; how
   many repos had no tests or got tests first; how many items went stuck or needed the stronger
-  model; the rules behind the risk score; how many auto-merged changes broke or were rolled back;
+  model; how many repos needed any agent fix after the scripted bump; the rules behind the risk
+  score; how many auto-merged changes broke or were rolled back;
   time people spent on the 13%. The 6-month figure for a manual move is a guess given in the Q&A,
   and the 3 months is loose; the claim that the reused machine shrinks programs of months to
   weeks is not measured
@@ -197,6 +199,10 @@ error tracking guarded production. The talk gives no count of defects found or r
 
 ## Context
 
+- Scope: a runtime upgrade across a fleet of repositories, in scope because agents fixed the code
+  the upgrade broke in each one (scripts did the bump itself); the talk does not say whether the
+  new Node version was a major one
+  ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).
 - Model era: the talk names no model or period; the fleet ran on the team's own agent skills and was
   being moved to the Anthropic SDK at the time of the talk, kept provider-neutral
   ([talk](https://gitnation.com/contents/from-one-repo-to-hundreds-building-an-ai-agent-fleet-for-large-scale-code-migrations)).

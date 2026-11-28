@@ -5,7 +5,7 @@
 What this [log.md](../log.md) entry added, changed or removed, since "2026-11-28 — sentence diff public": lesson IDs and checklist questions (Q1 is question 1). A revisit reads these lines for every entry newer than the one its record names, then only the lessons and questions they list.
 
 - Added lessons: PLN-14, TST-16, VER-13, ROL-12, CST-10, TOL-11, CTX-14, ORC-7, AGF-10
-- Changed lessons: PLN-1, PLN-2, PLN-3, PLN-7, PLN-9, PLN-11, TST-6, TST-12, VER-1, VER-3, VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, SEC-2, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4, CTX-5, CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1
+- Changed lessons: PLN-1, PLN-2, PLN-3, PLN-7, PLN-9, PLN-11, TST-6, TST-12, VER-1, VER-3, VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4, CTX-5, CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1
 - Lessons gone: none
 - Added questions: none
 - Changed questions: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12
@@ -28,10 +28,10 @@ PLN-7 aa610fb6
 PLN-8 b03da790
 PLN-9 8201b299
 PLN-10 c20be6b9
-PLN-11 1e92dac9
+PLN-11 4df46bbe
 PLN-12 de4dd65f
 PLN-13 f5a403b8
-PLN-14 971b224a
+PLN-14 206aa325
 TST-1 599c997d
 TST-2 79e547ec
 TST-3 22209971
@@ -50,7 +50,7 @@ TST-15 6a13f987
 TST-16 ea8a2047
 VER-1 93c63bf4
 VER-2 675e127a
-VER-3 b8cea324
+VER-3 659bb7d0
 VER-4 6c50efad
 VER-5 b3ec5c51
 VER-6 f3bbead4
@@ -74,7 +74,7 @@ REV-10 3cc1fb7d
 REV-11 5147ed71
 ROL-1 b430bc56
 ROL-2 58d659b0
-ROL-3 3425b736
+ROL-3 409e582d
 ROL-4 1d5451e5
 ROL-5 0f1140ac
 ROL-6 0dbc2b10
@@ -93,7 +93,7 @@ OPS-6 e0a0241c
 OPS-7 06b0a226
 OPS-8 23134f30
 SEC-1 86cfb9fa
-SEC-2 c3d484c4
+SEC-2 2d30fb48
 SEC-3 23b30d0a
 SEC-4 eeaa0083
 SEC-5 3a956769
@@ -123,20 +123,20 @@ TOL-2 deef297e
 TOL-3 162e6328
 TOL-4 cacf6f1d
 TOL-5 453bdab3
-TOL-11 4c1a6efc
+TOL-11 b13b0d4e
 TOL-6 0434b583
 TOL-7 74bc680d
 TOL-8 3806e036
 TOL-9 c521c405
 TOL-10 689d2836
-CTX-1 8fa7885e
+CTX-1 5e0eb1f7
 CTX-2 513543f5
 CTX-3 fcd3ca15
 CTX-4 3fa933b4
 CTX-5 00398864
 CTX-6 9ca0fda5
 CTX-7 5339ac59
-CTX-8 c3095309
+CTX-8 1c1d6c05
 CTX-9 75869dfc
 CTX-10 ccd62d4e
 CTX-11 2ddd5a0c
@@ -159,9 +159,9 @@ AGF-6 6b910d80
 AGF-7 bacb0682
 AGF-8 58610395
 AGF-9 38d6416b
-AGF-10 5d861950
+AGF-10 7857cf19
 OVS-1 d929c4f5
-OVS-2 7b50234f
+OVS-2 d891120f
 OVS-3 d81836cd
 OVS-4 25c05b2d
 OVS-5 ce84188a
@@ -180,18 +180,18 @@ MSR-7 58723657
 MSR-8 17802b12
 MSR-9 a0f3c084
 MSR-10 ca2e74fb
-Q1 afe6a11b
+Q1 b272a937
 Q2 f6a93046
 Q3 bb40ef35
-Q4 6e758821
-Q5 b08b7a1d
+Q4 a7b19fcc
+Q5 5862a102
 Q6 4e483abf
-Q7 5bcaf0a9
-Q8 b0b3c376
-Q9 8a905d9c
-Q10 163713f8
-Q11 251db5f1
-Q12 3a3c3bb8
+Q7 a09d0e9c
+Q8 9ceddd4a
+Q9 cc8a432a
+Q10 43753c73
+Q11 6c1c34d4
+Q12 5150ab7d
 ```
 
 ## Sizes after this entry
@@ -201,23 +201,23 @@ Bytes of each file an agent may read whole (LF line ends). The validator reports
 ```text
 AGENTS.md 5886
 llms.txt 13655
-checklist.md 22376
-lessons/index.md 8752
-lessons/evidence.md 44460
-lessons/planning.md 17361
+checklist.md 22393
+lessons/index.md 8738
+lessons/evidence.md 44470
+lessons/planning.md 17394
 lessons/testing.md 15632
-lessons/verification.md 13566
+lessons/verification.md 13596
 lessons/review.md 11600
-lessons/rollout.md 10418
+lessons/rollout.md 10468
 lessons/operations.md 7323
-lessons/security.md 8170
+lessons/security.md 8049
 lessons/cost.md 8544
 lessons/team.md 6941
-lessons/tooling.md 10548
-lessons/context.md 13928
+lessons/tooling.md 10451
+lessons/context.md 13842
 lessons/orchestration.md 8206
-lessons/agent-failures.md 9655
-lessons/oversight.md 7663
+lessons/agent-failures.md 9686
+lessons/oversight.md 7700
 lessons/knowledge.md 6436
 lessons/measurement.md 9879
 ```

@@ -48,7 +48,7 @@ Families group the model names the cases give by maker, line and major version (
 | Model family | Names in the cases | Newest case | Lessons (model ability yes or partly) |
 | --- | --- | --- | --- |
 | Claude Opus 4.x | Claude Opus 4.6; Claude Opus 4.8; Opus 4.6 | 2026-11-03 | 42: PLN-7, PLN-8, PLN-10, PLN-12, TST-5, TST-10, TST-14, VER-3, VER-10, REV-1, REV-2, REV-3, REV-8, REV-9, ROL-5, OPS-3, SEC-2, SEC-5, SEC-9, TEM-1, TEM-6, TOL-1, TOL-6, TOL-9, TOL-10, CTX-2, CTX-4, CTX-9, ORC-1, ORC-3, ORC-5, ORC-6, AGF-1, AGF-2, AGF-3, AGF-4, AGF-5, AGF-7, AGF-9, OVS-1, OVS-2, MSR-7 |
-| Claude Sonnet 4.x | Claude Sonnet 4.5; Claude Sonnet 4.6 | 2026-11-03 | 32: PLN-7, PLN-8, PLN-10, PLN-11, PLN-12, TST-5, TST-10, VER-3, VER-7, VER-10, REV-3, REV-9, OPS-2, SEC-5, SEC-9, TEM-1, TOL-1, TOL-11, TOL-9, TOL-10, CTX-1, CTX-2, CTX-9, ORC-1, ORC-6, AGF-1, AGF-6, AGF-7, AGF-9, OVS-1, OVS-5, MSR-7 |
+| Claude Sonnet 4.x | Claude Sonnet 4.5; Claude Sonnet 4.6 | 2026-11-03 | 31: PLN-7, PLN-8, PLN-10, PLN-11, PLN-12, TST-5, TST-10, VER-3, VER-7, VER-10, REV-3, REV-9, OPS-2, SEC-5, SEC-9, TEM-1, TOL-1, TOL-11, TOL-9, TOL-10, CTX-2, CTX-9, ORC-1, ORC-6, AGF-1, AGF-6, AGF-7, AGF-9, OVS-1, OVS-5, MSR-7 |
 | Claude Opus 5.x | Opus 5.5; Claude Opus 5 | 2026-10-07 | 21: PLN-7, REV-1, REV-2, REV-3, REV-8, REV-9, ROL-5, OPS-3, SEC-2, TEM-1, TOL-6, CTX-4, ORC-1, ORC-3, ORC-5, AGF-2, AGF-3, AGF-4, AGF-5, OVS-1, OVS-2 |
 | GPT-5.x | GPT-5.6 Sol; gpt-5.5; GPT-5.5; GPT-5.4; GPT-5.3 | 2026-10-07 | 34: PLN-7, PLN-12, TST-5, TST-10, TST-14, REV-1, REV-2, REV-3, REV-8, REV-9, ROL-5, OPS-3, SEC-2, SEC-5, SEC-9, TEM-1, TEM-6, TOL-1, TOL-6, CTX-4, CTX-9, ORC-1, ORC-3, ORC-5, ORC-6, AGF-1, AGF-2, AGF-3, AGF-4, AGF-5, AGF-9, OVS-1, OVS-2, MSR-7 |
 | GPT-6.x | GPT 6 Astra | 2026-10-07 | 0: none |
@@ -76,7 +76,7 @@ Lessons whose "Against" line opens with "Disagree:", a real split between cases;
 - [Security](security.md): SEC-2, SEC-4
 - [Cost](cost.md): CST-9
 - [Rule-based tools and AI](tooling.md): TOL-4, TOL-5
-- [Context and prompts](context.md): CTX-1, CTX-6, CTX-8
+- [Context and prompts](context.md): CTX-1, CTX-6
 - [Many agents at once](orchestration.md): ORC-4, ORC-6
 - [Human oversight](oversight.md): OVS-1, OVS-2
 - [Measuring and reading results](measurement.md): MSR-4

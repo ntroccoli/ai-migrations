@@ -27,9 +27,9 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Spotify: what worked][spo-worked], [Google: who did what][goo-who].
   - Against: Disagree: GitHub switched models per slice and mid-session, trading repeatability for fit ([GitHub][gh-worked]).
   - Related view (karpathy-ideas): [plan for intelligence brownouts][k-plan-for-intelligence-brownouts], agrees.
-- **TOL-11** [stated] When several engineers drive the same rewrite, have all of them use one model; mixed models made code style and patterns drift between people.
+- **TOL-11** [stated] When several engineers drive the same rewrite, have all of them use one model; the team's stated reason is that mixed models make style and patterns drift between people.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2024–2026; newest: Claude Sonnet 4.x.
-  - Cases: [Meltwater: what worked][mlt-worked], [Meltwater: what went wrong][mlt-wrong].
+  - Cases: [Meltwater: what worked][mlt-worked].
   - Against: None found; one team's account. GitHub, with one engineer driving, switched models per slice and mid-session, trading consistency for fit ([GitHub][gh-worked]).
 - **TOL-6** [stated] Set up linters, formatters, type checks and coding instructions before the first change, and run them inside the agent's loop, not only in CI.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
@@ -65,7 +65,6 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [int-who]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#who-did-what
 [ld-worked]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked
 [mlt-worked]: ../cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-worked
-[mlt-wrong]: ../cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong
 [opw-worked]: ../cases/2026-04-20-1password-monolith-refactor.md#what-worked
 [opw-wrong]: ../cases/2026-04-20-1password-monolith-refactor.md#what-went-wrong
 [shp-worked]: ../cases/2026-09-10-shopify-react-native-to-native.md#what-worked

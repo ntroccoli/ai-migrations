@@ -44,7 +44,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
   - Cases: [Pokémon: what went wrong][vjx-wrong], [Pokémon: what worked][vjx-worked], [PagerDuty: what went wrong][pgd-wrong], [Mindstone: what went wrong][mnd-wrong].
   - Against: None found; one author's account of one tool, and he says the agent did not really follow his prompt against skipping ([Pokémon][vjx-worked]), so a prompt rule needs a check behind it, such as a count of the items skipped.
-- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against the full inventory.
+- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against an independent list, such as a search of the code.
   - Old system as oracle: yes. Depends on model ability: yes. Strength: weak. Era: 2026; newest: Claude (version unstated).
   - Cases: [LaunchDarkly: what went wrong][ld-wrong], [LaunchDarkly: what worked][ld-worked], [GitLab: what went wrong][glb-wrong].
   - Against: Even after repeated passes LaunchDarkly found skipped work later ([LaunchDarkly][ld-worked]); neither source counts what the rechecks missed, and LaunchDarkly's rechecks were questions to the same agents, while GitLab's gap was found by a person's audit ([GitLab][glb-wrong]).

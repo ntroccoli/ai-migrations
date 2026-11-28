@@ -19,9 +19,16 @@ first.
   users of the tools, one seller (LaunchDarkly); all four assertion-only.
 - **Added:** the four case files; 9 new lessons.
 - **Rules:** `docs/case-format.md`: a company whose non-AI product the case used, promoted in the
-  source as part of an AI workflow, counts as `seller-of-tool`; a period whose work ended before
-  publication, with no end given, ends at the publication month, not its year. Elixir and Erlang
-  join the languages; phase, customer, metric and database join the units.
+  source as the way to do the work in an AI workflow (not as one option among any), counts as
+  `seller-of-tool`, and the Source section says which test the case met; a period whose work ended
+  before publication, with no end given, ends at the publication month, not its year; own words
+  also means the source's mood: a talk's warning, typical case or rationale is never written as
+  what happened. Elixir and Erlang join the languages; phase, customer, metric and database join
+  the units.
+- **Scope:** monday.com's is the first runtime upgrade among the cases, a Node.js version bump
+  across a fleet of repositories whose target version the talk does not name. It is in scope as a
+  migration done with AI because agents fixed the code the bump broke in each repository (scripts
+  made the bump itself); its Context says so. A version bump with no AI step would not be.
 - **Sources kept privately:** ServiceTitan's transcript is on InfoQ, whose terms bar reposting a
   work in full, not private storage: the archive keeps the full text, the case is a summary with
   links. engineering.monday.com answers scripts with a JavaScript challenge, so no monday.com post
@@ -31,53 +38,70 @@ first.
 
 - **New lessons:** PLN-14, TST-16, VER-13, ROL-12, CST-10, TOL-11, CTX-14, ORC-7, AGF-10.
 - **Changed lessons:** PLN-1, PLN-2, PLN-3, PLN-7, PLN-9, PLN-11, TST-6, TST-12, VER-1, VER-3,
-  VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, SEC-2, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4,
-  CTX-5, CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1.
+  VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4, CTX-5,
+  CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1.
 - **Checklist:** questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12 changed, all through their guides (each "Cases, in our words"
   names what the new cases add). Checks changed in questions 2 (run the tests more than once where
   a result may vary; list those that pass only on a rerun: TST-16), 7 (say how an agent's list of
   what the old code does was rechecked: AGF-10), 8 (test data a person would look at; whether
   everyone driving agents uses one model: CTX-14, TOL-11) and 9 (rerun the whole move when its
-  design changes; recheck units passed under an earlier check: PLN-14, VER-13; ORC-7 added). The
+  design changes; recheck units passed under an earlier check: both marked "(ours)", PLN-14 and
+  VER-13 being our inferences; ORC-7 added). The
   Lessons lines of questions 11 (ROL-12) and 12 (CST-10) grew. No question added, merged or
   dropped; no sentence left (the sentence diff shows only rewordings that extend a line: Q2's "run
-  them once", the Q8 and Q9 Checks and the Lessons lines; Q5's guide line on PLN-11 dropped "in
-  one author's account", stale now that four cases back it). No field report was behind any
-  change.
-- **Strength:** PLN-11 weak to medium (LaunchDarkly, ServiceTitan and Meltwater join Shopify and
-  Pokémon; its "Disagree:" line keeps Bun, Ladybird and Pokémon, and now LaunchDarkly's phases of
-  thousands of lines); VER-9 weak to medium (monday.com gave a repository without tests tests
-  first, or a person). Other citations change no grade: each new case is assertion-only. All nine
+  them once", the Q8 and Q9 Checks and the Lessons lines; Q5's guide line on PLN-11 now names
+  Shopify's author for the maintainability claim and the other cases for stopping short). No
+  field report was behind any change.
+- **Strength:** PLN-11 weak to medium (ServiceTitan and Meltwater join Shopify and Pokémon; its
+  "Disagree:" line keeps Bun, Ladybird and Pokémon, and now LaunchDarkly, whose one-system attempt
+  failed but whose working phases were whole features of thousands of lines); VER-9 weak to medium
+  (at monday.com a repository without tests got tests first or went to a person). Other citations
+  change no grade: each new case is assertion-only. All nine
   new lessons are weak: eight rest on one case, and AGF-10 on two sellers' accounts (LaunchDarkly,
   GitLab), only one of which shows agents calling a list complete.
-- **Against and "None found":** new Against lines on PLN-2, PLN-3, ORC-2 and ORC-6 (LaunchDarkly),
-  OVS-2, ROL-3 and TST-6 (monday.com), VER-3 and CTX-5 (ServiceTitan), CTX-1 (Meltwater); CTX-8
-  now opens with "Disagree:" (Meltwater moved Claude Sonnet 4.6 to step-by-step instructions).
-  "None found" lines went from 61 to 68, seven new lessons' stated limits (plain ones stay 32);
-  "Disagree:" lines from 20 to 21.
+- **Against and "None found":** new Against lines on PLN-2, PLN-3, PLN-11, ORC-2 and ORC-6
+  (LaunchDarkly), OVS-2, ROL-3 and TST-6 (monday.com), VER-3 and CTX-5 (ServiceTitan), CTX-1 and
+  CTX-8 (Meltwater: its early trials needed step-by-step instructions, model not named). "None
+  found" lines went from 61 to 68, seven new lessons' stated limits (plain ones stay 32);
+  "Disagree:" lines stay 20.
 - **Re-checks:** TOL-2 and AGF-8 stay marked "may be outdated". monday.com's scripts bump versions
   before agents fix what broke, but the talk gives the model no notes from the rules and claims no
   anchoring (TOL-2); Meltwater lost its people's Elixir expertise, not a model's (AGF-8). No model
   family is new: Meltwater's Claude Sonnet 4.6 is in Claude Sonnet 4.x, whose "By model" row
-  gains PLN-7, PLN-11, TEM-1, TOL-11 and CTX-1 through it (27 to 32 lessons); their Meltwater
+  gains PLN-7, PLN-11, TEM-1 and TOL-11 through it (27 to 31 lessons); the post does not say
+  when the team settled on that model, so the case's Context asks for its release date to be
+  checked before the era is read from it; their Meltwater
   citations show the same behaviour as the lessons' other cases; LaunchDarkly, monday.com and
   ServiceTitan name no model.
-- **Sceptic pass:** a read-only pass on every lesson this entry touched took back three grades or
-  tags and moved four citations. ORC-2 stays weak: LaunchDarkly's phases were already separate, and
+- **Sceptic pass:** a read-only pass on every lesson this entry touched changed four grades or
+  tags (ORC-2, AGF-10, PLN-14, CTX-14), moved two citations from Cases to Against (ORC-6, PLN-3)
+  and added one (PLN-1). ORC-2 stays weak: LaunchDarkly's phases were already separate, and
   it blames building them in parallel through one autonomous system, a limit (now in Against), not
   support. AGF-10 is weak, says agents "may" call the list complete, and no longer offers repeated
   passes as the fix, which still missed work. PLN-14 is `[ours]`: the talk calls a rerun a good
   thing to be able to do and does not say the team reran. LaunchDarkly moved from Cases to Against
   in ORC-6 (a person steered each phase, not fixed code) and PLN-3 (skipped work, not inflow);
   CTX-14's oracle is partly (the report simulator judged its success); monday.com's one reliable
-  agent before the fleet joined PLN-1. Reworded: ROL-3's and OVS-2's monday.com lines (an owner,
-  a rollback path, alerts and error tracking; some auto-merge issues reached users), TOL-11's
+  agent before the fleet joined PLN-1. Reworded: ROL-3's and OVS-2's monday.com lines, TOL-11's
   GitHub line (a limit: one engineer drove there), ORC-7's Against (Asana's tracked tickets did
   worse). Kept: PLN-2's LaunchDarkly line as a plain Against (its year of groundwork fits the
   lesson), Meltwater on CST-6, and the raises of PLN-11 and VER-9. No lesson compares vendors.
+- **Outside review:** before publishing, an outside review found five places where a lesson, guide
+  or case stated as an event or motive what a source gives as a warning, a rationale or not at
+  all, all fixed: VER-3's ServiceTitan line (a warning that agents run for days on a flawed
+  checker), TOL-11 and the Meltwater case (style drift is the reason for the one-model rule, not
+  something that happened), CTX-8 (the step-by-step trials are not tied to Claude Sonnet 4.6, so
+  its "Disagree:" went), and the Q1 and Q12 guides' Meltwater lines. Also fixed: Q9's two new
+  checks marked "(ours)"; LaunchDarkly in PLN-11 and Meltwater in CTX-1 moved to Against; SEC-2
+  no longer cites ServiceTitan (a precaution, no incident), so it is unchanged by this entry;
+  monday.com's auto-merge issues "did not affect users in a big way", in the speaker's words, its
+  rollback mechanism told apart from advised alerts, its 87% counted in repos with the merged or
+  planned doubt kept, and its start versions "not given"; ServiceTitan's rerun is a claimed
+  ability and its typical results are the speaker's, not the team's; Meltwater's case now states
+  its advice to weigh shelved rewrites again, which PLN-7 cites.
 - **By case:**
   - ServiceTitan: questions 2, 5, 6, 8 and 9; lessons CTX-14, PLN-14, VER-13 (new), PLN-1, PLN-2,
-    PLN-11, TST-12, VER-3, VER-7, CTX-2, CTX-4, CTX-5, SEC-2.
+    PLN-11, TST-12, VER-3, VER-7, CTX-2, CTX-4, CTX-5.
   - monday.com: questions 2, 9, 10, 11 and 12; lessons TST-16, CST-10, ORC-7 (new), OVS-2, ROL-3,
     TST-6, VER-1, VER-3, VER-9, OVS-3, OPS-6, PLN-1.
   - LaunchDarkly: questions 1, 3, 4, 5, 6, 7, 10 and 11; lessons AGF-10 (new), PLN-2, PLN-3,
