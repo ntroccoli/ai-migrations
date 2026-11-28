@@ -602,6 +602,8 @@ test('an apply example and a range of steps carry no marker', 0,
   d => appendFileSync(RF(d), '\nAfter steps 2 to 6, reply "Apply 1A and 3B; 2 later; skip 5".\n'));
 test('a threshold beside an apply example still needs a marker', 1,
   d => appendFileSync(RF(d), '\nAfter 4 files, reply "Apply 1A and 3B; 2 later; skip 5".\n'), null, 'a threshold (a number) without a provenance marker');
+test('a quoted "Apply" with a threshold inside still needs a marker', 1,
+  d => appendFileSync(RF(d), '\nWrite "Apply a cap of 5 retries" in the record.\n'), null, 'without a provenance marker');
 
 // The checklist's guide (docs/lesson-rules.md "Checklist"): one broken copy per rule.
 const G = (d, n) => join(d, 'guide', `q${n}.md`);

@@ -623,7 +623,7 @@ function validateProvenance(rel, caseFiles, lessonCases, extra = []) {
   for (const s of sentences) {
     // Not quantities: part labels (3a, 3b), numbered references (question 1, proposals 1, 3 and 5,
     // steps 2 to 6) and a quoted owner's reply that names findings ("Apply 1A and 3B; 2 later; skip 5").
-    const clean = s.text.replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/"Apply [^"]*"/g, ' ').replace(/\b\d+[a-z]\b/g, ' ')
+    const clean = s.text.replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/"Apply ([^"]*)"/g, (q, b) => (/^(\s|[,;]|and|later|skip|\d+[A-Z]?)+$/.test(b) ? ' ' : q)).replace(/\b\d+[a-z]\b/g, ' ')
       .replace(/\b(questions?|lessons?|proposals?|steps?|Q)\s*\d+((,\s*|\s+(and|or|to)\s+)\d+)*/gi, ' ');
     const marks = [...s.text.matchAll(MARKER)].map(m => m[1]);
     marks.forEach(m => used.add(m));
