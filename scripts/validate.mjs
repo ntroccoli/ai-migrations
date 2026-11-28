@@ -621,9 +621,10 @@ function validateProvenance(rel, caseFiles, lessonCases, extra = []) {
   const sentences = [rel, ...extra].filter(x => existsSync(join(ROOT, x)))
     .flatMap(x => ruleSentences(readFileSync(join(ROOT, x), 'utf8').replace(/\r\n/g, '\n')).map(s => ({ ...s, e: at(x) })));
   for (const s of sentences) {
-    // Not quantities: part labels (3a, 3b) and numbered references (question 1, proposals 1, 3 and 5).
-    const clean = s.text.replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/\b\d+[a-z]\b/g, ' ')
-      .replace(/\b(questions?|lessons?|proposals?|Q)\s*\d+((,\s*|\s+(and|or|to)\s+)\d+)*/gi, ' ');
+    // Not quantities: part labels (3a, 3b), numbered references (question 1, proposals 1, 3 and 5,
+    // steps 2 to 6) and a quoted owner's reply that names findings ("Apply 1A and 3B; 2 later; skip 5").
+    const clean = s.text.replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/"Apply [^"]*"/g, ' ').replace(/\b\d+[a-z]\b/g, ' ')
+      .replace(/\b(questions?|lessons?|proposals?|steps?|Q)\s*\d+((,\s*|\s+(and|or|to)\s+)\d+)*/gi, ' ');
     const marks = [...s.text.matchAll(MARKER)].map(m => m[1]);
     marks.forEach(m => used.add(m));
     const why = HARD_RULE.test(clean.replace(MARKER, ' ')) ? 'a hard rule' : checkUnits(clean.replace(MARKER, ' ')).need ? 'a threshold (a number)' : '';
@@ -668,6 +669,34 @@ function validateRecordFormat() {
   const line = readFileSync(p, 'utf8').replace(/\r\n/g, '\n').match(/^Status, one of: ([^.]*)\./m);
   if (!line) err(f, 'needs the "Status, one of: ..." sentence under the record');
   else for (const s of RECORD_STATUSES) if (!line[1].split(/,\s*/).includes(s)) err(f, `"Status, one of:" must list "${s}"`);
+  validateReportTemplates(f, readFileSync(p, 'utf8').replace(/\r\n/g, '\n'));
+}
+
+// The report templates (docs/report-formats.md): behaviour checks, step 2, revisits and field reports read
+// them by label (#57, #60). Each keeps its "Path:" line and a "## Next step" block whose step 2 names
+// each file it follows by its raw URL, and the reply the owner gives. The two first-review templates also
+// keep "- Prevents:", "- Costs the owner:" and "## Other findings"; the revisit takes their finding format.
+const RAW_URL = 'https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/';
+const REPORT_TEMPLATES = [
+  { head: 'Migration review report', first: true, files: ['checklist.md', 'docs/report-formats.md'] },
+  { head: 'AI lessons review report', first: true, files: ['docs/applying-lessons.md', 'docs/report-formats.md'] },
+  { head: 'Revisit report', first: false, files: ['checklist.md', 'docs/applying-lessons.md', 'docs/report-formats.md'] },
+];
+function validateReportTemplates(f, text) {
+  for (const t of REPORT_TEMPLATES) {
+    // The first markdown block after the heading is its template.
+    const block = text.split(new RegExp(`^## ${t.head}\\n`, 'm'))[1]?.match(/^```markdown\n([\s\S]*?)^```$/m)?.[1];
+    if (!block) { err(f, `"## ${t.head}" needs its template in a markdown code block`); continue; }
+    const need = [['Path:', /^Path: \S/m], ['## Next step', /^## Next step$/m]];
+    if (t.first) need.push(['- Prevents:', /^\s+- Prevents: \S/m], ['- Costs the owner:', /^\s+- Costs the owner: \S/m], ['## Other findings', /^## Other findings$/m]);
+    for (const [label, re] of need) if (!re.test(block)) err(f, `the ${t.head} template needs its "${label}" line (step 2, revisits and behaviour checks read it)`);
+    const next = block.split(/^## Next step$/m)[1] ?? '';
+    for (const file of t.files) {
+      if (!next.includes(`(${RAW_URL}${file})`)) err(f, `the ${t.head} template's "Next step" must name ${file} by its raw URL, (${RAW_URL}${file})`);
+      else if (!existsSync(join(ROOT, file))) err(f, `the ${t.head} template's "Next step" names ${file}, which does not exist`);
+    }
+    if (next && !/^Reply "Apply what you recommended"/m.test(next)) err(f, `the ${t.head} template's "Next step" needs the owner's reply line ("Reply "Apply what you recommended", ...")`);
+  }
 }
 
 // Sizes and format limits (docs/maintaining.md "Sizes and format limits"): every name in LIMITS

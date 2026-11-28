@@ -562,6 +562,34 @@ test('a record template without "Run by:" fails', 1,
 test('a record status list without "retired" fails', 1,
   d => edit(join(d, 'docs', 'report-formats.md'), 'stopped holding, skipped, retired. A proposal', 'stopped holding, skipped. A proposal'), null, '"Status, one of:" must list "retired"');
 
+// The report templates keep the lines step 2, revisits and behaviour checks read by label (#62).
+const RF = d => join(d, 'docs', 'report-formats.md');
+const RAW = 'https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/';
+test('a report template without "Path:" fails', 1,
+  d => edit(RF(d), 'Path: first review — <no docs/ai-lessons-review.md', 'Route: first review — <no docs/ai-lessons-review.md'), null, 'the AI lessons review report template needs its "Path:" line');
+test('a report template without "Prevents:" fails', 1,
+  d => edit(RF(d), '   - Prevents: ', '   - Saves: '), null, 'the Migration review report template needs its "- Prevents:" line');
+test('a report template without "Costs the owner:" fails', 1,
+  d => edit(RF(d), '   - Costs the owner: ', '   - Costs: '), null, 'the Migration review report template needs its "- Costs the owner:" line');
+test('a report template without "Other findings" fails', 1,
+  d => edit(RF(d), '## Other findings\n- <A finding not written out in full, in one line; the owner can ask for it in full.>\n\n## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows docs/applying-lessons.md',
+    '## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows docs/applying-lessons.md'), null, 'the AI lessons review report template needs its "## Other findings" line');
+test('a report template without "Next step" fails', 1,
+  d => edit(RF(d), `## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (${RAW}checklist.md) or`,
+    `## Then\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (${RAW}checklist.md) or`), null, 'the Revisit report template needs its "## Next step" line');
+test('a "Next step" without a step 2 file URL fails', 1,
+  d => edit(RF(d), `Step 2 follows docs/applying-lessons.md step 6 (${RAW}docs/applying-lessons.md) and writes`, 'Step 2 follows docs/applying-lessons.md step 6 and writes'), null,
+  `the AI lessons review report template's "Next step" must name docs/applying-lessons.md by its raw URL`);
+test('a "Next step" without the owner\'s reply line fails', 1,
+  d => edit(RF(d), 'Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow checklist "How to run" step 9:', 'Then I follow checklist "How to run" step 9:'), null,
+  'the Migration review report template\'s "Next step" needs the owner\'s reply line');
+
+// Provenance: an owner's reply that names findings and a range of steps are not thresholds (#62); a number with a unit still is.
+test('an apply example and a range of steps carry no marker', 0,
+  d => appendFileSync(RF(d), '\nAfter steps 2 to 6, reply "Apply 1A and 3B; 2 later; skip 5".\n'));
+test('a threshold beside an apply example still needs a marker', 1,
+  d => appendFileSync(RF(d), '\nAfter 4 files, reply "Apply 1A and 3B; 2 later; skip 5".\n'), null, 'a threshold (a number) without a provenance marker');
+
 // The checklist's guide (docs/lesson-rules.md "Checklist"): one broken copy per rule.
 const G = (d, n) => join(d, 'guide', `q${n}.md`);
 test('a question without its "Guide:" line fails', 1,
