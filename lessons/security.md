@@ -13,7 +13,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Related view (karpathy-ideas): [agent security is the wild west][k-agent-security-is-the-wild-west], agrees.
 - **SEC-2** [stated] Whatever the harness exposes may get used unasked (an unlisted skill, git commands, a peer's worktree); remove what the task does not need.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: what went wrong][gh-wrong], [Bun: what went wrong][bun-wrong], [Spotify: what worked][spo-worked].
+  - Cases: [GitHub: what went wrong][gh-wrong], [Bun: what went wrong][bun-wrong], [Spotify: what worked][spo-worked], [ServiceTitan: what went wrong][stn-wrong].
   - Against: Disagree: Spotify itself is adding skills and self-gathered context because prompts grew unwieldy without them ([Spotify][spo-wrong]).
 - **SEC-3** [ours] Block destructive repository and system commands in the tool layer, not with a prompt rule, which only arrives after the damage.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Fable 5.x.
@@ -63,6 +63,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [spo-who]: ../cases/2025-11-06-spotify-honk.md#who-did-what
 [spo-worked]: ../cases/2025-11-06-spotify-honk.md#what-worked
 [spo-wrong]: ../cases/2025-11-06-spotify-honk.md#what-went-wrong
+[stn-wrong]: ../cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong
 [vjx-wrong]: ../cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-went-wrong
 [k-agent-security-is-the-wild-west]: https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2025-06-16-agent-security-is-the-wild-west.md
 [k-rethink-dependencies-supply-chain]: https://github.com/ntroccoli/karpathy-ideas/blob/main/ideas/2026-03-24-rethink-dependencies-supply-chain.md

@@ -7,8 +7,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 `[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. "Old system as oracle" (`yes`, `partly`, `no`): does the evidence rely on the old system (its tests, its outputs, its users' reports) to tell right from wrong; it says where the evidence came from, not where the lesson applies. "Depends on model ability" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. "Era": the years the cited cases ran (their publication year when they give no period), then the newest model family: the family of the most recent cited case that names a model (its highest version when it names several), `unstated` when none names one; each case lists all its models. "Strength", capped by the cases in "Cases" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. So a seller's case weighs less: a lesson that rests only on such cases is at most `medium`.
 
 - **TEM-1** [stated] The lead engineer's job becomes running the control loop: framing slices, challenging design, pushing for completeness, deciding every merge.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: numbers][gh-numbers], [GitHub: who did what][gh-who], [Bun: who did what][bun-who], [Pokémon: who did what][vjx-who], [Ladybird: who did what][lb-who].
+  - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
+  - Cases: [GitHub: numbers][gh-numbers], [GitHub: who did what][gh-who], [Bun: who did what][bun-who], [Pokémon: who did what][vjx-who], [Ladybird: who did what][lb-who], [LaunchDarkly: who did what][ld-who], [Meltwater: who did what][mlt-who].
   - Against: GitHub's split of the engineer's messages by intent was labelled by an LLM, not checked by a person ([GitHub][gh-numbers]). At PagerDuty a product manager, not an engineer, ran the loop and approved each fix, and engineers reviewed and finished the work ([PagerDuty][pgd-who]).
   - Related view (karpathy-ideas): [partial autonomy and autonomy slider][k-partial-autonomy-and-autonomy-slider], agrees.
 - **TEM-2** [stated] Count the people behind a one-engineer story (reviewers in many teams, interop, packaging and build specialists) and staff and budget for them.
@@ -40,6 +40,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [goo-checked]: ../cases/2025-04-13-google-int64-ids.md#how-it-was-checked
 [goo-who]: ../cases/2025-04-13-google-int64-ids.md#who-did-what
 [lb-who]: ../cases/2026-02-23-ladybird-libjs-rust.md#who-did-what
+[ld-who]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#who-did-what
+[mlt-who]: ../cases/2026-08-26-meltwater-rails-elixir-rewrites.md#who-did-what
 [mnd-wrong]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong
 [pgd-who]: ../cases/2026-04-13-pagerduty-rundeck-grails-7.md#who-did-what
 [slk-who]: ../cases/2024-05-22-slack-enzyme-to-rtl.md#who-did-what

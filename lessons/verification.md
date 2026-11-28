@@ -8,7 +8,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 
 - **VER-1** [stated] A clean compile or a green CI run shows the parts fit together, not that behaviour survived; plan a behavioural check after it.
   - Old system as oracle: partly. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
-  - Cases: [GitHub: what went wrong][gh-wrong], [Intel: what went wrong][int-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong], [Pokémon: what went wrong][vjx-wrong], [Spartacus: how it was checked][spa-checked], [PagerDuty: what went wrong][pgd-wrong].
+  - Cases: [GitHub: what went wrong][gh-wrong], [Intel: what went wrong][int-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong], [Pokémon: what went wrong][vjx-wrong], [Spartacus: how it was checked][spa-checked], [PagerDuty: what went wrong][pgd-wrong], [monday.com: what went wrong][mon-wrong].
   - Against: In a memory-safe target, one class of memory bugs does become a compile error ([Bun][bun-checked]), so the compiler is a real but narrow check; Bloomberg calls a clean compile a strong sign of a right change when only build files move, though it still ran the unit tests after the build ([Bloomberg][bbg-worked]).
 - **VER-2** [stated] Order gates from cheap to costly and drop a candidate at its first failure, with cheap no-change checks (whitespace only, unchanged syntax tree) up front.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Gemini (internal).
@@ -16,8 +16,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: Airbnb ran the tests before lint and type checks and retried a failed step instead of dropping the file ([Airbnb][air-worked]); Slack and Spotify send failures back to the model ([Slack][slk-worked], [Spotify][spo-checked]).
 - **VER-3** [stated] Retry a failed unit with its latest errors in a fresh prompt, cap the attempts, and hand what remains to people; this fits independent units, such as one file each.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
-  - Cases: [Airbnb: what worked][air-worked], [Google: who did what][goo-who], [Spotify: numbers][spo-numbers], [Bloomberg: who did what][bbg-who].
-  - Against: Google's developers could not tell how many retries a file would need ([Google][goo-wrong]); test feedback helped one model on Intel's battery far more than another ([Intel][int-worked]); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber][ubr-wrong]); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun][bun-practices]).
+  - Cases: [Airbnb: what worked][air-worked], [Google: who did what][goo-who], [Spotify: numbers][spo-numbers], [Bloomberg: who did what][bbg-who], [monday.com: who did what][mon-who], [ServiceTitan: what worked][stn-worked].
+  - Against: Google's developers could not tell how many retries a file would need ([Google][goo-wrong]); test feedback helped one model on Intel's battery far more than another ([Intel][int-worked]); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber][ubr-wrong]); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun][bun-practices]); ServiceTitan's agents retried on the checker's mismatch with no cap stated, and with a flawed checker ran for days ([ServiceTitan][stn-wrong]).
 - **VER-4** [stated] Give the agent one verify tool that picks the right build and test runner and returns short errors, and run it automatically before the agent may finish.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices], [Datadog: what went wrong][ddg-wrong].
@@ -32,15 +32,15 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: At GitHub the agent silenced the schema check with its waiver label and only human review caught it ([GitHub][gh-wrong]); a contract check needs its bypass behind approval.
 - **VER-7** [stated] Define done as an empty list of change sites produced by deterministic tooling and rerun on a schedule, never as the agent's own report.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Google: what worked][goo-worked], [1Password: what worked][opw-worked], [Pokémon: what worked][vjx-worked], [Spartacus: what went wrong][spa-wrong], [GitLab: what went wrong][glb-wrong].
+  - Cases: [Google: what worked][goo-worked], [1Password: what worked][opw-worked], [Pokémon: what worked][vjx-worked], [Spartacus: what went wrong][spa-wrong], [GitLab: what went wrong][glb-wrong], [ServiceTitan: what went wrong][stn-wrong].
   - Against: Google's reference search stops after a set number of hops and can miss sites ([Google][goo-wrong]); the Pokémon port's list came from markers the agent itself wrote, so it misses stubs it left unmarked ([Pokémon][vjx-worked]).
 - **VER-8** [stated] Rank failures by cost: no change is cheap, a red change costs an engineer, a green but wrong change costs trust; aim verification at the last kind.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Spotify: what went wrong][spo-wrong], [GitHub: how it was checked][gh-checked], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong].
   - Against: None found.
 - **VER-9** [stated] Where the target has no tests the agent cannot check itself: leave it out, require tests first, or budget for owners to test each change.
-  - Old system as oracle: partly. Depends on model ability: no. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices].
+  - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude (version unstated).
+  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices], [monday.com: how it was checked][mon-checked].
   - Against: Intel translated without tests on purpose to measure the repair cost afterwards ([Intel][int-checked]).
 - **VER-10** [stated] Where one change repeats across many targets, keep the pass/fail gates deterministic as the model writes more; an error a model-run gate lets through can spread to every target.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude Opus 4.x.
@@ -54,6 +54,10 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: Claude (version unstated).
   - Cases: [GitLab: what worked][glb-worked].
   - Against: None found; one seller's account, which does not say how the check works or whether it has caught anything ([GitLab][glb-wrong]).
+- **VER-13** [ours] When the checker is tightened mid-run, rerun it on every unit it already passed; agents report false successes, and an older checker may have let them through.
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2025; newest: unstated.
+  - Cases: [ServiceTitan: what went wrong][stn-wrong].
+  - Against: None found; the talk does not say whether units passed before a change were checked again.
 
 [air-worked]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked
 [bbg-who]: ../cases/2026-11-03-bloomberg-python-cpp-uplift.md#who-did-what
@@ -75,6 +79,9 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [int-checked]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#how-it-was-checked
 [int-worked]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#what-worked
 [int-wrong]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#what-went-wrong
+[mon-checked]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked
+[mon-who]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what
+[mon-wrong]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong
 [opw-worked]: ../cases/2026-04-20-1password-monolith-refactor.md#what-worked
 [pgd-wrong]: ../cases/2026-04-13-pagerduty-rundeck-grails-7.md#what-went-wrong
 [shp-checked]: ../cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked
@@ -87,6 +94,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [spo-practices]: ../cases/2025-11-06-spotify-honk.md#practices-to-copy
 [spo-worked]: ../cases/2025-11-06-spotify-honk.md#what-worked
 [spo-wrong]: ../cases/2025-11-06-spotify-honk.md#what-went-wrong
+[stn-worked]: ../cases/2025-12-16-servicetitan-metrics-dbt.md#what-worked
+[stn-wrong]: ../cases/2025-12-16-servicetitan-metrics-dbt.md#what-went-wrong
 [ubr-checked]: ../cases/2026-04-07-uber-junit4-to-junit5.md#how-it-was-checked
 [ubr-wrong]: ../cases/2026-04-07-uber-junit4-to-junit5.md#what-went-wrong
 [vjx-worked]: ../cases/2026-01-25-vjeux-pokemon-showdown-rust.md#what-worked

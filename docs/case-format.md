@@ -79,7 +79,10 @@ Field rules (all checked):
 - `author_relation`: `seller-of-tool` when the author's company sells, or promotes in the source,
   an AI tool or platform the case used, and also when a tool user writes the source in
   partnership with the tool's vendor; `user-of-tool`; `independent` (no stake in the work or
-  the tools). A seller's case weighs less; its Source section says what is sold.
+  the tools). A company whose non-AI product the case used, and which promotes that product in
+  the source as part of an AI workflow, counts as `seller-of-tool` too (LaunchDarkly's flag
+  platform, promoted as the control layer of its agents' work). A seller's case weighs less; its
+  Source section says what is sold.
 - `evidence`: how far a reader can check the claims. `independent-data` (someone outside the
   company measured it), `shown-in-source` (the source shows the data, logs, benchmark or method
   behind its numbers), `assertion-only` (numbers are stated, not shown).
@@ -97,8 +100,9 @@ Field rules (all checked):
   only as the source states it, never guessed. The basis goes in "Who did what".
 - `tools`, `models`: inline lists; `[unstated]` when the source names none. Models are named
   exactly as the source names them.
-- `period`: when the work ran, `YYYY`, `YYYY-MM`, a range `A..B` of those, or `unstated`. With
-  `models` it fixes the model era.
+- `period`: when the work ran, `YYYY`, `YYYY-MM`, a range `A..B` of those, or `unstated`. When the
+  work ended before publication and the source gives no end, end the range at the publication
+  month (`YYYY-MM`), not its year. With `models` it fixes the model era.
 - `outcome`: `completed`, `partial`, `ongoing`, `abandoned`, as the source claims it; doubts go
   in "What went wrong".
 - `cost`: what the migration cost, with its unit (money, tokens, compute), for example

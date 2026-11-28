@@ -3,6 +3,88 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-28 — sweep 4: four cases
+
+- **Covered:** four cases from sources published between 2025-12 and 2026-08: ServiceTitan's
+  reporting metrics moved to dbt MetricFlow by agents checked against a report simulator (a QCon
+  talk, InfoQ transcript); monday.com's 527 micro-frontend repositories moved to a newer Node.js
+  version by scripts and an agent fleet run from a shared board (a GitNation talk); LaunchDarkly's
+  flag-targeting UI rewritten from legacy React into TypeScript with Claude Code (a seller's
+  account: it promotes its flag platform as the control layer of the agents' work); Meltwater's
+  Rails tool rebuilt as a React front end and a small Elixir service ported to Java (one post).
+  Dropped: ZoomInfo (its terms sit behind a bot check and reportedly bar automated collection).
+  Held for a later sweep: OpenAI Habitat. One field report is collected (relation unstated, not a
+  migration); no independent report exists, so none changed anything here.
+- **Mix:** one data move, one library upgrade, two mixed moves (language and framework); three
+  users of the tools, one seller (LaunchDarkly); all four assertion-only.
+- **Added:** the four case files; 9 new lessons.
+- **Rules:** `docs/case-format.md`: a company whose non-AI product the case used, promoted in the
+  source as part of an AI workflow, counts as `seller-of-tool`; a period whose work ended before
+  publication, with no end given, ends at the publication month, not its year. Elixir and Erlang
+  join the languages; phase, customer, metric and database join the units.
+- **Sources kept privately:** ServiceTitan's transcript is on InfoQ, whose terms bar reposting a
+  work in full, not private storage: the archive keeps the full text, the case is a summary with
+  links. engineering.monday.com answers scripts with a JavaScript challenge, so no monday.com post
+  was read; the case rests on the talk's full transcript.
+
+### Checklist and lessons impact
+
+- **New lessons:** PLN-14, TST-16, VER-13, ROL-12, CST-10, TOL-11, CTX-14, ORC-7, AGF-10.
+- **Changed lessons:** PLN-1, PLN-2, PLN-3, PLN-7, PLN-9, PLN-11, TST-6, TST-12, VER-1, VER-3,
+  VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, SEC-2, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4,
+  CTX-5, CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1.
+- **Checklist:** questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 and 12 changed, all through their guides (each "Cases, in our words"
+  names what the new cases add). Checks changed in questions 2 (run the tests more than once where
+  a result may vary; list those that pass only on a rerun: TST-16), 7 (say how an agent's list of
+  what the old code does was rechecked: AGF-10), 8 (test data a person would look at; whether
+  everyone driving agents uses one model: CTX-14, TOL-11) and 9 (rerun the whole move when its
+  design changes; recheck units passed under an earlier check: PLN-14, VER-13; ORC-7 added). The
+  Lessons lines of questions 11 (ROL-12) and 12 (CST-10) grew. No question added, merged or
+  dropped; no sentence left (the sentence diff shows only rewordings that extend a line: Q2's "run
+  them once", the Q8 and Q9 Checks and the Lessons lines; Q5's guide line on PLN-11 dropped "in
+  one author's account", stale now that four cases back it). No field report was behind any
+  change.
+- **Strength:** PLN-11 weak to medium (LaunchDarkly, ServiceTitan and Meltwater join Shopify and
+  Pokémon; its "Disagree:" line keeps Bun, Ladybird and Pokémon, and now LaunchDarkly's phases of
+  thousands of lines); VER-9 weak to medium (monday.com gave a repository without tests tests
+  first, or a person). Other citations change no grade: each new case is assertion-only. All nine
+  new lessons are weak: eight rest on one case, and AGF-10 on two sellers' accounts (LaunchDarkly,
+  GitLab), only one of which shows agents calling a list complete.
+- **Against and "None found":** new Against lines on PLN-2, PLN-3, ORC-2 and ORC-6 (LaunchDarkly),
+  OVS-2, ROL-3 and TST-6 (monday.com), VER-3 and CTX-5 (ServiceTitan), CTX-1 (Meltwater); CTX-8
+  now opens with "Disagree:" (Meltwater moved Claude Sonnet 4.6 to step-by-step instructions).
+  "None found" lines went from 61 to 68, seven new lessons' stated limits (plain ones stay 32);
+  "Disagree:" lines from 20 to 21.
+- **Re-checks:** TOL-2 and AGF-8 stay marked "may be outdated". monday.com's scripts bump versions
+  before agents fix what broke, but the talk gives the model no notes from the rules and claims no
+  anchoring (TOL-2); Meltwater lost its people's Elixir expertise, not a model's (AGF-8). No model
+  family is new: Meltwater's Claude Sonnet 4.6 is in Claude Sonnet 4.x, whose "By model" row
+  gains PLN-7, PLN-11, TEM-1, TOL-11 and CTX-1 through it (27 to 32 lessons); their Meltwater
+  citations show the same behaviour as the lessons' other cases; LaunchDarkly, monday.com and
+  ServiceTitan name no model.
+- **Sceptic pass:** a read-only pass on every lesson this entry touched took back three grades or
+  tags and moved four citations. ORC-2 stays weak: LaunchDarkly's phases were already separate, and
+  it blames building them in parallel through one autonomous system, a limit (now in Against), not
+  support. AGF-10 is weak, says agents "may" call the list complete, and no longer offers repeated
+  passes as the fix, which still missed work. PLN-14 is `[ours]`: the talk calls a rerun a good
+  thing to be able to do and does not say the team reran. LaunchDarkly moved from Cases to Against
+  in ORC-6 (a person steered each phase, not fixed code) and PLN-3 (skipped work, not inflow);
+  CTX-14's oracle is partly (the report simulator judged its success); monday.com's one reliable
+  agent before the fleet joined PLN-1. Reworded: ROL-3's and OVS-2's monday.com lines (an owner,
+  a rollback path, alerts and error tracking; some auto-merge issues reached users), TOL-11's
+  GitHub line (a limit: one engineer drove there), ORC-7's Against (Asana's tracked tickets did
+  worse). Kept: PLN-2's LaunchDarkly line as a plain Against (its year of groundwork fits the
+  lesson), Meltwater on CST-6, and the raises of PLN-11 and VER-9. No lesson compares vendors.
+- **By case:**
+  - ServiceTitan: questions 2, 5, 6, 8 and 9; lessons CTX-14, PLN-14, VER-13 (new), PLN-1, PLN-2,
+    PLN-11, TST-12, VER-3, VER-7, CTX-2, CTX-4, CTX-5, SEC-2.
+  - monday.com: questions 2, 9, 10, 11 and 12; lessons TST-16, CST-10, ORC-7 (new), OVS-2, ROL-3,
+    TST-6, VER-1, VER-3, VER-9, OVS-3, OPS-6, PLN-1.
+  - LaunchDarkly: questions 1, 3, 4, 5, 6, 7, 10 and 11; lessons AGF-10 (new), PLN-2, PLN-3,
+    PLN-9, PLN-11, ORC-2, ORC-6, REV-9, ROL-2, TOL-6, TEM-1.
+  - Meltwater: questions 1, 5, 8, 11 and 12; lessons TOL-11, ROL-12 (new), CTX-8, PLN-1, PLN-7,
+    PLN-11, CTX-1, MSR-1, CST-6, TEM-1.
+
 ## 2026-11-28 — sentence diff public
 
 - **Covered:** no new sources; tooling only.

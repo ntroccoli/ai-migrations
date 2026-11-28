@@ -42,7 +42,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **REV-9** [stated] Once agents write fast, review, testing and deploy by the owning teams become the bottleneck; plan for that load from the start: reviewer capacity, evidence that eases review, priority.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2025–2026; newest: Claude Opus 4.x.
-  - Cases: [GitHub: what went wrong][gh-wrong], [Google: who did what][goo-who], [Spotify: how it was checked][spo-checked], [Bloomberg: what went wrong][bbg-wrong], [GitLab: what went wrong][glb-wrong].
+  - Cases: [GitHub: what went wrong][gh-wrong], [Google: who did what][goo-who], [Spotify: how it was checked][spo-checked], [Bloomberg: what went wrong][bbg-wrong], [GitLab: what went wrong][glb-wrong], [LaunchDarkly: what went wrong][ld-wrong].
   - Against: At Bloomberg reviewer time was not the whole limit: the moves were low priority and owners carried the deploy risk, so most PRs got no decision; its authors look to more checks inside the pipeline and to runs that owners request ([Bloomberg][bbg-wrong]). At Asana, whose engineers reviewed their own agents' pull requests twice a day, slow lint and CI held the work up, not approval ([Asana][asa-wrong]).
   - Related view (karpathy-ideas): [verification not generation is the bottleneck][k-verification-not-generation-is-the-bottleneck], agrees.
 - **REV-10** [ours] Grade a small sample of converted code against hand-converted versions with a rubric; pass rates say nothing about readability or idiom.
@@ -72,6 +72,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [goo-wrong]: ../cases/2025-04-13-google-int64-ids.md#what-went-wrong
 [lb-who]: ../cases/2026-02-23-ladybird-libjs-rust.md#who-did-what
 [lb-wrong]: ../cases/2026-02-23-ladybird-libjs-rust.md#what-went-wrong
+[ld-wrong]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong
 [mnd-checked]: ../cases/2026-07-06-mindstone-go-to-typescript.md#how-it-was-checked
 [pgd-wrong]: ../cases/2026-04-13-pagerduty-rundeck-grails-7.md#what-went-wrong
 [shp-checked]: ../cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked

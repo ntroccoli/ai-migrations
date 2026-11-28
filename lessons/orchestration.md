@@ -13,7 +13,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **ORC-2** [stated] Run agents in parallel only on changes that are independent by design; otherwise parallelism adds inconsistency.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
   - Cases: [1Password: practices to copy][opw-practices], [Asana: what went wrong][asa-wrong], [Bun: what went wrong][bun-wrong].
-  - Against: Bun split compiler errors, grouped by crate, across up to 64 agents and finished ([Bun][bun-worked]).
+  - Against: Bun split compiler errors, grouped by crate, across up to 64 agents and finished ([Bun][bun-worked]). LaunchDarkly's phases were already separate, yet building them in parallel through one autonomous system failed until a person steered one phase at a time ([LaunchDarkly][ld-wrong]).
 - **ORC-3** [stated] Peer agents on adjacent code need a named coordinator or human tiebreaker, and autonomy must stop at anything outside the agent's own branch.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: what went wrong][gh-wrong], [GitHub: practices to copy][gh-practices].
@@ -30,7 +30,11 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **ORC-6** [stated] Prefer a short leash to a complex multi-agent design where you can: fixed code picks context, order and output place, and the model translates one unit.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Intel: what worked][int-worked], [Intel: practices to copy][int-practices], [Bloomberg: what worked][bbg-worked].
-  - Against: Disagree: Bun and GitHub ran fleets of dozens of agents and finished ([Bun][bun-worked]) ([GitHub][gh-worked]), and Shopify split its Shop port across specialised subagents ([Shopify][shp-who]). Asana backs a simple design but not the short leash: a few agents with a loose goal, choosing their own files, finished, while sub-agents and tracked tickets did worse ([Asana][asa-wrong]).
+  - Against: Disagree: Bun and GitHub ran fleets of dozens of agents and finished ([Bun][bun-worked]) ([GitHub][gh-worked]), and Shopify split its Shop port across specialised subagents ([Shopify][shp-who]). Asana backs a simple design but not the short leash: a few agents with a loose goal, choosing their own files, finished, while sub-agents and tracked tickets did worse ([Asana][asa-wrong]). LaunchDarkly dropped its multi-agent system for a person steering each phase of thousands of lines, not for fixed code that picks context ([LaunchDarkly][ld-wrong]).
+- **ORC-7** [stated] Let stateless agents coordinate only through a shared board where each stage declares the rows it takes and the columns it writes; stages join without rewiring, and stuck items show where.
+  - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: unstated.
+  - Cases: [monday.com: what worked][mon-worked].
+  - Against: Asana's tracked tickets and sub-agents did worse than a few agents with a loose goal, though its agents shared one task, not pipeline stages ([Asana][asa-wrong]); the talk reports no clash or lost result between stages and does not say how two stages writing one column would be caught.
 
 [air-worked]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-worked
 [asa-wrong]: ../cases/2026-08-07-asana-enzyme-to-rtl.md#what-went-wrong
@@ -43,6 +47,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [gh-wrong]: ../cases/2026-09-16-github-copilot-runtime-rust.md#what-went-wrong
 [int-practices]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#practices-to-copy
 [int-worked]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#what-worked
+[ld-wrong]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong
+[mon-worked]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#what-worked
 [opw-practices]: ../cases/2026-04-20-1password-monolith-refactor.md#practices-to-copy
 [opw-worked]: ../cases/2026-04-20-1password-monolith-refactor.md#what-worked
 [shp-who]: ../cases/2026-09-10-shopify-react-native-to-native.md#who-did-what

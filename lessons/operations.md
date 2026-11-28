@@ -28,7 +28,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: Disagree: the Zig creator says Bun was not fuzzing before the port, against the post's claim ([Bun][bun-wrong]).
 - **OPS-6** [stated] Run bulk change jobs, by agent or by rule, as scheduled batches sized to the infrastructure, sort results into status groups, and rerun only what is stuck.
   - Old system as oracle: partly. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Gemini (internal).
-  - Cases: [Slack: what worked][slk-worked], [Google: what worked][goo-worked], [Airbnb: what worked][air-worked], [Uber: what worked][ubr-worked].
+  - Cases: [Slack: what worked][slk-worked], [Google: what worked][goo-worked], [Airbnb: what worked][air-worked], [Uber: what worked][ubr-worked], [monday.com: who did what][mon-who].
   - Against: Batches sized to the infrastructure can still outrun the people receiving them: Bloomberg's PRs went out in a few bursts while merges came at a steady rate of their own ([Bloomberg][bbg-wrong]).
 - **OPS-7** [ours] Load-test the new code for blocking and resource exhaustion; one port froze its interface on a synchronous call across the bridge.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
@@ -50,6 +50,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [glb-wrong]: ../cases/2026-07-08-gitlab-rate-limiting.md#what-went-wrong
 [goo-worked]: ../cases/2025-04-13-google-int64-ids.md#what-worked
 [mnd-worked]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-worked
+[mon-who]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what
 [shp-worked]: ../cases/2026-09-10-shopify-react-native-to-native.md#what-worked
 [shp-wrong]: ../cases/2026-09-10-shopify-react-native-to-native.md#what-went-wrong
 [slk-worked]: ../cases/2024-05-22-slack-enzyme-to-rtl.md#what-worked

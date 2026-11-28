@@ -25,7 +25,8 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
 2. **Is there a test oracle that survives the move and that the agent cannot edit?**
    Check: count the tests that exercise behaviour through a public interface (CLI, API, files
    written, a headless harness) apart from white-box tests; list public features with none; run
-   them once and list those that fail or will not run. Find golden files tied to the old
+   them, more than once where a result may vary, and list those that fail, pass only on a rerun,
+   or will not run. Find golden files tied to the old
    implementation and how they are regenerated. Find what the old system has already made and
    kept that must stay as it is (saved results, rendered files, rows), and say how it is proved
    unchanged: on a copy of the store, old and new code each process all of it, outputs compared
@@ -36,7 +37,7 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
    change first fails (build, tests, or only once deployed). Find who must approve a test change
    (CODEOWNERS, branch rules, CI, the owner); none is a finding.
    Lessons: TST-1, TST-2, TST-3, TST-4, TST-5, TST-6, TST-8, TST-10, TST-12, TST-13, TST-14, TST-15,
-   VER-5, VER-11, OVS-1.
+   TST-16, VER-5, VER-11, OVS-1.
    Guide: [guide/q2.md](guide/q2.md).
 3. **Can an agent build, check and test alone, fast, and in parallel, in both toolchains?**
    Check: find the command that builds, formats, lints and tests one unit in the old stack, and
@@ -84,28 +85,34 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
 7. **What does the old stack do implicitly?**
    Check: search the scope for behaviour the target will not give for free, with the lists for
    this kind of move in [pitfalls.md](pitfalls.md) as it says. Make a table of direct dependencies: target
-   library, version, stable release or archived (a missing framework is question 1).
-   Lessons: REV-3, OPS-4, TST-7, VER-6, SEC-5, SEC-6, AGF-3, SEC-10.
+   library, version, stable release or archived (a missing framework is question 1). Where an
+   agent listed what the old code does, say how that list was rechecked against the code.
+   Lessons: REV-3, OPS-4, TST-7, VER-6, SEC-5, SEC-6, AGF-3, SEC-10, AGF-10.
    Guide: [guide/q7.md](guide/q7.md).
 8. **Is the code uniform enough for one prompt, and what context goes with it?**
    Check: group the units by kind of code (pure logic, concurrency, OS layer, GPU or UI, data
    pipelines) and by framework, build system and style. For each group, name the context an
    agent gets: the unit's source, its neighbours' tests, good examples, mapping tables for
-   renamed fields or APIs, runtime facts a person would look at, and what a rule-based codemod
-   can do first. Say whether the model was piloted on the hardest files of each language in scope (else propose a pilot), and check the
+   renamed fields or APIs, runtime facts and test data a person would look at (records known to
+   hold useful data, sample queries), and what a rule-based codemod can do first. Say whether the
+   model was piloted on the hardest files of each language in scope (else propose a pilot), and
+   whether everyone driving agents on the move uses the same model, and check the
    largest files fit its context window. A group too varied for one prompt is a candidate to defer
    or do by hand. Search docs, agent instructions and the prompts tuned to the old engine or
    stack for advice favouring it: such a prompt raises no error on the new engine, its output is
    only worse (ours).
-   Lessons: CTX-1, CTX-2, CTX-3, CTX-5, CTX-9, CTX-10, CTX-11, CTX-12, CTX-13, TOL-2, TOL-7, TOL-9,
-   AGF-8, PLN-8, PLN-12.
+   Lessons: CTX-1, CTX-2, CTX-3, CTX-5, CTX-9, CTX-10, CTX-11, CTX-12, CTX-13, CTX-14, TOL-2, TOL-7,
+   TOL-9, TOL-11, AGF-8, PLN-8, PLN-12.
    Guide: [guide/q8.md](guide/q8.md).
 9. **How will you work the long tail, stop, and learn from failures?**
-   Check: look for a status record per unit, a way to rerun failing units by step, a retry limit
+   Check: look for a status record per unit, a way to rerun failing units by step and the whole
+   move when its design changes, whether units passed under an earlier check are checked again
+   when the check is tightened, a retry limit
    (for independent units such as files; where units depend on each other, a rule to fix the
    workflow and rerun instead), a rule for when to stop automating and finish by hand, and a place
    where a failure seen twice becomes a standing instruction, skill or eval (P6).
-   Lessons: VER-3, KNW-1, KNW-2, KNW-4, KNW-5, OVS-3, OVS-5, CTX-7, AGF-7, OPS-6, ROL-8, TST-11.
+   Lessons: VER-3, VER-13, KNW-1, KNW-2, KNW-4, KNW-5, OVS-3, OVS-5, CTX-7, AGF-7, OPS-6, ROL-8,
+   TST-11, PLN-14, ORC-7.
    Guide: [guide/q9.md](guide/q9.md).
 10. **What may the agent decide and reach alone, and who reviews?**
     Check: list the guardrails an agent could switch off (deleting or editing tests, updating
@@ -124,14 +131,14 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
     reaches, how problems are reported and watched, and how one unit's change is rolled back (for
     a single-user or internal tool: what a release and a rollback are). Not released yet: mark it
     "not applicable yet" and say what must exist before the first release.
-    Lessons: ROL-2, ROL-3, ROL-5, ROL-7, ROL-10, ROL-11, VER-1, OPS-5, OPS-8.
+    Lessons: ROL-2, ROL-3, ROL-5, ROL-7, ROL-10, ROL-11, ROL-12, VER-1, OPS-5, OPS-8.
     Guide: [guide/q11.md](guide/q11.md).
 12. **How will you measure cost and result?**
     Check: write down the manual estimate and how it was made. Measure, before the port and on
     fixed hardware, the number the product exists for (speed, latency, memory, output quality),
     and the part the port changes, if not the same path. Plan to record tokens or spend, engineer
     hours, pull requests, regressions after merge and reverts, marking measured against estimated.
-    Lessons: CST-1, CST-2, CST-6, CST-7, MSR-1, MSR-2, MSR-4, MSR-5, MSR-9, MSR-10, TST-9, KNW-3.
+    Lessons: CST-1, CST-2, CST-6, CST-7, CST-10, MSR-1, MSR-2, MSR-4, MSR-5, MSR-9, MSR-10, TST-9, KNW-3.
     Guide: [guide/q12.md](guide/q12.md).
 
 ## Starting thresholds

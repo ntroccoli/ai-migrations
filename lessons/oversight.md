@@ -13,10 +13,10 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **OVS-2** [stated] Keep the final merge with a person who checks how the agent answered CI and review, not only the diff.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: how it was checked][gh-checked], [Google: how it was checked][goo-checked], [Slack: who did what][slk-who].
-  - Against: Disagree: in Bun no person read every line; the engineer checked the reviewers instead ([Bun][bun-checked]), and an outside critic calls it unreviewed. ts-rust shipped releases whose author says he read none of the code, names no other reviewer, and gates each revision by comparison with the original's output ([ts-rust][tsr-checked]).
+  - Against: Disagree: in Bun no person read every line; the engineer checked the reviewers instead ([Bun][bun-checked]), and an outside critic calls it unreviewed. ts-rust shipped releases whose author says he read none of the code, names no other reviewer, and gates each revision by comparison with the original's output ([ts-rust][tsr-checked]). monday.com auto-merged its low-risk upgrade pull requests with no person, about 87% of repos, and kept people for the risky tail ([monday.com][mon-checked]), and some of its auto-merges caused issues that reached users ([issues][mon-wrong]).
 - **OVS-3** [stated] Decide up front where automation stops (a retry cap, a residue size, a category for people) and hand over with the failed attempt as the starting point.
   - Old system as oracle: no. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
-  - Cases: [Airbnb: what worked][air-worked], [Airbnb: practices to copy][air-practices], [1Password: practices to copy][opw-practices], [Google: who did what][goo-who], [Bloomberg: who did what][bbg-who], [Bloomberg: what went wrong][bbg-wrong], [GitLab: how it was checked][glb-checked].
+  - Cases: [Airbnb: what worked][air-worked], [Airbnb: practices to copy][air-practices], [1Password: practices to copy][opw-practices], [Google: who did what][goo-who], [Bloomberg: who did what][bbg-who], [Bloomberg: what went wrong][bbg-wrong], [GitLab: how it was checked][glb-checked], [monday.com: who did what][mon-who].
   - Against: Uber's stop rule was a revert to the old framework, not a hand-over to people ([Uber][ubr-wrong]).
 - **OVS-4** [stated] Bind each human approval to the exact text approved, such as a hash of the plan, so any later edit to the plan needs a fresh approval.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2025–2026; newest: unstated.
@@ -43,6 +43,9 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [lb-wrong]: ../cases/2026-02-23-ladybird-libjs-rust.md#what-went-wrong
 [mnd-who]: ../cases/2026-07-06-mindstone-go-to-typescript.md#who-did-what
 [mnd-wrong]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong
+[mon-checked]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked
+[mon-who]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what
+[mon-wrong]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong
 [opw-practices]: ../cases/2026-04-20-1password-monolith-refactor.md#practices-to-copy
 [shp-checked]: ../cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked
 [slk-who]: ../cases/2024-05-22-slack-enzyme-to-rtl.md#who-did-what

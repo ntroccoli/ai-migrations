@@ -44,12 +44,19 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
   - Cases: [Pokémon: what went wrong][vjx-wrong], [Pokémon: what worked][vjx-worked], [PagerDuty: what went wrong][pgd-wrong], [Mindstone: what went wrong][mnd-wrong].
   - Against: None found; one author's account of one tool, and he says the agent did not really follow his prompt against skipping ([Pokémon][vjx-worked]), so a prompt rule needs a check behind it, such as a count of the items skipped.
+- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against the full inventory.
+  - Old system as oracle: yes. Depends on model ability: yes. Strength: weak. Era: 2026; newest: Claude (version unstated).
+  - Cases: [LaunchDarkly: what went wrong][ld-wrong], [LaunchDarkly: what worked][ld-worked], [GitLab: what went wrong][glb-wrong].
+  - Against: Even after repeated passes LaunchDarkly found skipped work later ([LaunchDarkly][ld-worked]); neither source counts what the rechecks missed, and LaunchDarkly's rechecks were questions to the same agents, while GitLab's gap was found by a person's audit ([GitLab][glb-wrong]).
 
 [bbg-wrong]: ../cases/2026-11-03-bloomberg-python-cpp-uplift.md#what-went-wrong
 [bun-wrong]: ../cases/2026-07-08-bun-zig-to-rust.md#what-went-wrong
 [gh-wrong]: ../cases/2026-09-16-github-copilot-runtime-rust.md#what-went-wrong
+[glb-wrong]: ../cases/2026-07-08-gitlab-rate-limiting.md#what-went-wrong
 [goo-wrong]: ../cases/2025-04-13-google-int64-ids.md#what-went-wrong
 [int-wrong]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#what-went-wrong
+[ld-worked]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#what-worked
+[ld-wrong]: ../cases/2026-08-03-launchdarkly-react-to-typescript.md#what-went-wrong
 [mnd-wrong]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong
 [opw-wrong]: ../cases/2026-04-20-1password-monolith-refactor.md#what-went-wrong
 [pgd-wrong]: ../cases/2026-04-13-pagerduty-rundeck-grails-7.md#what-went-wrong

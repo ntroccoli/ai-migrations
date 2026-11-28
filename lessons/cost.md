@@ -27,8 +27,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Bun: numbers][bun-numbers], [GitHub: numbers][gh-numbers], [Intel: numbers][int-numbers].
   - Against: None found.
 - **CST-6** [ours] Count the work after merge (regression fixes, security rounds, fuzzing, clean-up and speed work) in what the migration cost.
-  - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [Bun: what went wrong][bun-wrong], [GitHub: what went wrong][gh-wrong].
+  - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
+  - Cases: [Bun: what went wrong][bun-wrong], [GitHub: what went wrong][gh-wrong], [Meltwater: what went wrong][mlt-wrong].
   - Against: None found.
 - **CST-7** [ours] Budget review agents as a multiple of generation (several reviewers and a fixer per writer), and ask for their share of tokens, which no case reports.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
@@ -42,6 +42,10 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Spotify: numbers][spo-numbers], [Spotify: what worked][spo-worked].
   - Against: Disagree: Airbnb built its own pipeline for one migration and finished far inside its manual estimate ([Airbnb][air-who]), and Slack's author expects custom pipelines to stay necessary ([Slack][slk-wrong]).
+- **CST-10** [stated] Route by step: scripts for the parts that give the same result every time, a cheap model for triage and easy fixes, a stronger model only when that fails.
+  - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: unstated.
+  - Cases: [monday.com: who did what][mon-who], [monday.com: what worked][mon-worked].
+  - Against: None found; the talk gives no cost figure and no share of fixes per model, so the saving is not measured.
 
 [air-who]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#who-did-what
 [air-wrong]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#what-went-wrong
@@ -59,6 +63,9 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [int-numbers]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#numbers
 [int-who]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#who-did-what
 [int-worked]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#what-worked
+[mlt-wrong]: ../cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong
+[mon-who]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#who-did-what
+[mon-worked]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#what-worked
 [pgd-wrong]: ../cases/2026-04-13-pagerduty-rundeck-grails-7.md#what-went-wrong
 [slk-wrong]: ../cases/2024-05-22-slack-enzyme-to-rtl.md#what-went-wrong
 [spo-checked]: ../cases/2025-11-06-spotify-honk.md#how-it-was-checked

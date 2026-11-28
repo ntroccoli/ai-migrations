@@ -31,7 +31,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **TST-6** [stated] Make the baseline green before agents start: fix tests that already fail and make golden files regenerable, or correct changes stall at the gate.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Google: what went wrong][goo-wrong], [Spotify: how it was checked][spo-checked].
-  - Against: Spartacus's refined protocol lets an agent go on from a red baseline, noted as an old failure, and stops only when the tests will not start ([Spartacus][spa-checked]).
+  - Against: Spartacus's refined protocol lets an agent go on from a red baseline, noted as an old failure, and stops only when the tests will not start ([Spartacus][spa-checked]); monday.com recorded each repo's baseline as it stood and had the agent fix only failures the upgrade caused ([monday.com][mon-checked]).
 - **TST-7** [ours] When a move touches numeric types or sums (a widened ID, a new engine's arithmetic), test values beyond the old range at real data sizes; small examples pass while overflow survives.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Gemini (internal).
   - Cases: [Google: what was migrated][goo-migrated], [Temporal: what went wrong][tmp-wrong].
@@ -54,7 +54,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **TST-12** [stated] Check parity on what users and downstream systems see: capture screens, raw events or query answers from old and new at the same points, ignoring values that vary per run.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude (version unstated).
-  - Cases: [Shopify: how it was checked][shp-checked], [Zalando: how it was checked][zal-checked], [Datadog: how it was checked][ddg-checked], [Temporal: how it was checked][tmp-checked].
+  - Cases: [Shopify: how it was checked][shp-checked], [Zalando: how it was checked][zal-checked], [Datadog: how it was checked][ddg-checked], [Temporal: how it was checked][tmp-checked], [ServiceTitan: how it was checked][stn-checked].
   - Against: None found; Zalando calls for visual testing without saying how it compared the two, and Shopify does not say how far parity reached beyond the flows engineers ran ([Shopify][shp-wrong]).
 - **TST-13** [stated] Make the old code's output deterministic and dumpable before porting, then run old and new side by side on real or seeded inputs and stop at the first difference.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: unstated.
@@ -69,6 +69,10 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Fable (version unstated).
   - Cases: [Checkly: what went wrong][chk-wrong].
   - Against: None found; one case, whose harness recorded outputs from the old daemon yet missed what only production's queue routing showed.
+- **TST-16** [stated] Flaky tests poison a baseline, and a pass on retry can hide a regression: run the baseline several times to set flaky tests aside, and require repeated green runs before an auto-merge.
+  - Old system as oracle: yes. Depends on model ability: no. Strength: weak. Era: 2026; newest: unstated.
+  - Cases: [monday.com: how it was checked][mon-checked], [monday.com: what went wrong][mon-wrong].
+  - Against: None found; one talk, which gives no count of flaky tests set aside or of regressions they hid.
 
 [air-checked]: ../cases/2025-04-01-airbnb-enzyme-to-rtl.md#how-it-was-checked
 [asa-checked]: ../cases/2026-08-07-asana-enzyme-to-rtl.md#how-it-was-checked
@@ -94,6 +98,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [mnd-who]: ../cases/2026-07-06-mindstone-go-to-typescript.md#who-did-what
 [mnd-worked]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-worked
 [mnd-wrong]: ../cases/2026-07-06-mindstone-go-to-typescript.md#what-went-wrong
+[mon-checked]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#how-it-was-checked
+[mon-wrong]: ../cases/2026-07-06-monday-node-upgrade-fleet.md#what-went-wrong
 [shp-checked]: ../cases/2026-09-10-shopify-react-native-to-native.md#how-it-was-checked
 [shp-wrong]: ../cases/2026-09-10-shopify-react-native-to-native.md#what-went-wrong
 [slk-practices]: ../cases/2024-05-22-slack-enzyme-to-rtl.md#practices-to-copy
@@ -102,6 +108,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [spa-wrong]: ../cases/2026-04-13-lutz-leonhardt-spartacus-signal-forms.md#what-went-wrong
 [spo-checked]: ../cases/2025-11-06-spotify-honk.md#how-it-was-checked
 [spo-practices]: ../cases/2025-11-06-spotify-honk.md#practices-to-copy
+[stn-checked]: ../cases/2025-12-16-servicetitan-metrics-dbt.md#how-it-was-checked
 [tmp-checked]: ../cases/2026-09-02-temporal-billing-store-clickhouse.md#how-it-was-checked
 [tmp-wrong]: ../cases/2026-09-02-temporal-billing-store-clickhouse.md#what-went-wrong
 [tsr-checked]: ../cases/2026-10-07-ping-tsgo-to-rust.md#how-it-was-checked

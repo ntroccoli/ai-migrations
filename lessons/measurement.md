@@ -7,8 +7,8 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 `[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. "Old system as oracle" (`yes`, `partly`, `no`): does the evidence rely on the old system (its tests, its outputs, its users' reports) to tell right from wrong; it says where the evidence came from, not where the lesson applies. "Depends on model ability" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. "Era": the years the cited cases ran (their publication year when they give no period), then the newest model family: the family of the most recent cited case that names a model (its highest version when it names several), `unstated` when none names one; each case lists all its models. "Strength", capped by the cases in "Cases" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. So a seller's case weighs less: a lesson that rests only on such cases is at most `medium`.
 
 - **MSR-1** [ours] Treat savings measured against a manual effort that never ran as self-estimates; record the basis beside each figure and never add them across cases.
-  - Old system as oracle: no. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Fable 5.x.
-  - Cases: [Google: what went wrong][goo-wrong], [Spotify: numbers][spo-numbers], [Airbnb: numbers][air-numbers], [Slack: numbers][slk-numbers], [Bun: numbers][bun-numbers], [1Password: what went wrong][opw-wrong], [PagerDuty: numbers][pgd-numbers], [Mindstone: numbers][mnd-numbers].
+  - Old system as oracle: no. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Sonnet 4.x.
+  - Cases: [Google: what went wrong][goo-wrong], [Spotify: numbers][spo-numbers], [Airbnb: numbers][air-numbers], [Slack: numbers][slk-numbers], [Bun: numbers][bun-numbers], [1Password: what went wrong][opw-wrong], [PagerDuty: numbers][pgd-numbers], [Mindstone: numbers][mnd-numbers], [Meltwater: what went wrong][mlt-wrong].
   - Against: Google's estimate at least agrees with its measured shares of model-made edits ([Google][goo-numbers]).
 - **MSR-2** [ours] For every success rate ask out of what (attempted, opened, merged, dropped from scope), and report each measure with its base; bases differed several-fold.
   - Old system as oracle: no. Depends on model ability: no. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
@@ -62,6 +62,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 [goo-who]: ../cases/2025-04-13-google-int64-ids.md#who-did-what
 [goo-wrong]: ../cases/2025-04-13-google-int64-ids.md#what-went-wrong
 [int-who]: ../cases/2026-08-24-intel-ideas-c-to-rust.md#who-did-what
+[mlt-wrong]: ../cases/2026-08-26-meltwater-rails-elixir-rewrites.md#what-went-wrong
 [mnd-numbers]: ../cases/2026-07-06-mindstone-go-to-typescript.md#numbers
 [opw-context]: ../cases/2026-04-20-1password-monolith-refactor.md#context
 [opw-who]: ../cases/2026-04-20-1password-monolith-refactor.md#who-did-what
