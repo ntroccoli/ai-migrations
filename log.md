@@ -3,6 +3,23 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-11-28 — sentence diff public
+
+- **Covered:** no new sources; tooling only.
+- **Sentence diff:** `scripts/check-moved.mjs <old file> <new files...>` prints each sentence of the
+  old file found word for word in no new file, so anyone cutting or moving text can show no rule was
+  lost; `docs/maintaining.md` "Sizes and format limits" points to it (it was a maintainer-only script).
+- **Validator:** each report template in `docs/report-formats.md` must keep its "Path:" line, its
+  "Next step" block with the step 2 file links and the owner's reply, and (first reviews) "Prevents:",
+  "Costs the owner:" and "Other findings". A quoted owner's reply that names findings, or a range of
+  steps, no longer counts as a threshold needing a provenance marker.
+
+### Checklist and lessons impact
+
+- **New lessons:** none.
+- **Changed lessons:** none.
+- **Checklist:** no question changed.
+
 ## 2026-11-21 — recommend by the cost seen
 
 - **Covered:** no new sources. Why: in another collection's review method, gaps graded against

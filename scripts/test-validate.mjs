@@ -504,6 +504,19 @@ test('check-copy still flags the same run in the body', 1, d => {
   edit(caseFile(d, BUN), '\n## Source\n', `\n## Source\n\nIt used ${BUN_TOOLS}.\n`);
   return [caseFile(d, BUN), srcFile(d, BUN_TOOLS)];
 }, null, null, 'check-copy.mjs');
+// check-moved (docs/maintaining.md "Sizes and format limits"): a sentence moved to another file is found,
+// markers and markdown ignored; a sentence dropped is printed and the exit is 1.
+const MOVED = 'Remove a sentence only when it duplicates a live line or is stale, never for a size.';
+const movedCopy = (d, keep) => {
+  const old = join(d, 'docs', 'maintaining.md'), a = join(d, 'a.md'), b = join(d, 'b.md');
+  const t = readFileSync(old, 'utf8').replace(/\r\n/g, '\n');
+  const i = t.indexOf('Removing or moving text');
+  writeFileSync(a, t.slice(0, i));
+  writeFileSync(b, t.slice(i).replace(MOVED, keep ? `**Remove** a sentence only when it duplicates a live line or is stale, never for a size (P1).` : ''));
+  return [old, a, b];
+};
+test('check-moved finds a sentence moved to another file', 0, d => movedCopy(d, true), null, '0 of', 'check-moved.mjs');
+test('check-moved prints a sentence dropped', 1, d => movedCopy(d, false), null, MOVED.toLowerCase(), 'check-moved.mjs');
 // GENERATED_FILES (scripts/lib.mjs) must name exactly what the build writes: the private gate reads it.
 test('build refuses a GENERATED_FILES list out of step', 1,
   d => edit(join(d, 'scripts', 'lib.mjs'), "'lessons/evidence.md', ", ''), ['--check'], 'GENERATED_FILES', 'build.mjs');

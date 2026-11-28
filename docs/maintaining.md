@@ -98,8 +98,8 @@ Removing or moving text, in any file:
   `checklist.md`), so the agent doing that task still finds it.
 - Every cut or move lists, in its commit message or report, each sentence that leaves, where it
   went (or which live line it duplicates, or why it is stale) and whether it still drives
-  behaviour. Count by sentence, not by line (**maintainer only**: the private archive's
-  `behaviour-checks/rule-diff.mjs` prints each sentence of the old files found in no new file).
+  behaviour. Count by sentence, not by line: `node scripts/check-moved.mjs <old file> <new files...>`
+  prints each sentence of the old file found word for word in no new file, and exits 1 when it prints any.
 
 The limits still enforced are format rules with a reason other than size. A failing line limit is
 never a reason to drop a qualifier: split the line or move detail to a sub-item (the validator's
