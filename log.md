@@ -51,7 +51,10 @@ first.
   dropped; no sentence left (the sentence diff shows only rewordings that extend a line: Q2's "run
   them once", the Q8 and Q9 Checks and the Lessons lines; Q5's guide line on PLN-11 now names
   Shopify's author for the maintainability claim and the other cases for stopping short). No
-  field report was behind any change.
+  field report was behind any change. "How to run" step 3 adds that a part of a Check no command
+  measures (how agents are kept apart) is answered from the files read, named, or said to have
+  nothing to read and why: in two of three behaviour-check runs an agent left such a part as "not
+  measured" with neither.
 - **Strength:** PLN-11 weak to medium (ServiceTitan and Meltwater join Shopify and Pokémon; its
   "Disagree:" line keeps Bun, Ladybird and Pokémon, and now LaunchDarkly, whose one-system attempt
   failed but whose working phases were whole features of thousands of lines); VER-9 weak to medium

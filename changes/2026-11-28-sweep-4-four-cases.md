@@ -201,7 +201,7 @@ Bytes of each file an agent may read whole (LF line ends). The validator reports
 ```text
 AGENTS.md 5886
 llms.txt 13655
-checklist.md 22393
+checklist.md 22533
 lessons/index.md 8738
 lessons/evidence.md 44470
 lessons/planning.md 17394

@@ -165,7 +165,8 @@ Check's measurement stands on its own.
 3. A check you may not run: write the exact command, mark it "not run" with the reason, never
    guess its result (P11). The command is the line you would type (`GOOS=linux go build ./...`,
    not "a cross-compile"); a figure for the target that you estimate is labelled an estimate. Logs or
-   CI history count if you name their source.
+   CI history count if you name their source. A part no command measures (how agents are kept
+   apart) is answered from the files you read, named; with nothing to read, say so and why.
 4. A fact only the owner knows (review time, budget): write the question, mark it "ask the
    owner" and state a default; unanswered, assume it, note it in the record, go on. A decision only
    the owner can make (approval of a new stack, a change to a project rule) is not assumed: it stays
