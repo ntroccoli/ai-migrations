@@ -199,7 +199,7 @@ PLN-12.words 9889fbdb
 PLN-13.words 3701a316
 PLN-14.words 2be2f8ad
 TST-1.words bf71fd1b
-TST-2.words da19cf40
+TST-2.words 215c4ff5
 TST-3.words f62808e1
 TST-4.words 3d94f49b
 TST-5.words 04a1cc17
@@ -247,7 +247,7 @@ ROL-6.words d58a7546
 ROL-7.words da8698bc
 ROL-8.words 816552eb
 ROL-9.words 51c4b522
-ROL-10.words b04a6af6
+ROL-10.words eedc130d
 ROL-11.words 30045960
 ROL-12.words d8b85771
 OPS-1.words ea0ed53f

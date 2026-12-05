@@ -511,7 +511,7 @@ test('a new citation alone lists the lesson under Citations only, and the entry 
 });
 test('a reworded lesson with a new citation is listed as changed', 1, d => {
   impactEntry(d); addCitation(d);
-  edit(L(d, 'review'), 'people spend their attention on architecture', 'people spend their time on architecture');
+  edit(L(d, 'review'), '- **REV-2** [stated] ', '- **REV-2** [stated] Reworded: '); // survives a rewording of the lesson
   node(d, 'build.mjs', []);
   if (!/^- Changed lessons: REV-2\n- Citations only: none$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
 }, null, 'a test update: the impact part misses REV-2');
