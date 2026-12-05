@@ -26,6 +26,14 @@ line alone changed, which it does not measure again nor reopen a closed row for.
 fingerprints of "2026-11-28 — sentence diff public" were computed from commit 84fcf6d, the state that
 file records (its whole fingerprints match), on 2026-12-05.
 
+Each lesson has two fingerprints too: its tag, words, oracle, model and strength tags, cited cases and
+Against line (`<ID>`), and the same without the cited cases (`<ID>.words`). A changes file lists under
+"Changed lessons" the lessons whose `.words` print changed, which a revisit reads again, and under
+"Citations only" those whose cited cases alone changed, which it does not read again nor reopen a
+closed row for; the log entry need not name them. Files up to "2026-11-28 — sweep 4: four cases"
+list both kinds under "Changed lessons"; "2026-12-05 — method leftovers" carries the `.words` prints
+since #74.
+
 ## Corrections
 
 `corrections.md` is hand-written and validated. It lists what we published wrong in a way a

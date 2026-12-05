@@ -488,6 +488,20 @@ test('a change to a question\'s guide alone lists it under Guide only, not Chang
   node(d, 'build.mjs', []);
   if (!/^- Changed questions: none\n- Guide only: Q5$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
 }, null, 'its "- **Checklist:**" line misses question Q5');
+// A citation added to REV-2 (Slack), with the Era it then needs.
+const addCitation = d => edit(L(d, 'review'), 'Era: 2026; newest: Claude Opus 5.x.\n  - Cases: [GitHub: who did what][gh-who], [Bun: how it was checked][bun-checked].',
+  'Era: 2024–2026; newest: Claude Opus 5.x.\n  - Cases: [GitHub: who did what][gh-who], [Bun: how it was checked][bun-checked], [Slack: who did what][slk-who].');
+test('a new citation alone lists the lesson under Citations only, and the entry need not name it', 0, d => {
+  impactEntry(d); addCitation(d);
+  node(d, 'build.mjs', []);
+  if (!/^- Changed lessons: none\n- Citations only: REV-2$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
+});
+test('a reworded lesson with a new citation is listed as changed', 1, d => {
+  impactEntry(d); addCitation(d);
+  edit(L(d, 'review'), 'people spend their attention on architecture', 'people spend their time on architecture');
+  node(d, 'build.mjs', []);
+  if (!/^- Changed lessons: REV-2\n- Citations only: none$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
+}, null, 'a test update: the impact part misses REV-2');
 // --staged (a writer's scratch copy, #72): lessons changed after the newest entry fail its impact part
 // without the flag; with it only that part is skipped, and other problems still fail.
 const NEWEST = logEntries(readFileSync(LOG, 'utf8'))[0];

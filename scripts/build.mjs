@@ -368,7 +368,8 @@ out['llms.txt'] = [
     'below), reported in the revisit template.',
   '4. Say in one line which path you took and why, first in your answer (the report\'s "Path:" line).',
   `5. ${NO_CHANGE_RULE} A skipped item, or an owner's choice recorded against a lesson, is proposed again only for a ` +
-    'new or changed lesson (lessons route), a question listed as changed, not "Guide only" (migration route), or a ' +
+    'lesson listed as new or changed, not "Citations only" (lessons route), a question listed as changed, not "Guide ' +
+    'only" (migration route), or a ' +
     'changed measurement; say which.',
   '6. Each option the agent favours gives what it prevents (the cost seen here, or in which cases) and what it costs ' +
     'the owner each week; an option that adds a running cost with no cost seen here leans later (checklist step 7, ' +
@@ -403,8 +404,9 @@ out['llms.txt'] = [
     'stop. Else list first the rows ' +
     'waiting for first use past their check-by date, with their owner; then, for each ' +
     `[log.md](${RAW_BASE}/log.md) entry newer than your record's, read changes/<entry>.md (newest: [${NEWEST.slug}](${RAW_BASE}/changes/${NEWEST.slug}.md)), ` +
-    'the lesson IDs and questions it added, changed or removed, up to its line "Below is for the maintainer". Measure ' +
-    'again only the questions listed as changed, not those listed "Guide only".',
+    'the lesson IDs and questions it added, changed or removed, up to its line "Below is for the maintainer". Read ' +
+    'again only the lessons listed as changed, not "Citations only", and measure again only the questions listed as ' +
+    'changed, not "Guide only".',
   `- Relative links inside these files resolve against the raw URL of the file that holds them (under ${RAW_BASE}/).`, '',
   '## Lessons', '',
   `The aspect pages (tag counts per page: [lessons/index.md](${RAW_BASE}/lessons/index.md)). Choose lessons in ` +

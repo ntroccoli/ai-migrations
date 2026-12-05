@@ -186,7 +186,7 @@ keeps its finding in that cell. One status per row: a proposal with parts gets a
 "Assumed: <question> — <default>, <date>". An owner's choice that differs from a lesson or a
 question's guide goes there too, one line each: "Owner's choice: #<row> <ID> — <what was chosen>;
 reason: <why>; words: "<the owner's words>"; <date>". A revisit proposes a skipped row or an owner's
-choice again only for a new or changed lesson (an AI lessons record), a question listed under
+choice again only for a lesson listed as new or changed, not "Citations only" (an AI lessons record), a question listed under
 "Changed questions", not "Guide only" (a migration record), or a changed measurement, and says which.
 "Event that proves it" is the report's line of that name; records written before 2026-12-05 call
 the column "Event that shows it" and keep it.

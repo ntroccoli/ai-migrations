@@ -382,16 +382,20 @@ export function logEntries(text) {
     return { head, date, title, slug, body };
   });
 }
-// The part of a lesson a revisit cares about: its tag and words, oracle, model and strength tags, the
-// cases it cites and its Against line (not the Era, which follows the cases, nor Related view).
+// The part of a lesson a revisit cares about, two prints each: "<ID>" over its tag and words, oracle,
+// model and strength tags, the cases it cites and its Against line (not the Era, which follows the
+// cases, nor Related view); "<ID>.words" over the same without the cited cases. A revisit reads a
+// lesson whose ".words" print changed as changed; one whose whole print alone changed is "Citations
+// only" (a case added or removed, the lesson's words and strength the same).
 const print = s => createHash('sha256').update(s.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 8);
 export function lessonPrints(pages) {
-  const out = new Map();
+  const whole = new Map(), words = new Map();
   for (const p of pages) for (const l of p.lessons) {
-    const m = lessonMeta(l);
-    out.set(l.id, print([l.tag, l.text, m.oracle, m.model, m.strength, casesOf(l, p.refs).sort().join(' '), sub(l, 'Against') || ''].join('\n')));
+    const m = lessonMeta(l), against = sub(l, 'Against') || '';
+    whole.set(l.id, print([l.tag, l.text, m.oracle, m.model, m.strength, casesOf(l, p.refs).sort().join(' '), against].join('\n')));
+    words.set(`${l.id}.words`, print([l.tag, l.text, m.oracle, m.model, m.strength, against].join('\n')));
   }
-  return out;
+  return new Map([...whole, ...words]);
 }
 // The checklist's questions, Q1..Qn, two prints each: "Q<n>" over its whole text (title, Check, Lessons,
 // Guide) and, when `guides` (Map "Q<n>" -> text of guide/q<n>.md) is given, its guide; "Q<n>.check" over
@@ -433,7 +437,8 @@ export function diffPrints(before, after) {
     gone: ids(before).filter(k => !after.has(k)),
   };
 }
-export const CHANGE_LINES = { 'Added lessons': 'lessons.added', 'Changed lessons': 'lessons.changed', 'Lessons gone': 'lessons.gone',
+export const CHANGE_LINES = { 'Added lessons': 'lessons.added', 'Changed lessons': 'lessons.changed',
+  'Citations only': 'lessons.citations', 'Lessons gone': 'lessons.gone',
   'Added questions': 'questions.added', 'Changed questions': 'questions.changed', 'Guide only': 'questions.guide',
   'Questions gone': 'questions.gone' };
 // Read a changes file: its lists and its fingerprints (the state after its entry).
@@ -445,7 +450,7 @@ export function parseChanges(text) {
     lists[label] = !m || m[1] === 'none' ? [] : m[1].split(', ').map(s => s.trim());
   }
   const state = new Map((t.split(/^## State after this entry$/m)[1] || '').split('\n')
-    .map(l => l.match(/^([A-Z]{3}-\d+|Q\d+(?:\.check)?) ([0-9a-f]{8})$/)).filter(Boolean).map(m => [m[1], m[2]]));
+    .map(l => l.match(/^([A-Z]{3}-\d+(?:\.words)?|Q\d+(?:\.check)?) ([0-9a-f]{8})$/)).filter(Boolean).map(m => [m[1], m[2]]));
   // Older entries' files have no sizes: the report then says so.
   const sizes = new Map((t.split(/^## Sizes after this entry$/m)[1] || '').split('\n')
     .map(l => l.match(/^(\S+\.(?:md|txt)) (\d+)$/)).filter(Boolean).map(m => [m[1], Number(m[2])]));
@@ -455,10 +460,13 @@ export function parseChanges(text) {
 export function renderChanges(entry, prev, lessons, questions, generated, sizes = new Map()) {
   const before = prev?.state ?? new Map();
   const pick = (m, re) => new Map([...m].filter(([k]) => re.test(k)));
-  const WHOLE = /^Q\d+$/, CHECK = /^Q\d+\.check$/;
-  const l = diffPrints(pick(before, /^[A-Z]{3}-/), lessons), q = diffPrints(pick(before, WHOLE), pick(questions, WHOLE));
-  // A previous state without ".check" prints (files before 2026-12-05) cannot tell the two apart: every
-  // changed question then counts as changed.
+  const WHOLE = /^Q\d+$/, CHECK = /^Q\d+\.check$/, LESSON = /^[A-Z]{3}-\d+$/, WORDS = /^[A-Z]{3}-\d+\.words$/;
+  const l = diffPrints(pick(before, LESSON), pick(lessons, LESSON)), q = diffPrints(pick(before, WHOLE), pick(questions, WHOLE));
+  // A previous state without ".words" or ".check" prints (files before #74 or before 2026-12-05) cannot
+  // tell the two kinds apart: every changed lesson or question then counts as changed.
+  const wordsBefore = pick(before, WORDS), wordsNow = pick(lessons, WORDS);
+  const lessonChanged = l.changed.filter(k => !wordsBefore.size || wordsBefore.get(`${k}.words`) !== wordsNow.get(`${k}.words`));
+  const citationsOnly = l.changed.filter(k => !lessonChanged.includes(k));
   const checkBefore = pick(before, CHECK), checkNow = pick(questions, CHECK);
   const checkChanged = q.changed.filter(k => !checkBefore.size || checkBefore.get(`${k}.check`) !== checkNow.get(`${k}.check`));
   const guideOnly = q.changed.filter(k => !checkChanged.includes(k));
@@ -470,14 +478,17 @@ export function renderChanges(entry, prev, lessons, questions, generated, sizes 
       'lesson IDs and checklist questions (Q1 is question 1). A revisit reads these lines for every entry newer than ' +
       'the one its record names, then only the lessons and questions they list.', '',
     `- Added lessons: ${list(l.added)}`,
-    `- Changed lessons: ${list(l.changed)}`,
+    `- Changed lessons: ${list(lessonChanged)}`,
+    `- Citations only: ${list(citationsOnly)}`,
     `- Lessons gone: ${list(l.gone)}`,
     `- Added questions: ${list(q.added)}`,
     `- Changed questions: ${list(checkChanged)}`,
     `- Guide only: ${list(guideOnly)}`,
     `- Questions gone: ${list(q.gone)}`, '',
-    'A lesson counts as changed when its tag, words, oracle, model or strength tag, cited cases or Against line ' +
-      'changed. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" ' +
+    'A lesson counts as changed when its tag, words, oracle, model or strength tag or Against line changed: a ' +
+      'revisit reads it again. "Citations only" lists the lessons whose cited cases alone changed (a case added ' +
+      'or removed, the words and strength the same); a revisit does not read it again nor reopen a closed row ' +
+      'for it. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" ' +
       'lists the questions whose guide (guide/q<n>.md) or Lessons line changed and nothing else: the evidence behind ' +
       'the question, not what to measure; a revisit does not measure it again or reopen a closed row for it.', '',
     'Below is for the maintainer: a revisit stops reading here.', '',

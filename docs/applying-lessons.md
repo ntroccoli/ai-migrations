@@ -118,7 +118,9 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      `changes/`, named by the entry's date and title (`2026-11-14 — third update` is
      `changes/2026-11-14-third-update.md`), up to its line "Below is for the maintainer": the
      lesson IDs and checklist questions added, changed or removed; open
-     only those lessons, and measure them as in step 4.
+     only those lessons, and measure them as in step 4. A lesson listed under "Citations only" (a case
+     added or removed, its words and strength the same) is not read again and reopens no closed row:
+     a new or changed lesson below means one listed as added or changed.
    - Lint: list the applied lessons that a newer lesson now contradicts or supersedes, and the
      record's items whose lesson changed.
    - Closed items stay closed (P6): a skipped or declined item, or an owner's choice recorded

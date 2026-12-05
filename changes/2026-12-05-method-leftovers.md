@@ -6,13 +6,14 @@ What this [log.md](../log.md) entry added, changed or removed, since "2026-11-28
 
 - Added lessons: none
 - Changed lessons: none
+- Citations only: none
 - Lessons gone: none
 - Added questions: none
 - Changed questions: Q4
 - Guide only: Q1, Q2, Q3, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12
 - Questions gone: none
 
-A lesson counts as changed when its tag, words, oracle, model or strength tag, cited cases or Against line changed. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" lists the questions whose guide (guide/q<n>.md) or Lessons line changed and nothing else: the evidence behind the question, not what to measure; a revisit does not measure it again or reopen a closed row for it.
+A lesson counts as changed when its tag, words, oracle, model or strength tag or Against line changed: a revisit reads it again. "Citations only" lists the lessons whose cited cases alone changed (a case added or removed, the words and strength the same); a revisit does not read it again nor reopen a closed row for it. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" lists the questions whose guide (guide/q<n>.md) or Lessons line changed and nothing else: the evidence behind the question, not what to measure; a revisit does not measure it again or reopen a closed row for it.
 
 Below is for the maintainer: a revisit stops reading here.
 
@@ -183,6 +184,168 @@ MSR-7 58723657
 MSR-8 17802b12
 MSR-9 a0f3c084
 MSR-10 ca2e74fb
+PLN-1.words 0c04a831
+PLN-2.words 6c5e923d
+PLN-3.words e2c271cc
+PLN-4.words 7b3961da
+PLN-5.words bbad6843
+PLN-6.words 177a2f00
+PLN-7.words 2eb4f868
+PLN-8.words 95575755
+PLN-9.words b76bd465
+PLN-10.words bfeadeb6
+PLN-11.words ce2a24a5
+PLN-12.words 0dd1c2f0
+PLN-13.words a8d74c59
+PLN-14.words 0d538db9
+TST-1.words 409745e2
+TST-2.words 7031153e
+TST-3.words 0653a154
+TST-4.words 18e641ac
+TST-5.words b66e467b
+TST-6.words b9451142
+TST-7.words 2cf48c6b
+TST-8.words de97a269
+TST-9.words f1197e90
+TST-10.words d5343088
+TST-11.words ad22a26a
+TST-12.words 28ccb15e
+TST-13.words a4f84654
+TST-14.words aa70f430
+TST-15.words 9e7c5da7
+TST-16.words 5a47935a
+VER-1.words 7a08207b
+VER-2.words 14ca13b5
+VER-3.words 3134c2c7
+VER-4.words e3847781
+VER-5.words 8268e386
+VER-6.words 990dcbba
+VER-7.words 2385eb86
+VER-8.words c244ac8a
+VER-9.words 01004184
+VER-10.words 97ce2ef1
+VER-11.words 2af47333
+VER-12.words e08bfaf2
+VER-13.words 0ca703a9
+REV-1.words ace5882a
+REV-2.words a7a904da
+REV-3.words 06de9127
+REV-4.words f4e98d97
+REV-5.words be3641e0
+REV-6.words b62f58b6
+REV-7.words 9d813e52
+REV-8.words fb71718e
+REV-9.words f9aea6b2
+REV-10.words 9a149813
+REV-11.words 064f4734
+ROL-1.words 62132ed5
+ROL-2.words ab2e1f16
+ROL-3.words 47ae37e6
+ROL-4.words 3882eeec
+ROL-5.words f0df032d
+ROL-6.words 22b76fec
+ROL-7.words 26c675a3
+ROL-8.words 0e800b7c
+ROL-9.words a7899cda
+ROL-10.words 15e60379
+ROL-11.words 9537517b
+ROL-12.words ea983dea
+OPS-1.words 415cff0f
+OPS-2.words 5e893c02
+OPS-3.words 1b663278
+OPS-4.words 675b2a84
+OPS-5.words b168ca97
+OPS-6.words 08d0b8f2
+OPS-7.words f129befd
+OPS-8.words 981693ce
+SEC-1.words 49137394
+SEC-2.words 346f7c7c
+SEC-3.words fdcdb1f3
+SEC-4.words d8f3473e
+SEC-5.words 6c3573f9
+SEC-6.words 90bab2b8
+SEC-7.words e9c77ec3
+SEC-8.words 04ac388f
+SEC-9.words 270557b3
+SEC-10.words 25559dc1
+CST-1.words 34b14ac3
+CST-2.words 5a8607b4
+CST-3.words 3576fbe9
+CST-4.words 292626d4
+CST-5.words 5fa3b339
+CST-6.words afcd549d
+CST-7.words dbf6b5d0
+CST-8.words 6c580f12
+CST-9.words 01eaf9bd
+CST-10.words 2f940976
+TEM-1.words 73385044
+TEM-2.words dffaf892
+TEM-3.words 91a0bc8d
+TEM-4.words e50bb8bf
+TEM-5.words 525fb1b7
+TEM-6.words a51509aa
+TOL-1.words f3addc71
+TOL-2.words 1c9465b1
+TOL-3.words d2d24f0c
+TOL-4.words b51138bf
+TOL-5.words c40aa76f
+TOL-11.words c843d6f8
+TOL-6.words f94352ab
+TOL-7.words 5b1f7915
+TOL-8.words 9c634369
+TOL-9.words bc810eae
+TOL-10.words 7704fec3
+CTX-1.words 79e312f5
+CTX-2.words 84e75d34
+CTX-3.words 06cc4c52
+CTX-4.words 08d5ad35
+CTX-5.words 94febe86
+CTX-6.words 1a693f49
+CTX-7.words 3b7bc57f
+CTX-8.words ce1e7fba
+CTX-9.words 69f37f94
+CTX-10.words 0a4cb194
+CTX-11.words 3960a459
+CTX-12.words 1d0721e2
+CTX-13.words e9d97b6e
+CTX-14.words 09dc737e
+ORC-1.words 20c393e4
+ORC-2.words 589c1421
+ORC-3.words 2622f1f3
+ORC-4.words 815e97b3
+ORC-5.words f46140cf
+ORC-6.words 628e755f
+ORC-7.words d4e125a1
+AGF-1.words 31daf528
+AGF-2.words deaa38ed
+AGF-3.words a6222601
+AGF-4.words fcb36072
+AGF-5.words 3f9fa259
+AGF-6.words be7239df
+AGF-7.words 9b2bd046
+AGF-8.words d1f7a85e
+AGF-9.words ab934d3d
+AGF-10.words 1a355d9a
+OVS-1.words bc5da6be
+OVS-2.words 81c6f3a5
+OVS-3.words 4b9774af
+OVS-4.words ccb4d095
+OVS-5.words 8507185f
+KNW-1.words cec6c146
+KNW-2.words 86a90b96
+KNW-3.words 18b5033c
+KNW-4.words 3258e917
+KNW-5.words 4b90b372
+MSR-1.words 852c0b68
+MSR-2.words fd41b664
+MSR-3.words b130f14a
+MSR-4.words 39b313ae
+MSR-5.words b69eab64
+MSR-6.words de829fb6
+MSR-7.words af74e819
+MSR-8.words 2f148c73
+MSR-9.words 0a243979
+MSR-10.words 1d86e518
 Q1 3f13db6b
 Q2 09194821
 Q3 af591718
@@ -215,7 +378,7 @@ Bytes of each file an agent may read whole (LF line ends). The validator reports
 
 ```text
 AGENTS.md 5886
-llms.txt 14565
+llms.txt 14657
 checklist.md 24324
 lessons/index.md 8738
 lessons/evidence.md 44470
