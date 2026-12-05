@@ -39,7 +39,10 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
   private archive by lesson ID (**maintainer only**); the page shows the tag it changed.
 - "Old system as oracle": does the lesson's evidence rely on the old system (its tests, outputs,
   users' reports) to tell right from wrong. It says where the evidence came from, not where the
-  lesson applies.
+  lesson applies. A regression, a defect or a reviewer's miss that counts as wrong only against the
+  old system's behaviour makes the evidence at least `partly`, even when the lesson is about
+  something else (a cost, a rollout, an agent's habit); a spot check of `no` tags (2026-11-14)
+  flipped REV-5, AGF-3 and AGF-5 on this ground, and the lessons pass (2026-12-05) sixteen more.
 - "Depends on model ability": `yes` when the lesson states what models or agents can or cannot
   do (a failure mode, what they handle well or badly); `partly` when it is a process whose need
   comes from such a behaviour (a check, a rule, a tool built because agents do something); `no`

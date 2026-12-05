@@ -12,23 +12,23 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 | Aspect | Prefix | Lessons | stated | ours | oracle yes | partly | no | model yes | partly | no |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Planning and scoping](planning.md) | PLN | 14 | 11 | 3 | 1 | 2 | 11 | 1 | 6 | 7 |
+| [Planning and scoping](planning.md) | PLN | 14 | 11 | 3 | 1 | 3 | 10 | 1 | 6 | 7 |
 | [Testing and oracles](testing.md) | TST | 16 | 12 | 4 | 10 | 3 | 3 | 0 | 5 | 11 |
-| [Verification loops and gates](verification.md) | VER | 13 | 12 | 1 | 1 | 9 | 3 | 0 | 5 | 8 |
+| [Verification loops and gates](verification.md) | VER | 13 | 12 | 1 | 1 | 10 | 2 | 0 | 5 | 8 |
 | [Code review](review.md) | REV | 11 | 8 | 3 | 1 | 5 | 5 | 0 | 7 | 4 |
-| [Release and rollout](rollout.md) | ROL | 12 | 11 | 1 | 1 | 3 | 8 | 0 | 1 | 11 |
+| [Release and rollout](rollout.md) | ROL | 12 | 11 | 1 | 1 | 6 | 5 | 0 | 1 | 11 |
 | [Machines and operations](operations.md) | OPS | 8 | 6 | 2 | 1 | 2 | 5 | 0 | 2 | 6 |
 | [Security](security.md) | SEC | 10 | 7 | 3 | 0 | 3 | 7 | 0 | 6 | 4 |
-| [Cost](cost.md) | CST | 10 | 3 | 7 | 0 | 1 | 9 | 0 | 1 | 9 |
+| [Cost](cost.md) | CST | 10 | 3 | 7 | 0 | 2 | 8 | 0 | 1 | 9 |
 | [Team and roles](team.md) | TEM | 6 | 6 | 0 | 0 | 0 | 6 | 0 | 3 | 3 |
-| [Rule-based tools and AI](tooling.md) | TOL | 11 | 11 | 0 | 0 | 5 | 6 | 1 | 10 | 0 |
-| [Context and prompts](context.md) | CTX | 14 | 14 | 0 | 1 | 3 | 10 | 5 | 9 | 0 |
+| [Rule-based tools and AI](tooling.md) | TOL | 11 | 11 | 0 | 0 | 6 | 5 | 1 | 10 | 0 |
+| [Context and prompts](context.md) | CTX | 14 | 14 | 0 | 1 | 6 | 7 | 5 | 9 | 0 |
 | [Many agents at once](orchestration.md) | ORC | 7 | 7 | 0 | 0 | 2 | 5 | 0 | 5 | 2 |
-| [Agent failure modes](agent-failures.md) | AGF | 10 | 9 | 1 | 1 | 3 | 6 | 9 | 1 | 0 |
-| [Human oversight](oversight.md) | OVS | 5 | 5 | 0 | 0 | 1 | 4 | 0 | 3 | 2 |
-| [Knowledge capture](knowledge.md) | KNW | 5 | 5 | 0 | 0 | 1 | 4 | 0 | 2 | 3 |
+| [Agent failure modes](agent-failures.md) | AGF | 10 | 9 | 1 | 1 | 6 | 3 | 9 | 1 | 0 |
+| [Human oversight](oversight.md) | OVS | 5 | 5 | 0 | 0 | 2 | 3 | 0 | 3 | 2 |
+| [Knowledge capture](knowledge.md) | KNW | 5 | 5 | 0 | 0 | 3 | 2 | 0 | 2 | 3 |
 | [Measuring and reading results](measurement.md) | MSR | 10 | 4 | 6 | 0 | 3 | 7 | 0 | 1 | 9 |
-| **All** | | 162 | 131 | 31 | 17 | 46 | 99 | 16 | 67 | 79 |
+| **All** | | 162 | 131 | 31 | 17 | 62 | 83 | 16 | 67 | 79 |
 
 "Model" counts the "Depends on model ability" tag.
 

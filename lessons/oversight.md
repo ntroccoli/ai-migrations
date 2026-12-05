@@ -23,7 +23,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Shopify: how it was checked][shp-checked].
   - Against: None found.
 - **OVS-5** [stated] Run agents in small waves that mix simple targets with known edge cases, and make the orchestrator stop for a person's approval between them, so one systematic mistake cannot spread to every target.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Sonnet 4.x.
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Sonnet 4.x.
   - Cases: [Spartacus: how it was checked][spa-checked], [Spartacus: practices to copy][spa-practices] (practice: "small mixed waves").
   - Against: None found; the waves are the author's plan after the first run, and in our reading the one wave run so far still let a changed email rule through ([Spartacus][spa-wrong]).
 

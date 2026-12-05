@@ -11,7 +11,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [GitHub: what worked][gh-worked], [GitHub: practices to copy][gh-practices] (practice: "Port in place"), [Uber: what worked][ubr-worked], [Ladybird: what was migrated][lb-migrated].
   - Against: Disagree: Bun's author says doing everything at once beats an incremental move, and merged one branch after eleven days ([Bun][bun-worked]); Shopify chose a fresh native build over a gradual move inside the old app ([Shopify][shp-migrated]) and shipped it after about two months of beta ([Shopify][shp-checked]); Mindstone rejected a service-by-service move as likely to stall and moved all its services in about two weeks ([Mindstone][mnd-worked]).
 - **ROL-2** [stated] Treat merged and released as separate gates: ship first to a canary or pre-release that few users take, and promote it only after real use.
-  - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
   - Cases: [Bun: what went wrong][bun-wrong], [GitHub: how it was checked][gh-checked], [Google: what went wrong][goo-wrong], [Checkly: what worked][chk-worked], [LaunchDarkly: what worked][ld-worked].
   - Against: Some GitHub regressions still reached a stable release ([GitHub][gh-checked]). GitLab ramped a cohort to full traffic while its shadow comparison flagged a divergence that its labels did not single out ([GitLab][glb-wrong]).
 - **ROL-3** [stated] Changes that reach many teams' systems still need slow production rollouts watched by their owners; the AI pipeline speeds the code, not this step.
@@ -19,11 +19,11 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Google: what went wrong][goo-wrong], [Bloomberg: what went wrong][bbg-wrong], [GitLab: what went wrong][glb-wrong].
   - Against: A downstream product took the whole Bun rewrite in one release and barely anyone noticed ([Bun][bun-wrong]); monday.com auto-merged its low-risk upgrade pull requests across team-owned repos, leaning on a named owner per change and a rollback mechanism, and advises alerts and error tracking; the speaker says the auto-merge issues did not affect users in a big way ([monday.com][mon-checked], [issues][mon-wrong]).
 - **ROL-4** [stated] Delete the old code in the same change that adds the new; concurrent edits to ported code then surface as rebase conflicts instead of silent losses.
-  - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: no. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: how it was checked][gh-checked].
   - Against: Branch drift and rebases still caused a few regressions ([GitHub][gh-wrong]).
 - **ROL-5** [stated] Keep agent branches short-lived against a busy main branch; sessions left open for days pile up drift, and rebases lose changes.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: what went wrong][gh-wrong].
   - Against: None found.
 - **ROL-6** [ours] Track the size of the temporary bridge between old and new as the progress signal and drive it to zero; line counts on a busy code base mislead.

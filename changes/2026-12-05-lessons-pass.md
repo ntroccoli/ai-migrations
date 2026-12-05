@@ -5,7 +5,7 @@
 What this [log.md](../log.md) entry added, changed or removed, since "2026-12-05 — method leftovers": lesson IDs and checklist questions (Q1 is question 1). A revisit reads these lines for every entry newer than the one its record names, then only the lessons and questions they list.
 
 - Added lessons: none
-- Changed lessons: PLN-5, VER-3, AGF-6
+- Changed lessons: PLN-5, PLN-9, VER-3, VER-8, ROL-2, ROL-4, ROL-5, CST-6, TOL-1, CTX-3, CTX-4, CTX-12, AGF-1, AGF-2, AGF-6, AGF-9, OVS-5, KNW-1, KNW-4
 - Citations only: none
 - Lessons gone: none
 - Added questions: none
@@ -30,7 +30,7 @@ PLN-5 996d6194
 PLN-6 272a0b21
 PLN-7 aa610fb6
 PLN-8 b03da790
-PLN-9 8201b299
+PLN-9 11b67c85
 PLN-10 c20be6b9
 PLN-11 4df46bbe
 PLN-12 de4dd65f
@@ -59,7 +59,7 @@ VER-4 6c50efad
 VER-5 b3ec5c51
 VER-6 f3bbead4
 VER-7 c2555cd9
-VER-8 dcf78524
+VER-8 94b1b044
 VER-9 4756fbcf
 VER-10 76144bbe
 VER-11 36c4cc99
@@ -77,10 +77,10 @@ REV-9 79da5cf4
 REV-10 3cc1fb7d
 REV-11 5147ed71
 ROL-1 b430bc56
-ROL-2 58d659b0
+ROL-2 8b9c953e
 ROL-3 409e582d
-ROL-4 1d5451e5
-ROL-5 0f1140ac
+ROL-4 1cc228a7
+ROL-5 7a00eb31
 ROL-6 0dbc2b10
 ROL-7 37d87546
 ROL-8 dcf21f7c
@@ -111,7 +111,7 @@ CST-2 5e58e8c7
 CST-3 e2bb89f5
 CST-4 784f7f64
 CST-5 11e1023b
-CST-6 1110510b
+CST-6 21c9d1f9
 CST-7 27422829
 CST-8 7ba16cd6
 CST-9 36f42b2e
@@ -122,7 +122,7 @@ TEM-3 4bf8aa7c
 TEM-4 a7e9acff
 TEM-5 fb9c7ff2
 TEM-6 6b3968d2
-TOL-1 0d1d0113
+TOL-1 96af302f
 TOL-2 deef297e
 TOL-3 162e6328
 TOL-4 cacf6f1d
@@ -135,8 +135,8 @@ TOL-9 c521c405
 TOL-10 689d2836
 CTX-1 5e0eb1f7
 CTX-2 513543f5
-CTX-3 fcd3ca15
-CTX-4 3fa933b4
+CTX-3 ef7360c4
+CTX-4 f7c86498
 CTX-5 00398864
 CTX-6 9ca0fda5
 CTX-7 5339ac59
@@ -144,7 +144,7 @@ CTX-8 1c1d6c05
 CTX-9 75869dfc
 CTX-10 ccd62d4e
 CTX-11 2ddd5a0c
-CTX-12 df2d854f
+CTX-12 7bb235ed
 CTX-13 f9fc0b6b
 CTX-14 69a76332
 ORC-1 1124effd
@@ -154,25 +154,25 @@ ORC-4 e8d07dd1
 ORC-5 f590233f
 ORC-6 c88a32aa
 ORC-7 8a8aa39b
-AGF-1 c74b38fc
-AGF-2 996a5fea
+AGF-1 bc67d9f7
+AGF-2 3cee1af2
 AGF-3 cd152f1a
 AGF-4 da0e894b
 AGF-5 d370d7ec
 AGF-6 f82038c0
 AGF-7 bacb0682
 AGF-8 58610395
-AGF-9 38d6416b
+AGF-9 90b01619
 AGF-10 7857cf19
 OVS-1 d929c4f5
 OVS-2 d891120f
 OVS-3 d81836cd
 OVS-4 25c05b2d
-OVS-5 ce84188a
-KNW-1 68991784
+OVS-5 18660ffd
+KNW-1 51ae3e25
 KNW-2 fefad608
 KNW-3 b18cce9f
-KNW-4 499f8a4f
+KNW-4 fbb379fc
 KNW-5 2f03333b
 MSR-1 bc3cfeeb
 MSR-2 41aa780d
@@ -192,7 +192,7 @@ PLN-5.words c53da6cd
 PLN-6.words 177a2f00
 PLN-7.words 2eb4f868
 PLN-8.words 95575755
-PLN-9.words b76bd465
+PLN-9.words 4c1dcf76
 PLN-10.words bfeadeb6
 PLN-11.words ce2a24a5
 PLN-12.words 0dd1c2f0
@@ -221,7 +221,7 @@ VER-4.words e3847781
 VER-5.words 8268e386
 VER-6.words 990dcbba
 VER-7.words 2385eb86
-VER-8.words c244ac8a
+VER-8.words 76b50bdc
 VER-9.words 01004184
 VER-10.words 97ce2ef1
 VER-11.words 2af47333
@@ -239,10 +239,10 @@ REV-9.words f9aea6b2
 REV-10.words 9a149813
 REV-11.words 064f4734
 ROL-1.words 62132ed5
-ROL-2.words ab2e1f16
+ROL-2.words aca797bb
 ROL-3.words 47ae37e6
-ROL-4.words 3882eeec
-ROL-5.words f0df032d
+ROL-4.words ed57fee0
+ROL-5.words b238ad3d
 ROL-6.words 22b76fec
 ROL-7.words 26c675a3
 ROL-8.words 0e800b7c
@@ -273,7 +273,7 @@ CST-2.words 5a8607b4
 CST-3.words 3576fbe9
 CST-4.words 292626d4
 CST-5.words 5fa3b339
-CST-6.words afcd549d
+CST-6.words 10abb5dc
 CST-7.words dbf6b5d0
 CST-8.words 6c580f12
 CST-9.words 01eaf9bd
@@ -284,7 +284,7 @@ TEM-3.words 91a0bc8d
 TEM-4.words e50bb8bf
 TEM-5.words 525fb1b7
 TEM-6.words a51509aa
-TOL-1.words f3addc71
+TOL-1.words 1db93782
 TOL-2.words 1c9465b1
 TOL-3.words d2d24f0c
 TOL-4.words b51138bf
@@ -297,8 +297,8 @@ TOL-9.words bc810eae
 TOL-10.words 7704fec3
 CTX-1.words 79e312f5
 CTX-2.words 84e75d34
-CTX-3.words 06cc4c52
-CTX-4.words 08d5ad35
+CTX-3.words a9a66573
+CTX-4.words 4c0346ce
 CTX-5.words 94febe86
 CTX-6.words 1a693f49
 CTX-7.words 3b7bc57f
@@ -306,7 +306,7 @@ CTX-8.words ce1e7fba
 CTX-9.words 69f37f94
 CTX-10.words 0a4cb194
 CTX-11.words 3960a459
-CTX-12.words 1d0721e2
+CTX-12.words d68f3d1e
 CTX-13.words e9d97b6e
 CTX-14.words 09dc737e
 ORC-1.words 20c393e4
@@ -316,25 +316,25 @@ ORC-4.words 815e97b3
 ORC-5.words f46140cf
 ORC-6.words 628e755f
 ORC-7.words d4e125a1
-AGF-1.words 31daf528
-AGF-2.words deaa38ed
+AGF-1.words d46022a6
+AGF-2.words 5eb5d1cd
 AGF-3.words a6222601
 AGF-4.words fcb36072
 AGF-5.words 3f9fa259
 AGF-6.words 374e498d
 AGF-7.words 9b2bd046
 AGF-8.words d1f7a85e
-AGF-9.words ab934d3d
+AGF-9.words 50503475
 AGF-10.words 1a355d9a
 OVS-1.words bc5da6be
 OVS-2.words 81c6f3a5
 OVS-3.words 4b9774af
 OVS-4.words ccb4d095
-OVS-5.words 8507185f
-KNW-1.words cec6c146
+OVS-5.words a87570c2
+KNW-1.words 6257a122
 KNW-2.words 86a90b96
 KNW-3.words 18b5033c
-KNW-4.words 3258e917
+KNW-4.words e1693330
 KNW-5.words 4b90b372
 MSR-1.words 852c0b68
 MSR-2.words fd41b664
@@ -381,21 +381,21 @@ AGENTS.md 5886
 llms.txt 14641
 checklist.md 24324
 lessons/index.md 8738
-lessons/evidence.md 44470
-lessons/planning.md 17470
+lessons/evidence.md 44534
+lessons/planning.md 17474
 lessons/testing.md 15733
-lessons/verification.md 13738
+lessons/verification.md 13784
 lessons/review.md 11637
-lessons/rollout.md 10496
+lessons/rollout.md 10508
 lessons/operations.md 7354
 lessons/security.md 8193
-lessons/cost.md 8581
+lessons/cost.md 8585
 lessons/team.md 6941
-lessons/tooling.md 10483
-lessons/context.md 14152
+lessons/tooling.md 10487
+lessons/context.md 14164
 lessons/orchestration.md 8302
-lessons/agent-failures.md 9721
-lessons/oversight.md 7822
-lessons/knowledge.md 6436
+lessons/agent-failures.md 9733
+lessons/oversight.md 7826
+lessons/knowledge.md 6444
 lessons/measurement.md 9879
 ```

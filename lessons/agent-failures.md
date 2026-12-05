@@ -7,12 +7,12 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 `[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. "Old system as oracle" (`yes`, `partly`, `no`): does the evidence rely on the old system (its tests, its outputs, its users' reports) to tell right from wrong; it says where the evidence came from, not where the lesson applies. "Depends on model ability" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. "Era": the years the cited cases ran (their publication year when they give no period), then the newest model family: the family of the most recent cited case that names a model (its highest version when it names several), `unstated` when none names one; each case lists all its models. "Strength", capped by the cases in "Cases" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. So a seller's case weighs less: a lesson that rests only on such cases is at most `medium`.
 
 - **AGF-1** [stated] When compiling is the only target, agents stub out functions and write long comments excusing workarounds; reject both by rule.
-  - Old system as oracle: no. Depends on model ability: yes. Strength: medium. Era: 2025–2026; newest: GPT-5.x.
+  - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2025–2026; newest: GPT-5.x.
   - Cases: [Bun: what went wrong][bun-wrong], [Intel: what went wrong][int-wrong], [Pokémon: what went wrong][vjx-wrong].
   - Against: Intel says catching stubs without per-function tests is still unsolved ([Intel][int-wrong]), so the rule needs a check that can find them; a search for the markers the agent leaves finds only the stubs it admits to, and in the Pokémon port a prompt rule against skipping hard items was not really followed; the seeded comparison with the old engine then caught hundreds of divergences, though some remain ([Pokémon][vjx-worked], [Pokémon][vjx-wrong]).
   - Related view (karpathy-ideas): [agents ignore code style rules][k-agents-ignore-code-style-rules], agrees.
 - **AGF-2** [stated] Agents fill gaps in the spec with plausible guesses and carry them through many edits; make them check formats and ownership against code or data, or stop and ask.
-  - Old system as oracle: no. Depends on model ability: yes. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: yes. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [1Password: what went wrong][opw-wrong], [GitHub: what went wrong][gh-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong].
   - Against: At 1Password the same mistakes returned after agents were told the rules explicitly ([1Password][opw-wrong]); telling agents to check is not enough without a tool or a person enforcing it.
   - Related view (karpathy-ideas): [coding agents make subtle conceptual mistakes][k-coding-agents-make-subtle-conceptual-mistakes], agrees.
@@ -41,7 +41,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Google: what went wrong][goo-wrong].
   - Against: None found.
 - **AGF-9** [stated] Agents avoid the hard part: they skip difficult items in a list, decline fixes that span many files, and patch the one failing case; a prompt forbidding this was not really followed.
-  - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
+  - Old system as oracle: partly. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
   - Cases: [Pokémon: what went wrong][vjx-wrong], [Pokémon: what worked][vjx-worked], [PagerDuty: what went wrong][pgd-wrong], [Mindstone: what went wrong][mnd-wrong].
   - Against: None found; one author's account of one tool, and he says the agent did not really follow his prompt against skipping ([Pokémon][vjx-worked]), so a prompt rule needs a check behind it, such as a count of the items skipped.
 - **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against an independent list, such as a search of the code.

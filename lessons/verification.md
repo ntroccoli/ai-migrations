@@ -35,12 +35,12 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Google: what worked][goo-worked], [1Password: what worked][opw-worked], [Pokémon: what worked][vjx-worked], [Spartacus: what went wrong][spa-wrong], [GitLab: what went wrong][glb-wrong], [ServiceTitan: what went wrong][stn-wrong].
   - Against: Google's reference search stops after a set number of hops and can miss sites ([Google][goo-wrong]); the Pokémon port's list came from markers the agent itself wrote, so it misses stubs it left unmarked ([Pokémon][vjx-worked]).
 - **VER-8** [stated] Rank failures by cost: no change is cheap, a red change costs an engineer, a green but wrong change costs trust; aim verification at the last kind.
-  - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
+  - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Spotify: what went wrong][spo-wrong], [GitHub: how it was checked][gh-checked], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong].
   - Against: None found.
 - **VER-9** [stated] Where the target has no tests the agent cannot check itself: leave it out, require tests first, or budget for owners to test each change.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices] (practice: "require tests the agent"), [monday.com: how it was checked][mon-checked].
+  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices] (practice: "require tests the agent"), [monday.com: how it was checked][mon-checked], [monday.com: what went wrong][mon-wrong].
   - Against: Intel translated without tests on purpose to measure the repair cost afterwards ([Intel][int-checked]).
 - **VER-10** [stated] Where one change repeats across many targets, keep the pass/fail gates deterministic as the model writes more; an error a model-run gate lets through can spread to every target.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude Opus 4.x.

@@ -16,11 +16,11 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Slack: what worked][slk-worked], [Slack: practices to copy][slk-practices] (practice: "runtime facts"), [Zalando: what went wrong][zal-wrong], [Shopify: what worked][shp-worked], [Bloomberg: what worked][bbg-worked], [ServiceTitan: what worked][stn-worked].
   - Against: None found.
 - **CTX-3** [stated] Write field and API mappings out explicitly, such as in tables, and have a person check them against what each side means; a guide adapted from the human one, and mappings by name, went wrong.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude (version unstated).
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices] (practice: "explicit tables"), [Zalando: what went wrong][zal-wrong].
   - Against: At Asana a much longer written guide to the target's conventions made results worse, and the code base's own examples sufficed ([Asana][asa-wrong]); more text was not better.
 - **CTX-4** [stated] State the whole end state, its preconditions and when not to act; agents read vague goals narrowly and leave parts of the work out of scope.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: what went wrong][gh-wrong], [Spotify: practices to copy][spo-practices] (practice: "must not act"), [1Password: practices to copy][opw-practices] (practice: "Spell out invariants"), [Zalando: what went wrong][zal-wrong], [Gatsby blog: practices to copy][rmg-practices] (practice: "one clear target state"), [Mindstone: practices to copy][mnd-practices] (practice: "define done"), [GitLab: what went wrong][glb-wrong], [ServiceTitan: practices to copy][stn-practices] (practice: "goals file").
   - Against: At 1Password the same ordering mistakes came back after the agents were told explicitly about order and constraints ([1Password][opw-wrong]): a clear statement is not enough on its own.
   - Related view (karpathy-ideas): [success criteria not steps][k-success-criteria-not-steps], agrees.
@@ -53,7 +53,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Pokémon: what worked][vjx-worked], [Pokémon: what went wrong][vjx-wrong].
   - Against: None found; the author did not split the original's files, for fear of changing behaviour, so only half the pair was split.
 - **CTX-12** [stated] Before porting, have a model write down why each old function exists and what behaviour it protects, and give those notes with every prompt; they cut the rounds per unit.
-  - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
+  - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
   - Cases: [Datadog: what worked][ddg-worked].
   - Against: Such notes can invent claims: Mindstone's agent-written discovery reports needed citation checks and agreement among models from three makers ([Mindstone][mnd-worked], [risk][mnd-wrong]). Datadog's is one team's account, with no count of rounds before and after the notes ([Datadog][ddg-wrong]).
 - **CTX-13** [stated] Keep a rule for agents in an instruction file beside the code it governs, not at the root, and name the test enforcing it, so a reader can tell when the rule has expired.

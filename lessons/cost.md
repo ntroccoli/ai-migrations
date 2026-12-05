@@ -27,7 +27,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [Bun: numbers][bun-numbers], [GitHub: numbers][gh-numbers], [Intel: numbers][int-numbers].
   - Against: None found.
 - **CST-6** [ours] Count the work after merge (regression fixes, security rounds, fuzzing, clean-up and speed work) in what the migration cost.
-  - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
+  - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [Bun: what went wrong][bun-wrong], [GitHub: what went wrong][gh-wrong], [Meltwater: what went wrong][mlt-wrong].
   - Against: None found.
 - **CST-7** [ours] Budget review agents as a multiple of generation (several reviewers and a fixer per writer), and ask for their share of tokens, which no case reports.
