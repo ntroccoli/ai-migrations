@@ -1,6 +1,6 @@
 {
-  // markdownlint-cli2 0.24.0 (the version in markdownlint-cli2-action v25.0.0).
-  // Run: npx markdownlint-cli2@0.24.0 "**/*.md"
+  // markdownlint-cli2 0.24.2 (the version in markdownlint-cli2-action v25.1.0).
+  // Run: npx markdownlint-cli2@0.24.2 "**/*.md"
   "config": {
     "default": true,
     "MD013": false,
