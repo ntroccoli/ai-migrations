@@ -40,7 +40,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: yes. Depends on model ability: no. Strength: weak. Era: 2024–2026; newest: Claude 2.x.
   - Cases: [Slack: practices to copy][slk-practices] (practice: "review and fix time"), [Airbnb: how it was checked][air-checked], [Uber: how it was checked][ubr-checked], [Asana: how it was checked][asa-checked].
   - Against: None found; Airbnb says coverage and intent were kept, and Asana that coverage rose, but neither shows a method or figures.
-- **TST-9** [stated] Teams treated performance as part of the contract: they benchmarked end to end against a deterministic local stand-in for slow services and counted slowdowns as regressions.
+- **TST-9** [stated] Performance was part of the contract: one port benchmarked end to end against a deterministic local stand-in for slow services, and slowdowns counted as regressions.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: what went wrong][gh-wrong], [GitHub: numbers][gh-numbers], [Ladybird: how it was checked][lb-checked].
   - Against: GitHub's own before-and-after mixes in other changes from the same months, which the author flags.

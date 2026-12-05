@@ -15,7 +15,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: yes. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Slack: what worked][slk-worked], [Slack: practices to copy][slk-practices] (practice: "runtime facts"), [Zalando: what went wrong][zal-wrong], [Shopify: what worked][shp-worked], [Bloomberg: what worked][bbg-worked], [ServiceTitan: what worked][stn-worked].
   - Against: None found.
-- **CTX-3** [stated] A guide adapted from the human one, and mappings by name, went wrong; teams wrote field and API mappings out explicitly, such as in tables, for a person to check against what each side means.
+- **CTX-3** [stated] A guide adapted from the human one, and mappings by name, went wrong; one team wrote field and API mappings out explicitly, such as in tables, for a person to check against what each side means.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2024–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices] (practice: "explicit tables"), [Zalando: what went wrong][zal-wrong].
   - Against: At Asana a much longer written guide to the target's conventions made results worse, and the code base's own examples sufficed ([Asana][asa-wrong]); more text was not better.
@@ -24,7 +24,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Cases: [GitHub: what went wrong][gh-wrong], [Spotify: practices to copy][spo-practices] (practice: "must not act"), [1Password: practices to copy][opw-practices] (practice: "Spell out invariants"), [Zalando: what went wrong][zal-wrong], [Gatsby blog: practices to copy][rmg-practices] (practice: "one clear target state"), [Mindstone: practices to copy][mnd-practices] (practice: "define done"), [GitLab: what went wrong][glb-wrong], [ServiceTitan: practices to copy][stn-practices] (practice: "goals file").
   - Against: At 1Password the same ordering mistakes came back after the agents were told explicitly about order and constraints ([1Password][opw-wrong]): a clear statement is not enough on its own.
   - Related view (karpathy-ideas): [success criteria not steps][k-success-criteria-not-steps], agrees.
-- **CTX-5** [stated] Prompts bundling several changes ran out of context or stopped halfway; one team made one change per prompt its rule.
+- **CTX-5** [stated] Prompts bundling several changes ran out of context or stopped halfway; one team's rule became one change per prompt.
   - Old system as oracle: no. Depends on model ability: yes. Strength: medium. Era: 2024–2026; newest: Claude (version unstated).
   - Cases: [Spotify: what went wrong][spo-wrong], [Spotify: practices to copy][spo-practices] (practice: "one change in each"), [Zalando: what went wrong][zal-wrong], [Datadog: what went wrong][ddg-wrong], [ServiceTitan: what went wrong][stn-wrong].
   - Against: Zalando put about three components in each prompt and held accuracy by capping the prompt's size instead ([Zalando][zal-numbers], [grouping][zal-worked]); the limit may be context size, not the number of changes. ServiceTitan's speaker warns tasks can also be cut too small ([ServiceTitan][stn-worked]).

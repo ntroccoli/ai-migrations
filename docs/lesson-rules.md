@@ -25,7 +25,7 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
   IDs are never reused, so checklist and outside references do not break.
 - `[stated]`: a source says it or reports it as what worked or failed; `[ours]`: our inference.
   A link to a case's "Practices to copy", in "Cases" or "Against", names the one practice line it
-  rests on by a few of its words (at most four, found in exactly that line of the case):
+  rests on by a few of its words (at most four whole words, found in exactly that line of the case):
   `[Bun: practices to copy][bun-practices] (practice: "tests really executed")`. A reworded
   practice then fails the check instead of silently pointing elsewhere. When a `[stated]` lesson's
   "Cases" cites only practices, every practice it names must be `[stated]` too, since an `[ours]`

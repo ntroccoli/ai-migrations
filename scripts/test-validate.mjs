@@ -264,6 +264,12 @@ test('practice words found in no practice line fail', 1,
 test('practice words found in two practice lines fail', 1,
   d => edit(L(d, 'context'), '(practice: "what its prompt")', '(practice: "the agent")'), null,
   'CTX-7 Cases: practice "the agent" is in');
+test('practice words matching only inside a longer word fail', 1,
+  d => edit(L(d, 'context'), '(practice: "what its prompt")', '(practice: "what its promp")'), null,
+  'CTX-7 Cases: practice "what its promp" is in 0 practice lines');
+test('practice words over four words fail as a quote', 1,
+  d => edit(L(d, 'context'), '(practice: "what its prompt")', '(practice: "what its prompt was missing")'), null,
+  'quoted span over four words');
 test('practice link in "Against" names its practice too', 1,
   d => edit(L(d, 'verification'), '[bun-practices] (practice: "fix the workflow prompt")', '[bun-practices]'), null,
   'VER-3 Against: after "Bun" name the practice line it rests on');

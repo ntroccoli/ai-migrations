@@ -414,7 +414,9 @@ function validateLessons() {
             const file = target?.match(/^\.\.\/cases\/([^#/\s]+\.md)#practices-to-copy$/)?.[1];
             if (!file || !sectionsOf(file)) continue; // not a practice link, or reported above
             if (!m[4]) { e(s.line, `${l.id} ${s.label}: after "${m[1]}" name the practice line it rests on: (practice: "a few of its words")`); continue; }
-            const hits = (casePractices.get(file) || []).filter(p => p.text.toLowerCase().includes(m[4].toLowerCase()));
+            // Whole words only, so "test" does not match inside "latest".
+            const words = new RegExp(`(?<![\\p{L}\\p{N}])${m[4].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu');
+            const hits = (casePractices.get(file) || []).filter(p => words.test(p.text));
             if (hits.length === 1) named.push(hits[0]);
             else e(s.line, `${l.id} ${s.label}: practice "${m[4]}" is in ${hits.length} practice lines of ${file}; give words found in exactly one`);
           }
