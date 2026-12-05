@@ -8,7 +8,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 
 - **REV-1** [stated] Never let the writing agent review its own change; use two or more reviewers in fresh contexts that see only the diff and are told to find faults.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [Bun: how it was checked][bun-checked], [Bun: what worked][bun-worked], [GitHub: practices to copy][gh-practices], [Ladybird: who did what][lb-who], [Mindstone: how it was checked][mnd-checked].
+  - Cases: [Bun: how it was checked][bun-checked], [Bun: what worked][bun-worked], [GitHub: practices to copy][gh-practices] (practice: "several models compare"), [Ladybird: who did what][lb-who], [Mindstone: how it was checked][mnd-checked].
   - Against: No source measures how much these reviewers miss; an outside critic calls the Bun merge unreviewed ([Bun][bun-wrong]). At GitLab a change passed an adversarial review agent and Duo Code Review, then broke requests for some users ([GitLab][glb-wrong]).
   - Related view (karpathy-ideas): [llm council anonymous peer review][k-llm-council-anonymous-peer-review], agrees.
 - **REV-2** [stated] Split the review: agents and tests do the exhaustive old-against-new comparison; people spend their attention on architecture, contracts and flagged risk.

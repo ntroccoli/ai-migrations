@@ -169,19 +169,6 @@ export function sections(body) {
 export const practices = body => (sections(body).find(s => s.name === 'Practices to copy')?.text ?? '').split('\n')
   .map(l => l.match(/^- \[(stated|ours)\] (.+) \(\[[^\]]+\]\([^)\s]+\)\)\s*$/)).filter(Boolean)
   .map(m => ({ tag: m[1], text: m[2] }));
-// Content words of a line, for matching a lesson to the practice it rests on: lower case, four
-// letters or more, a final "s" dropped and "ie" read as "y" (dependencies, dependency; cookies, cookie).
-const STOP = new Set(['that', 'this', 'with', 'from', 'when', 'then', 'than', 'each', 'into', 'only', 'have', 'they',
-  'their', 'them', 'what', 'which', 'before', 'after', 'every', 'more', 'most', 'some', 'there', 'where', 'while']);
-export const contentWords = s => new Set(s.toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length >= 4 && !STOP.has(w))
-  .map(w => w.replace(/s$/, '').replace(/ie$/, 'y')));
-// The practice lines closest to a lesson's text (most content words shared); [] when none shares one.
-export function closestPractices(text, lines) {
-  const want = contentWords(text);
-  const scored = lines.map(p => ({ ...p, score: [...contentWords(p.text)].filter(w => want.has(w)).length }));
-  const top = Math.max(0, ...scored.map(p => p.score));
-  return top ? scored.filter(p => p.score === top) : [];
-}
 
 // ---- Lessons ----------------------------------------------------------------------------------
 // One page per aspect in lessons/, in this order (the order of the index and llms.txt). The pages

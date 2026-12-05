@@ -12,11 +12,11 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: One worktree per agent would have filled Bun's disk, so it used a few shared ones with git restricted ([Bun][bun-wrong]). Separate worktrees each checked alone hid a break between two Spartacus components that showed only after merging ([Spartacus][spa-wrong]).
 - **ORC-2** [stated] Run agents in parallel only on changes that are independent by design; otherwise parallelism adds inconsistency.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Fable 5.x.
-  - Cases: [1Password: practices to copy][opw-practices], [Asana: what went wrong][asa-wrong], [Bun: what went wrong][bun-wrong].
+  - Cases: [1Password: practices to copy][opw-practices] (practice: "only on changes"), [Asana: what went wrong][asa-wrong], [Bun: what went wrong][bun-wrong].
   - Against: Bun split compiler errors, grouped by crate, across up to 64 agents and finished ([Bun][bun-worked]). LaunchDarkly's phases were already separate, yet building them in parallel through one autonomous system failed until a person steered one phase at a time ([LaunchDarkly][ld-wrong]).
 - **ORC-3** [stated] Peer agents on adjacent code need a named coordinator or human tiebreaker, and autonomy must stop at anything outside the agent's own branch.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: what went wrong][gh-wrong], [GitHub: practices to copy][gh-practices].
+  - Cases: [GitHub: what went wrong][gh-wrong], [GitHub: practices to copy][gh-practices] (practice: "one coordinator").
   - Against: The GitHub author blames splitting the work from both ends so that they met at the hub, not missing coordination ([GitHub][gh-wrong]); a coordinator patches a split that is better avoided.
   - Related view (karpathy-ideas): [delegate long tasks decompose well][k-delegate-long-tasks-decompose-well], agrees.
 - **ORC-4** [stated] Build the work queue from deterministic output (compiler errors by module, failing traces per command), run the tool once, then fan the items out.
@@ -29,7 +29,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: Parallel writing still worked with a separate workspace per writer: GitHub's child sessions ported in their own worktrees ([GitHub][gh-worked]), and Bun ran dozens of writers split by crate ([Bun][bun-worked]).
 - **ORC-6** [stated] Prefer a short leash to a complex multi-agent design where you can: fixed code picks context, order and output place, and the model translates one unit.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.
-  - Cases: [Intel: what worked][int-worked], [Intel: practices to copy][int-practices], [Bloomberg: what worked][bbg-worked].
+  - Cases: [Intel: what worked][int-worked], [Intel: practices to copy][int-practices] (practice: "Let fixed code choose"), [Bloomberg: what worked][bbg-worked].
   - Against: Disagree: Bun and GitHub ran fleets of dozens of agents and finished ([Bun][bun-worked]) ([GitHub][gh-worked]), and Shopify split its Shop port across specialised subagents ([Shopify][shp-who]). Asana backs a simple design but not the short leash: a few agents with a loose goal, choosing their own files, finished, while sub-agents and tracked tickets did worse ([Asana][asa-wrong]). LaunchDarkly dropped its multi-agent system for a person steering each phase of thousands of lines, not for fixed code that picks context ([LaunchDarkly][ld-wrong]).
 - **ORC-7** [stated] Let stateless agents coordinate only through a shared board where each stage declares the rows it takes and the columns it writes; stages join without rewiring, and stuck items show where.
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2026; newest: unstated.

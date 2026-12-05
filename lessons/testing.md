@@ -13,7 +13,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Related view (karpathy-ideas): [port with equality tests][k-port-with-equality-tests], agrees.
 - **TST-2** [stated] Before the move starts, make sure tests cover the behaviour that matters and that agents can run them; the gaps were where missing-feature regressions came from.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: GPT-6.x.
-  - Cases: [GitHub: what went wrong][gh-wrong], [Spotify: practices to copy][spo-practices], [ts-rust: what went wrong][tsr-wrong], [Spartacus: what went wrong][spa-wrong], [Checkly: what went wrong][chk-wrong].
+  - Cases: [GitHub: what went wrong][gh-wrong], [Spotify: practices to copy][spo-practices] (practice: "require tests the agent"), [ts-rust: what went wrong][tsr-wrong], [Spartacus: what went wrong][spa-wrong], [Checkly: what went wrong][chk-wrong].
   - Against: Google leaned on the owning teams' existing regression suites and slow rollouts rather than new tests ([Google][goo-checked]); Intel left the tests out on purpose and got a build that crashed ([Intel][int-wrong]).
 - **TST-3** [stated] Equivalence with the old system is not correctness: a faithful port carries the old bugs, and tests can assert the wrong behaviour with confidence.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
@@ -38,7 +38,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **TST-8** [ours] When the migrated artefact is itself a test, passing is a weak oracle; also compare test counts, coverage and intent file by file.
   - Old system as oracle: yes. Depends on model ability: no. Strength: weak. Era: 2024–2026; newest: Claude 2.x.
-  - Cases: [Slack: practices to copy][slk-practices], [Airbnb: how it was checked][air-checked], [Uber: how it was checked][ubr-checked], [Asana: how it was checked][asa-checked].
+  - Cases: [Slack: practices to copy][slk-practices] (practice: "review and fix time"), [Airbnb: how it was checked][air-checked], [Uber: how it was checked][ubr-checked], [Asana: how it was checked][asa-checked].
   - Against: None found; Airbnb says coverage and intent were kept, and Asana that coverage rose, but neither shows a method or figures.
 - **TST-9** [stated] Treat performance as part of the contract: benchmark end to end against a deterministic local stand-in for slow services, and count slowdowns as regressions.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
@@ -46,7 +46,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: GitHub's own before-and-after mixes in other changes from the same months, which the author flags.
 - **TST-10** [ours] Keep the agent that writes code apart from the one that writes its tests; one generation producing both invites checks that cannot fail.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: GPT-5.x.
-  - Cases: [Intel: what went wrong][int-wrong], [Intel: practices to copy][int-practices].
+  - Cases: [Intel: what went wrong][int-wrong], [Intel: practices to copy][int-practices] (practice: "tests can fail").
   - Against: When generated separately, Intel's agent-written tests worked as well as expert ones as feedback ([Intel][int-worked]).
 - **TST-11** [stated] Test the prompts too: rerun a golden set of before-and-after examples after each prompt edit or model trial; small wording changes swung results.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2024–2025; newest: GPT-4o.

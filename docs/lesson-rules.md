@@ -24,10 +24,13 @@ Rules (all checked by `node scripts/validate.mjs`; one broken-copy test each):
 - IDs: three capital letters, a hyphen and a number; one prefix per page; unique across pages.
   IDs are never reused, so checklist and outside references do not break.
 - `[stated]`: a source says it or reports it as what worked or failed; `[ours]`: our inference.
-  A `[stated]` lesson cites at least one case section other than "Practices to copy"; when it
-  cites only practices, the practice line closest to it (most content words shared,
-  `closestPractices` in `scripts/lib.mjs`) must be `[stated]` too, since an `[ours]` practice is
-  our inference. Failing that, cite the section the practice comes from, or tag the lesson `[ours]`.
+  A link to a case's "Practices to copy", in "Cases" or "Against", names the one practice line it
+  rests on by a few of its words (at most four, found in exactly that line of the case):
+  `[Bun: practices to copy][bun-practices] (practice: "tests really executed")`. A reworded
+  practice then fails the check instead of silently pointing elsewhere. When a `[stated]` lesson's
+  "Cases" cites only practices, every practice it names must be `[stated]` too, since an `[ours]`
+  practice is our inference; failing that, cite the section the practice comes from, or tag the
+  lesson `[ours]`.
 - Sub-items in this order: "Old system as oracle: yes|partly|no. Depends on model ability:
   yes|partly|no. Strength: strong|medium|weak. Era: YYYY[–YYYY]; newest: <model family>.", "Cases:" (at least one link), "Against:" (never empty; start it
   with "Disagree:" for a real split between cases, which the index lists; when it gives only a

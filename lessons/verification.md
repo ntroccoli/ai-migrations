@@ -17,14 +17,14 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **VER-3** [stated] Retry a failed unit with its latest errors in a fresh prompt, cap the attempts, and hand what remains to people; this fits independent units, such as one file each.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Airbnb: what worked][air-worked], [Google: who did what][goo-who], [Spotify: numbers][spo-numbers], [Bloomberg: who did what][bbg-who], [monday.com: who did what][mon-who], [ServiceTitan: what worked][stn-worked].
-  - Against: Google's developers could not tell how many retries a file would need ([Google][goo-wrong]); test feedback helped one model on Intel's battery far more than another ([Intel][int-worked]); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber][ubr-wrong]); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun][bun-practices]); ServiceTitan's agents retried on the checker's mismatch with no cap stated, and its speaker warns that with a flawed checker agents run for days ([ServiceTitan][stn-wrong]).
+  - Against: Google's developers could not tell how many retries a file would need ([Google][goo-wrong]); test feedback helped one model on Intel's battery far more than another ([Intel][int-worked]); Uber neither retried nor handed over files whose tests failed but put them back on the old framework, as diagnosing each was impractical ([Uber][ubr-wrong]); in Bun's port, where units depended on each other, the engineer fixed the workflow prompt instead of handing units to people ([Bun][bun-practices] (practice: "fix the workflow prompt")); ServiceTitan's agents retried on the checker's mismatch with no cap stated, and its speaker warns that with a flawed checker agents run for days ([ServiceTitan][stn-wrong]).
 - **VER-4** [stated] Give the agent one verify tool that picks the right build and test runner and returns short errors, and run it automatically before the agent may finish.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices], [Datadog: what went wrong][ddg-wrong].
+  - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices] (practice: "one verify tool"), [Datadog: what went wrong][ddg-wrong].
   - Against: GitHub's agents called the raw build and test commands directly, in large volume, and still finished ([GitHub][gh-numbers]).
 - **VER-5** [stated] Before trusting a green suite, confirm the tests really ran: compare executed tests and assertions with the baseline, and count skips as failures.
   - Old system as oracle: yes. Depends on model ability: no. Strength: medium. Era: 2024–2026; newest: Claude Fable 5.x.
-  - Cases: [Bun: how it was checked][bun-checked], [Bun: practices to copy][bun-practices], [Slack: what went wrong][slk-wrong], [Spartacus: what went wrong][spa-wrong].
+  - Cases: [Bun: how it was checked][bun-checked], [Bun: practices to copy][bun-practices] (practice: "tests really executed"), [Slack: what went wrong][slk-wrong], [Spartacus: what went wrong][spa-wrong].
   - Against: None found; in Spartacus's second run the tests did run and pass, and in our reading a changed email rule still got through ([Spartacus][spa-wrong]): a run check does not replace coverage.
 - **VER-6** [stated] Check output against machine-readable contracts (generated signatures, schema-compatibility checks) so a dropped or changed interface fails mechanically.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
@@ -40,7 +40,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **VER-9** [stated] Where the target has no tests the agent cannot check itself: leave it out, require tests first, or budget for owners to test each change.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices], [monday.com: how it was checked][mon-checked].
+  - Cases: [Spotify: how it was checked][spo-checked], [Spotify: practices to copy][spo-practices] (practice: "require tests the agent"), [monday.com: how it was checked][mon-checked].
   - Against: Intel translated without tests on purpose to measure the repair cost afterwards ([Intel][int-checked]).
 - **VER-10** [stated] Where one change repeats across many targets, keep the pass/fail gates deterministic as the model writes more; an error a model-run gate lets through can spread to every target.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude Opus 4.x.

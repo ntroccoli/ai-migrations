@@ -8,7 +8,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 
 - **SEC-1** [stated] Run unattended agents in a minimal sandbox with an allowlist of commands; pushing, merging and talking to people belong to the surrounding infrastructure.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2025–2026; newest: Claude (version unstated).
-  - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices].
+  - Cases: [Spotify: what worked][spo-worked], [Spotify: practices to copy][spo-practices] (practice: "sandbox tight").
   - Against: Bun's agents committed and pushed themselves and the project still finished ([Bun][bun-wrong]). One author found the sandbox blocked pushing and an antivirus stopped each new build, and worked around both (a local server running git, builds in Docker, every prompt approved) to keep his agent running; he reports no harm ([Pokémon][vjx-wrong]).
   - Related view (karpathy-ideas): [agent security is the wild west][k-agent-security-is-the-wild-west], agrees.
 - **SEC-2** [stated] Whatever the harness exposes may get used unasked (an unlisted skill, git commands, a peer's worktree); remove what the task does not need.
@@ -17,15 +17,15 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: Disagree: Spotify itself is adding skills and self-gathered context because prompts grew unwieldy without them ([Spotify][spo-wrong]).
 - **SEC-3** [ours] Block destructive repository and system commands in the tool layer, not with a prompt rule, which only arrives after the damage.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Fable 5.x.
-  - Cases: [Bun: what went wrong][bun-wrong], [Spotify: practices to copy][spo-practices].
+  - Cases: [Bun: what went wrong][bun-wrong], [Spotify: practices to copy][spo-practices] (practice: "tools few").
   - Against: None found; one author ran an agent for weeks on his own computer with every prompt approved by a key-press script and reports no damage ([Pokémon][vjx-wrong]); one unharmed run is a small sample.
 - **SEC-4** [stated] After a port into a memory-safe language, count where unsafe code sits, allow it only at foreign and system boundaries, and have the compiler forbid it elsewhere.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: numbers][gh-numbers], [Bun: what went wrong][bun-wrong], [Intel: practices to copy][int-practices].
+  - Cases: [GitHub: numbers][gh-numbers], [Bun: what went wrong][bun-wrong], [Intel: practices to copy][int-practices] (practice: "Forbid unsafe code").
   - Against: Disagree: on how much to allow, Bun's faithful port keeps far more unsafe code and plans to cut it only by later refactoring ([Bun][bun-wrong]).
 - **SEC-5** [stated] Generate foreign-function signatures with a binding tool and reject any model answer that differs; a wrong contract leaks unsafety into safe-looking code.
   - Old system as oracle: partly. Depends on model ability: partly. Strength: medium. Era: 2026; newest: GPT-5.x.
-  - Cases: [Intel: what worked][int-worked], [Intel: practices to copy][int-practices].
+  - Cases: [Intel: what worked][int-worked], [Intel: practices to copy][int-practices] (practice: "binding tool").
   - Against: None found.
 - **SEC-6** [ours] A bounds-checked target turns silent out-of-range access into crashes; expect new crash reports and test limits at real-world sizes.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Fable 5.x.
@@ -46,7 +46,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **SEC-10** [stated] Never let agents choose the order of schema changes, backfills or ownership of shared tables; one agent's chosen order would have lost data silently.
   - Old system as oracle: no. Depends on model ability: partly. Strength: weak. Era: 2026; newest: unstated.
-  - Cases: [1Password: what went wrong][opw-wrong], [1Password: practices to copy][opw-practices].
+  - Cases: [1Password: what went wrong][opw-wrong], [1Password: practices to copy][opw-practices] (practice: "human-owned steps").
   - Against: None found.
 
 [bbg-who]: ../cases/2026-11-03-bloomberg-python-cpp-uplift.md#who-did-what

@@ -254,6 +254,19 @@ test('[ours] lesson resting only on an [ours] practice passes', 0, d => {
   edit(caseFile(d, SPO), SPO_ASK, SPO_ASK.replace('[stated]', '[ours]'));
   edit(L(d, 'context'), '- **CTX-7** [stated]', '- **CTX-7** [ours]');
 });
+// Each practice link names the one practice line it rests on, in "Cases" and in "Against".
+test('practice link without the practice it rests on fails', 1,
+  d => edit(L(d, 'context'), '[spo-practices] (practice: "what its prompt")', '[spo-practices]'), null,
+  'CTX-7 Cases: after "Spotify: practices to copy" name the practice line it rests on');
+test('practice words found in no practice line fail', 1,
+  d => edit(L(d, 'context'), '(practice: "what its prompt")', '(practice: "what its context")'), null,
+  'CTX-7 Cases: practice "what its context" is in 0 practice lines');
+test('practice words found in two practice lines fail', 1,
+  d => edit(L(d, 'context'), '(practice: "what its prompt")', '(practice: "the agent")'), null,
+  'CTX-7 Cases: practice "the agent" is in');
+test('practice link in "Against" names its practice too', 1,
+  d => edit(L(d, 'verification'), '[bun-practices] (practice: "fix the workflow prompt")', '[bun-practices]'), null,
+  'VER-3 Against: after "Bun" name the practice line it rests on');
 
 // from_languages: an inline list of names from LANGUAGES (scripts/lib.mjs).
 test('from_languages missing fails', 1,
@@ -505,9 +518,16 @@ test('a reworded lesson with a new citation is listed as changed', 1, d => {
 // --staged (a writer's scratch copy, #72): lessons changed after the newest entry fail its impact part
 // without the flag; with it only that part is skipped, and other problems still fail.
 const NEWEST = logEntries(readFileSync(LOG, 'utf8'))[0];
-const changedAfterNewest = d => { edit(L(d, 'review'), '- **REV-2** [stated]', '- **REV-2** [ours]'); node(d, 'build.mjs', []); };
-test('a scratch copy with a lesson changed after the newest entry fails without --staged', 1,
-  d => { changedAfterNewest(d); }, null, `${NEWEST.head}: the impact part misses REV-2`);
+// A lesson added after the newest entry (a copy of REV-11 as REV-12): an added lesson is missed even when
+// the entry's "Changed lessons" says "every lesson".
+const changedAfterNewest = d => {
+  const t = readFileSync(L(d, 'review'), 'utf8').replace(/\r\n/g, '\n');
+  const block = t.match(/^- \*\*REV-11\*\*.*\n(?: {2}- .*\n)+/m)[0];
+  writeFileSync(L(d, 'review'), t.replace(block, block + block.replace('REV-11', 'REV-12')));
+  node(d, 'build.mjs', []);
+};
+test('a scratch copy with a lesson added after the newest entry fails without --staged', 1,
+  d => { changedAfterNewest(d); }, null, `${NEWEST.head}: the impact part misses REV-12`);
 test('--staged skips only the newest entry\'s impact part', 0,
   d => { changedAfterNewest(d); return ['--staged']; }, null, '--staged: the impact part of log.md\'s newest entry');
 test('--staged still fails on other problems', 1,

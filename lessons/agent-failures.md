@@ -31,7 +31,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 - **AGF-6** [ours] Make each agent session discardable as a unit; one unchecked assumption forced a whole session to be rolled back.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Sonnet 4.x.
   - Cases: [1Password: what went wrong][opw-wrong], [Pokémon: what went wrong][vjx-wrong], [Spartacus: what worked][spa-worked], [Gatsby blog: what went wrong][rmg-wrong].
-  - Against: None found; discardable is not discarded: Spartacus's author recommends keeping each unit's worktree after a reported success, so its diff and claims can be checked; his refined protocol does not yet do it ([Spartacus][spa-practices]).
+  - Against: None found; discardable is not discarded: Spartacus's author recommends keeping each unit's worktree after a reported success, so its diff and claims can be checked; his refined protocol does not yet do it ([Spartacus][spa-practices] (practice: "Keep worktrees after")).
 - **AGF-7** [stated] Output varies between runs on the same input: plan retries, pick among passing attempts, and contain the variance in production migrations.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Google: what went wrong][goo-wrong], [1Password: what went wrong][opw-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong].

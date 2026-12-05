@@ -5,7 +5,7 @@
 What this [log.md](../log.md) entry added, changed or removed, since "2026-12-05 — method leftovers": lesson IDs and checklist questions (Q1 is question 1). A revisit reads these lines for every entry newer than the one its record names, then only the lessons and questions they list.
 
 - Added lessons: none
-- Changed lessons: none
+- Changed lessons: PLN-5, VER-3, AGF-6
 - Citations only: none
 - Lessons gone: none
 - Added questions: none
@@ -26,7 +26,7 @@ PLN-1 798c9d77
 PLN-2 5af31654
 PLN-3 894ea2ca
 PLN-4 7a427472
-PLN-5 d97d777e
+PLN-5 996d6194
 PLN-6 272a0b21
 PLN-7 aa610fb6
 PLN-8 b03da790
@@ -54,7 +54,7 @@ TST-15 6a13f987
 TST-16 ea8a2047
 VER-1 93c63bf4
 VER-2 675e127a
-VER-3 659bb7d0
+VER-3 fdb0dc89
 VER-4 6c50efad
 VER-5 b3ec5c51
 VER-6 f3bbead4
@@ -159,7 +159,7 @@ AGF-2 996a5fea
 AGF-3 cd152f1a
 AGF-4 da0e894b
 AGF-5 d370d7ec
-AGF-6 6b910d80
+AGF-6 f82038c0
 AGF-7 bacb0682
 AGF-8 58610395
 AGF-9 38d6416b
@@ -188,7 +188,7 @@ PLN-1.words 0c04a831
 PLN-2.words 6c5e923d
 PLN-3.words e2c271cc
 PLN-4.words 7b3961da
-PLN-5.words bbad6843
+PLN-5.words c53da6cd
 PLN-6.words 177a2f00
 PLN-7.words 2eb4f868
 PLN-8.words 95575755
@@ -216,7 +216,7 @@ TST-15.words 9e7c5da7
 TST-16.words 5a47935a
 VER-1.words 7a08207b
 VER-2.words 14ca13b5
-VER-3.words 3134c2c7
+VER-3.words e76b91e3
 VER-4.words e3847781
 VER-5.words 8268e386
 VER-6.words 990dcbba
@@ -321,7 +321,7 @@ AGF-2.words deaa38ed
 AGF-3.words a6222601
 AGF-4.words fcb36072
 AGF-5.words 3f9fa259
-AGF-6.words be7239df
+AGF-6.words 374e498d
 AGF-7.words 9b2bd046
 AGF-8.words d1f7a85e
 AGF-9.words ab934d3d
@@ -382,20 +382,20 @@ llms.txt 14641
 checklist.md 24324
 lessons/index.md 8738
 lessons/evidence.md 44470
-lessons/planning.md 17394
-lessons/testing.md 15632
-lessons/verification.md 13596
-lessons/review.md 11600
-lessons/rollout.md 10468
-lessons/operations.md 7323
-lessons/security.md 8049
-lessons/cost.md 8544
+lessons/planning.md 17470
+lessons/testing.md 15733
+lessons/verification.md 13738
+lessons/review.md 11637
+lessons/rollout.md 10496
+lessons/operations.md 7354
+lessons/security.md 8193
+lessons/cost.md 8581
 lessons/team.md 6941
-lessons/tooling.md 10451
-lessons/context.md 13842
-lessons/orchestration.md 8206
-lessons/agent-failures.md 9686
-lessons/oversight.md 7700
+lessons/tooling.md 10483
+lessons/context.md 14152
+lessons/orchestration.md 8302
+lessons/agent-failures.md 9721
+lessons/oversight.md 7822
 lessons/knowledge.md 6436
 lessons/measurement.md 9879
 ```

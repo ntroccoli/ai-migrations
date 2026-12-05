@@ -33,7 +33,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found; one team's account. GitHub, with one engineer driving, switched models per slice and mid-session, trading consistency for fit ([GitHub][gh-worked]).
 - **TOL-6** [stated] Set up linters, formatters, type checks and coding instructions before the first change, and run them inside the agent's loop, not only in CI.
   - Old system as oracle: no. Depends on model ability: partly. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
-  - Cases: [GitHub: what worked][gh-worked], [Spotify: practices to copy][spo-practices], [Airbnb: what worked][air-worked], [Slack: what worked][slk-worked], [Temporal: what went wrong][tmp-wrong], [LaunchDarkly: what worked][ld-worked].
+  - Cases: [GitHub: what worked][gh-worked], [Spotify: practices to copy][spo-practices] (practice: "Run all verifiers"), [Airbnb: what worked][air-worked], [Slack: what worked][slk-worked], [Temporal: what went wrong][tmp-wrong], [LaunchDarkly: what worked][ld-worked].
   - Against: At Shopify, with guidance, linting, tests and static analysis in place, generated code could still repeat logic or drift from the architecture, so native experts stayed essential ([Shopify][shp-wrong]).
   - Related view (karpathy-ideas): [agents ignore code style rules][k-agents-ignore-code-style-rules], agrees.
 - **TOL-7** [stated] Before choosing a model for a mechanical framework move, try deterministic rewrites on a typed syntax tree; at very large scale they were judged more practical.

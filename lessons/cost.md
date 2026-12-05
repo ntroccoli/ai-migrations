@@ -32,7 +32,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Against: None found.
 - **CST-7** [ours] Budget review agents as a multiple of generation (several reviewers and a fixer per writer), and ask for their share of tokens, which no case reports.
   - Old system as oracle: no. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
-  - Cases: [Bun: who did what][bun-who], [GitHub: practices to copy][gh-practices].
+  - Cases: [Bun: who did what][bun-who], [GitHub: practices to copy][gh-practices] (practice: "several models compare").
   - Against: None found.
 - **CST-8** [stated] Missing or broken tests in target repositories, or checks the pipeline cannot run, shift the cost of checking onto the teams that receive the changes; the central figures leave it out.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2025–2026; newest: Claude Opus 4.x.

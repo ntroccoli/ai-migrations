@@ -13,7 +13,7 @@ import {
   ROOT, CASES_DIR, CHECKLIST, NOTICE, SOURCE_TYPES, KINDS, AI_SHARES, RELATIONS, EVIDENCE, OUTCOMES,
   STATUSES, RECORD_STATUSES, BASES, REQUIRED, LANGUAGES, SECTIONS, NUMBERS_HEADER, UNITS, SCALES, PITFALLS,
   LIMITS, SUMMARY_MAX_CHARS, LINE_MAX_CHARS, QUOTE_MAX_WORDS, SPAN_MAX_WORDS, SUMMARY_WORDS, QUESTIONS, sizeReportFiles, byteSize,
-  parseCase, listCases, sections, refDefs, linksIn, anchor, practices, closestPractices,
+  parseCase, listCases, sections, refDefs, linksIn, anchor, practices,
   LESSONS_DIR, LESSON_PAGES, LESSON_NOTE, LESSON_LEGEND, KARPATHY_IDEAS, ORACLES, MODEL_DEPENDENCE, STRENGTHS, META_LINE, parseLessonPage, strengthCeiling, lessonMeta,
   casesOf, expectedEra, eraText, parseEra, LOG, CHANGES_DIR, logEntries, parseChanges,
   PROVENANCE_FILES, PROVENANCE_LEVELS, PROVENANCE_HEADER, HARD_RULE, GUIDE_DIR, GUIDE_PARTS, CORRECTIONS, CORRECTION_FIELDS, parseCorrections,
@@ -310,6 +310,9 @@ function brokenLinks(text, dir) {
 // the lessons cite, in "Cases" or "Against".
 const ID = /^([A-Z]{3})-[1-9]\d*$/;
 const SUBS = /^Old system as oracle\|Cases\|Against(\|Related view)?$/;
+// A link, by reference or inline, and the practice line it names when one follows it: 1 text,
+// 2 reference label, 3 inline target, 4 the practice's words.
+const PRACTICE_LINK = /\[([^\]]+)\](?:\[([^\]]*)\]|\(([^)\s]+)\))(?: \(practice: "([^"]+)"\))?/g;
 const caseSections = new Map(); // case file -> Set of section anchors
 const caseMetas = new Map(); // case file -> front matter
 const casePractices = new Map(); // case file -> its "Practices to copy" lines, [{ tag, text }]
@@ -403,15 +406,24 @@ function validateLessons() {
           // Exactly "Disagree:" puts the lesson in the index's list of splits; a near miss would drop it silently.
           if (s.label === 'Against' && /^disagree/i.test(s.text) && !/^Disagree: \S/.test(s.text)) e(s.line, `${l.id}: start a split with "Against: Disagree: ..."`);
           const files = new Set(links.map(x => caseLink(l, x, s.label)).filter(Boolean));
+          // A link to a case's "Practices to copy" names the one practice line it rests on, by a few of
+          // its words: `[Bun: practices to copy][bun-practices] (practice: "tests really executed")`.
+          const named = [];
+          for (const m of s.text.matchAll(PRACTICE_LINK)) {
+            const target = m[3] ?? page.refs.get((m[2] || m[1]).toLowerCase());
+            const file = target?.match(/^\.\.\/cases\/([^#/\s]+\.md)#practices-to-copy$/)?.[1];
+            if (!file || !sectionsOf(file)) continue; // not a practice link, or reported above
+            if (!m[4]) { e(s.line, `${l.id} ${s.label}: after "${m[1]}" name the practice line it rests on: (practice: "a few of its words")`); continue; }
+            const hits = (casePractices.get(file) || []).filter(p => p.text.toLowerCase().includes(m[4].toLowerCase()));
+            if (hits.length === 1) named.push(hits[0]);
+            else e(s.line, `${l.id} ${s.label}: practice "${m[4]}" is in ${hits.length} practice lines of ${file}; give words found in exactly one`);
+          }
           // A [stated] lesson rests on what a source says: when "Cases" links only "Practices to copy"
-          // sections, the practice line closest to the lesson (most content words shared) must be [stated]
-          // too, since an [ours] practice is our inference, not the source's.
+          // sections, every practice line it names must be [stated] too, since an [ours] practice is our
+          // inference, not the source's.
           if (s.label === 'Cases' && l.tag === 'stated' && links.length && links.every(x => /#practices-to-copy$/.test(x.target || ''))) {
-            const lines = [...files].flatMap(f => casePractices.get(f) || []);
-            const top = closestPractices(l.text, lines);
-            if (!top.some(x => x.tag === 'stated')) {
-              e(s.line, `${l.id}: [stated] but "Cases" links only "Practices to copy", and the closest practice line is not [stated]${top[0] ? ` ("${top[0].text.slice(0, 50)}")` : ''}; cite the case section the practice comes from, or tag the lesson [ours]`);
-            }
+            const ours = named.find(x => x.tag !== 'stated');
+            if (ours) e(s.line, `${l.id}: [stated] but "Cases" links only "Practices to copy", and the practice it names is [ours] ("${ours.text.slice(0, 50)}"); cite the case section the practice comes from, or tag the lesson [ours]`);
           }
           // Strength follows the evidence: the cases behind the lesson set its ceiling.
           const strength = lessonMeta(l).strength;
