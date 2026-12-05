@@ -18,6 +18,14 @@ validator fails when the part misses an ID or question its changes file lists. A
 the changes files newer than its record's entry, never the whole log; it names entries by date
 and title, since two can share a date.
 
+Each question has two fingerprints: its whole text with its guide (`Q<n>`), and its title and Check
+alone (`Q<n>.check`). A changes file lists under "Changed questions" the questions whose wording or
+Check changed, which a revisit measures again, and under "Guide only" those whose guide or Lessons
+line alone changed, which it does not measure again nor reopen a closed row for. Files older than
+"2026-11-28 — sweep 4: four cases" list both kinds under "Changed questions"; the `.check`
+fingerprints of "2026-11-28 — sentence diff public" were computed from commit 84fcf6d, the state that
+file records (its whole fingerprints match), on 2026-12-05.
+
 ## Corrections
 
 `corrections.md` is hand-written and validated. It lists what we published wrong in a way a

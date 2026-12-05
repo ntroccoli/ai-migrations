@@ -8,10 +8,13 @@ What this [log.md](../log.md) entry added, changed or removed, since "2026-11-28
 - Changed lessons: PLN-1, PLN-2, PLN-3, PLN-7, PLN-9, PLN-11, TST-6, TST-12, VER-1, VER-3, VER-7, VER-9, REV-9, ROL-2, ROL-3, OPS-6, CST-6, TEM-1, TOL-6, CTX-1, CTX-2, CTX-4, CTX-5, CTX-8, ORC-2, ORC-6, OVS-2, OVS-3, MSR-1
 - Lessons gone: none
 - Added questions: none
-- Changed questions: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12
+- Changed questions: Q2, Q7, Q8, Q9
+- Guide only: Q1, Q3, Q4, Q5, Q6, Q10, Q11, Q12
 - Questions gone: none
 
-A lesson counts as changed when its tag, words, oracle, model or strength tag, cited cases or Against line changed; a question, when any of its text or its guide (guide/q<n>.md) did.
+A lesson counts as changed when its tag, words, oracle, model or strength tag, cited cases or Against line changed. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" lists the questions whose guide (guide/q<n>.md) or Lessons line changed and nothing else: the evidence behind the question, not what to measure; a revisit does not measure it again or reopen a closed row for it.
+
+Below is for the maintainer: a revisit stops reading here.
 
 ## State after this entry
 
@@ -192,6 +195,18 @@ Q9 cc8a432a
 Q10 43753c73
 Q11 6c1c34d4
 Q12 5150ab7d
+Q1.check 211d0878
+Q2.check bef37ad0
+Q3.check ac73c93b
+Q4.check c643cef6
+Q5.check 5229fb6b
+Q6.check f247f606
+Q7.check 534dd6f8
+Q8.check f68827f8
+Q9.check c62ca764
+Q10.check bfe4a450
+Q11.check 6ffeaf74
+Q12.check 3c257c6f
 ```
 
 ## Sizes after this entry

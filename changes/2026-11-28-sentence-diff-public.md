@@ -183,6 +183,18 @@ Q9 a5daf733
 Q10 8dfc866f
 Q11 d68c896a
 Q12 04f940f0
+Q1.check 211d0878
+Q2.check c075fd04
+Q3.check ac73c93b
+Q4.check c643cef6
+Q5.check 5229fb6b
+Q6.check f247f606
+Q7.check 7419c56a
+Q8.check 81145e9c
+Q9.check 70c0750b
+Q10.check bfe4a450
+Q11.check 6ffeaf74
+Q12.check 3c257c6f
 ```
 
 ## Sizes after this entry

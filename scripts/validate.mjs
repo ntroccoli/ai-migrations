@@ -779,7 +779,7 @@ function validateLog(ids) {
       .concat([...gone].filter(id => !idsIn(impact).includes(id)));
     if (miss.length) err('log.md', `${e.head}: the impact part misses ${miss.join(', ')} (listed in changes/${e.slug}.md)`);
     const checklist = bullet(impact, 'Checklist') || '';
-    const qs = [...lists['Added questions'], ...lists['Changed questions'], ...lists['Questions gone']];
+    const qs = [...lists['Added questions'], ...lists['Changed questions'], ...lists['Guide only'], ...lists['Questions gone']];
     const qmiss = /\bevery question\b/i.test(checklist) ? [] : qs.filter(q => !new RegExp(`\\b${q.slice(1)}\\b`).test(checklist));
     if (qmiss.length) err('log.md', `${e.head}: its "- **Checklist:**" line misses question ${qmiss.join(', ')} (listed in changes/${e.slug}.md)`);
   }

@@ -483,6 +483,11 @@ test('a changed question must be named by number in the Checklist line', 1, d =>
   node(d, 'build.mjs', []);
   if (!/^- Changed questions: Q5$/m.test(changes(d))) throw new Error(changes(d).slice(0, 600));
 }, null, 'its "- **Checklist:**" line misses question Q5');
+test('a change to a question\'s guide alone lists it under Guide only, not Changed questions', 1, d => {
+  impactEntry(d); appendFileSync(join(d, 'guide', 'q5.md'), '\nOne more line.\n');
+  node(d, 'build.mjs', []);
+  if (!/^- Changed questions: none\n- Guide only: Q5$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
+}, null, 'its "- **Checklist:**" line misses question Q5');
 const NEWEST_SLUG = logEntries(readFileSync(LOG, 'utf8'))[0].slug;
 test('build --check fails after hand-editing the newest changes file', 1,
   d => { appendFileSync(join(d, 'changes', `${NEWEST_SLUG}.md`), '\nA hand edit.\n'); return ['--check']; },

@@ -393,16 +393,25 @@ export function lessonPrints(pages) {
   }
   return out;
 }
-// The checklist's questions, Q1..Qn, each with its whole text (title, Check, Lessons, Guide) and, when
-// `guides` (Map "Q<n>" -> text of guide/q<n>.md) is given, its guide: a changed guide changes the question.
+// The checklist's questions, Q1..Qn, two prints each: "Q<n>" over its whole text (title, Check, Lessons,
+// Guide) and, when `guides` (Map "Q<n>" -> text of guide/q<n>.md) is given, its guide; "Q<n>.check" over
+// its title and Check only. A revisit re-measures a question whose ".check" print changed; one whose
+// whole print alone changed is "Guide only" (its guide or Lessons line: the evidence, not what to measure).
 export function questionPrints(text, guides = new Map()) {
-  const out = new Map();
-  let cur = null;
+  const whole = new Map(), check = new Map();
+  let cur = null, inCheck = false;
   for (const l of text.replace(/\r\n/g, '\n').split('\n')) {
     const q = l.match(/^(\d+)\. \*\*/);
-    if (q) { cur = `Q${q[1]}`; out.set(cur, l); } else if (/^#/.test(l)) cur = null; else if (cur) out.set(cur, `${out.get(cur)}\n${l}`);
+    if (q) { cur = `Q${q[1]}`; inCheck = true; whole.set(cur, l); check.set(cur, l); continue; }
+    if (/^#/.test(l)) { cur = null; continue; }
+    if (!cur) continue;
+    whole.set(cur, `${whole.get(cur)}\n${l}`);
+    if (/^\s*(Lessons|Guide):/.test(l)) inCheck = false;
+    if (inCheck) check.set(cur, `${check.get(cur)}\n${l}`);
   }
-  for (const [k, v] of out) out.set(k, print(`${v}\n${guides.get(k) || ''}`));
+  const out = new Map();
+  for (const [k, v] of whole) out.set(k, print(`${v}\n${guides.get(k) || ''}`));
+  for (const [k, v] of check) out.set(`${k}.check`, print(v));
   return out;
 }
 // guide/q<n>.md texts by question, "Q<n>" -> text (LF line ends).
@@ -425,7 +434,8 @@ export function diffPrints(before, after) {
   };
 }
 export const CHANGE_LINES = { 'Added lessons': 'lessons.added', 'Changed lessons': 'lessons.changed', 'Lessons gone': 'lessons.gone',
-  'Added questions': 'questions.added', 'Changed questions': 'questions.changed', 'Questions gone': 'questions.gone' };
+  'Added questions': 'questions.added', 'Changed questions': 'questions.changed', 'Guide only': 'questions.guide',
+  'Questions gone': 'questions.gone' };
 // Read a changes file: its lists and its fingerprints (the state after its entry).
 export function parseChanges(text) {
   const t = text.replace(/\r\n/g, '\n');
@@ -435,7 +445,7 @@ export function parseChanges(text) {
     lists[label] = !m || m[1] === 'none' ? [] : m[1].split(', ').map(s => s.trim());
   }
   const state = new Map((t.split(/^## State after this entry$/m)[1] || '').split('\n')
-    .map(l => l.match(/^((?:[A-Z]{3}-|Q)\d+) ([0-9a-f]{8})$/)).filter(Boolean).map(m => [m[1], m[2]]));
+    .map(l => l.match(/^([A-Z]{3}-\d+|Q\d+(?:\.check)?) ([0-9a-f]{8})$/)).filter(Boolean).map(m => [m[1], m[2]]));
   // Older entries' files have no sizes: the report then says so.
   const sizes = new Map((t.split(/^## Sizes after this entry$/m)[1] || '').split('\n')
     .map(l => l.match(/^(\S+\.(?:md|txt)) (\d+)$/)).filter(Boolean).map(m => [m[1], Number(m[2])]));
@@ -444,8 +454,14 @@ export function parseChanges(text) {
 // Write a changes file. `prev` is the previous entry ({ head, state }) or null for the oldest.
 export function renderChanges(entry, prev, lessons, questions, generated, sizes = new Map()) {
   const before = prev?.state ?? new Map();
-  const pick = re => new Map([...before].filter(([k]) => re.test(k)));
-  const l = diffPrints(pick(/^[A-Z]{3}-/), lessons), q = diffPrints(pick(/^Q/), questions);
+  const pick = (m, re) => new Map([...m].filter(([k]) => re.test(k)));
+  const WHOLE = /^Q\d+$/, CHECK = /^Q\d+\.check$/;
+  const l = diffPrints(pick(before, /^[A-Z]{3}-/), lessons), q = diffPrints(pick(before, WHOLE), pick(questions, WHOLE));
+  // A previous state without ".check" prints (files before 2026-12-05) cannot tell the two apart: every
+  // changed question then counts as changed.
+  const checkBefore = pick(before, CHECK), checkNow = pick(questions, CHECK);
+  const checkChanged = q.changed.filter(k => !checkBefore.size || checkBefore.get(`${k}.check`) !== checkNow.get(`${k}.check`));
+  const guideOnly = q.changed.filter(k => !checkChanged.includes(k));
   const list = xs => xs.length ? xs.join(', ') : 'none';
   return [
     generated, '',
@@ -457,10 +473,14 @@ export function renderChanges(entry, prev, lessons, questions, generated, sizes 
     `- Changed lessons: ${list(l.changed)}`,
     `- Lessons gone: ${list(l.gone)}`,
     `- Added questions: ${list(q.added)}`,
-    `- Changed questions: ${list(q.changed)}`,
+    `- Changed questions: ${list(checkChanged)}`,
+    `- Guide only: ${list(guideOnly)}`,
     `- Questions gone: ${list(q.gone)}`, '',
     'A lesson counts as changed when its tag, words, oracle, model or strength tag, cited cases or Against line ' +
-      'changed; a question, when any of its text or its guide (guide/q<n>.md) did.', '',
+      'changed. A question counts as changed when its wording or Check did: a revisit measures it again. "Guide only" ' +
+      'lists the questions whose guide (guide/q<n>.md) or Lessons line changed and nothing else: the evidence behind ' +
+      'the question, not what to measure; a revisit does not measure it again or reopen a closed row for it.', '',
+    'Below is for the maintainer: a revisit stops reading here.', '',
     '## State after this entry', '',
     'Fingerprints (a short hash of each lesson and question) the next entry is compared with.', '',
     '```text', ...[...lessons, ...questions].map(([k, v]) => `${k} ${v}`), '```', '',
