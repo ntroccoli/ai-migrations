@@ -216,7 +216,7 @@ counted. The 729 "successful migrations" of the abstract are the merged PRs
 
 - [stated] Keep classifying targets, building their context and validating results out of the model; give it one bounded edit per target. ([RQ1](https://arxiv.org/abs/2611.05457))
 - [stated] Never move a check into the model; widen its role in producing changes only. ([Lesson 4](https://arxiv.org/abs/2611.05457))
-- [stated] Where the old format is regular, have the model extract structured data and let templates write the new files. ([Section III-C](https://arxiv.org/abs/2611.05457))
+- [stated] Where the old format is regular, have the model extract structured data and let templates write the new files. ([CppBuild-to-CMake: LLM Extracts, Templates Write](https://arxiv.org/abs/2611.05457))
 - [stated] Sort targets into archetypes, each with its own prompt template, data collectors and checks. ([Lesson 2](https://arxiv.org/abs/2611.05457))
 - [stated] Before building the pipeline, judge how late a wrong change would first be caught by a check. ([Lesson 5](https://arxiv.org/abs/2611.05457))
 - [stated] Feed production data (startup logs, module usage, deployed versions) into packaging migrations. ([Lesson 3](https://arxiv.org/abs/2611.05457))

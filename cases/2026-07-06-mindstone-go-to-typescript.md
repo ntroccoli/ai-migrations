@@ -187,11 +187,11 @@ old one's tests; our notes of it record no production monitoring or shadow traff
 
 ## Practices to copy
 
-- [stated] Change one thing at a time: keep the database for now and leave its move to a later phase. ([The problem](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A71-the-problem))
+- [stated] Change one thing at a time: keep the database for now and leave its move to a later phase. ([§1 The problem](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A71-the-problem))
 - [stated] Keep old bugs during the move, so the only question for each change is whether behaviour is identical. ([Core bet](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A72-the-core-bet-the-old-system-as-an-oracle))
 - [stated] Write each boundary test once and run it against both the old and the new system, on the same real infrastructure. ([Harness](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A73-the-cross-target-harness-one-test-two-systems))
-- [stated] Do not make coverage the goal for agent-written tests; fail any test that leaves a side effect or response field unasserted. ([Test framework](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A75-the-un-cheatable-test-framework-assert-every-side-effect-or-fail))
-- [stated] When agent-written output proves hollow, regenerate it under stricter rules rather than repair it. ([Test framework](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A75-the-un-cheatable-test-framework-assert-every-side-effect-or-fail))
+- [stated] Do not make coverage the goal for agent-written tests; fail any test that leaves a side effect or response field unasserted. ([§5 The un-cheatable test framework](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A75-the-un-cheatable-test-framework-assert-every-side-effect-or-fail))
+- [stated] When agent-written output proves hollow, regenerate it under stricter rules rather than repair it. ([§5 The un-cheatable test framework](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A75-the-un-cheatable-test-framework-assert-every-side-effect-or-fail))
 - [stated] When agents find a shortcut, turn it into a scripted check that rejects it, instead of rewording the prompt. ([Audit scripts](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A76-closing-the-loopholes-the-anti-cheat-audit-scripts))
 - [stated] Allow a wildcard in a test only for values that differ between two identical runs. ([Audit scripts](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A76-closing-the-loopholes-the-anti-cheat-audit-scripts))
 - [stated] Snapshot test files before an agent may edit them and restore them if the suite breaks; treat a missing gate verdict as no-go. ([Factory](https://blog.mindstone.com/p/can-you-trust-code-no-human-wrote#%C2%A77-the-migration-factory))

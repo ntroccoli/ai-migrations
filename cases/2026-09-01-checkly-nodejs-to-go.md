@@ -189,9 +189,9 @@ made changes risky
 - [stated] Run real database instances inside the harness where you can, and mask generated values with typed placeholders. ([Test harness](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#designing-a-test-harness))
 - [stated] Draw test inputs from real production configurations and outcomes, collapsed into unique scenarios with their counts. ([Test cases](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#building-test-cases))
 - [stated] Map every queue and table the service touches in production into the harness, and list and check each infrastructure assumption. ([First deployment](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#first-deployment-what-we-got-wrong))
-- [stated] While old and new both serve traffic, make CI run the same harness on each and stop changes that break either. ([Rollout](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
-- [stated] Before fixing a reported bug, reproduce it in the harness. ([Rollout](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
-- [stated] Roll out by customer cohort behind a flag, from internal accounts to the largest customers, watching each before the next. ([Rollout](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
+- [stated] While old and new both serve traffic, make CI run the same harness on each and stop changes that break either. ([Rolling out to customers](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
+- [stated] Before fixing a reported bug, reproduce it in the harness. ([Rolling out to customers](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
+- [stated] Roll out by customer cohort behind a flag, from internal accounts to the largest customers, watching each before the next. ([Rolling out to customers](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers))
 - [ours] Decide whether the agent may edit the harness and its golden files, and enforce it; the source does not say. ([Agentic rewrite](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#the-agentic-rewrite))
 
 ## Context

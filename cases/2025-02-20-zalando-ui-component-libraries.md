@@ -205,7 +205,7 @@ passed review and broke a page in production
 
 ## Practices to copy
 
-- [stated] Split the prompt into parts: the target interface, explicit mapping rules, then examples, rather than asking for all steps at once. ([Iterations](https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html#iterative-experiments))
+- [stated] Split the prompt into parts: the target interface, explicit mapping rules, then examples, rather than asking for all steps at once. ([Iterative Experiments](https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html#iterative-experiments))
 - [stated] Have people check generated mappings against how components look, since names like medium may not match across design systems. ([Iteration 4](https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html#iteration-4-manual-verification-of-interface-and-transformation-instructions))
 - [stated] Add hand-verified before and after examples of rising complexity to the prompt for complex components. ([Iteration 5](https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html#iteration-5-passing-examples-to-the-llm))
 - [stated] Keep a golden set of examples as regression tests and rerun it on every prompt change or model trial. ([Talk](https://gitnation.com/contents/llm-powered-migration-of-ui-component-libraries))

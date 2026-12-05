@@ -129,8 +129,8 @@ style and that it outperforms the old Gatsby site, with no figure and no method 
 
 - [stated] For a framework move, scaffold the target app first and have the agent build its architecture, then port the old parts onto it. ([Foundation first](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#the-better-approach-foundation-first))
 - [stated] Build the data-access layer in the target's own idiom before moving any component that reads data. ([Data layer](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#step-2-wordpress-data-layer-foundation))
-- [stated] Move components one at a time, each prompt naming the shared target utilities to use. ([Components](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#step-3-component-migration))
-- [stated] Give the agent one clear target state, not both architectures to bridge at once. ([Lessons](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#what-this-taught-me-about-ai-workflows))
+- [stated] Move components one at a time, each prompt naming the shared target utilities to use. ([Step 3: Component Migration](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#step-3-component-migration))
+- [stated] Give the agent one clear target state, not both architectures to bridge at once. ([What This Taught Me](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#what-this-taught-me-about-ai-workflows))
 - [ours] Review the architecture an auto-approved run builds, even a watched one, before polishing its output; a plausible run log is no proof of a sound design. ([What happened](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#what-actually-happened))
 - [ours] Set a time box for repairing a failed agent run, and restart with a new plan when it runs out. ([Wrong problem](https://robertmarshall.dev/blog/gatsby-next-migration-failed-but-taught-me-ai/#the-real-problem-i-asked-claude-to-solve-the-wrong-thing))
 
