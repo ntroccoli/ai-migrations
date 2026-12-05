@@ -509,6 +509,16 @@ test('check-copy still flags the same run in the body', 1, d => {
   edit(caseFile(d, BUN), '\n## Source\n', `\n## Source\n\nIt used ${BUN_TOOLS}.\n`);
   return [caseFile(d, BUN), srcFile(d, BUN_TOOLS)];
 }, null, null, 'check-copy.mjs');
+// check-copy folds US/UK spellings (#67 missed behaviour/behavior), but never ordinary words that only look alike.
+const inBody = (d, text) => edit(caseFile(d, BUN), '\n## Source\n', `\n## Source\n\n${text}\n`);
+test('check-copy catches a near-copy that differs only in spelling', 1, d => {
+  inBody(d, 'The team kept the old behaviour of the parser, organised its colour labelling by centre.');
+  return [caseFile(d, BUN), srcFile(d, 'the team kept the old behavior of the parser, organized its color labeling by center.')];
+}, null, 'the team kept the old behavior of the parser organized its color labeling by center', 'check-copy.mjs');
+test('check-copy does not merge ordinary words that look like spellings', 0, d => {
+  inBody(d, 'It took four hours of your time, and here were the acres.');
+  return [caseFile(d, BUN), srcFile(d, 'It took for hors of yor time, and her wer the acers.')];
+}, null, null, 'check-copy.mjs');
 // check-moved (docs/maintaining.md "Sizes and format limits"): a sentence moved to another file is found,
 // markers and markdown ignored; a sentence dropped is printed and the exit is 1.
 const MOVED = 'Remove a sentence only when it duplicates a live line or is stale, never for a size.';
