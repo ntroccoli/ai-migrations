@@ -45,7 +45,7 @@ Bearing on going ahead: <the findings that bear on it, and the decision the owne
    When not to apply: <the guide's points that fit this project, or "none fit">.
    Depends on: <finding numbers, or none>.
    Agent's reading: <the option the measurements favour, "later" (name the event that would make it "do"), or "no lean">, because:
-   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step, or a check that ends with the move, before it starts); or "no cost seen">.
+   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step, or a check that ends with the move, before it starts); "no cost seen" only when the reading is "later" or "no lean">.
    - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>"; for a check that ends with the move, its cost per week of the move and when it ends>.
    Check now: <for each option, a command or count that passes once it is applied; for an option that cuts or moves text, each sentence that leaves, where it goes, and whether it still drives behaviour>.
    Event that proves it: <what later work must show>.
@@ -100,7 +100,7 @@ Work measured: <what agents do here: sessions, tasks, reviews, tests, releases>.
    - 1B: <another change, or "leave as it is">. Trade-off: <...; for "leave as it is", what the problem goes on costing>. Cost: S | M | L.
    Depends on: <finding numbers, or none>.
    Agent's reading: <the option the measurements favour, "later" (name the event that would make it "do"), or "no lean">, because:
-   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step only); or "no cost seen">.
+   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step only); "no cost seen" only when the reading is "later" or "no lean">.
    - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>">.
    Check now: <for each option, a command or count that passes once it is applied; for an option that cuts or moves text, each sentence that leaves, where it goes, and whether it still drives behaviour>.
    Event that proves it: <what later work must show for the change to have held>.

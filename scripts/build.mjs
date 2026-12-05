@@ -371,8 +371,9 @@ out['llms.txt'] = [
     'new or changed lesson (lessons route), a question listed as changed, not "Guide only" (migration route), or a ' +
     'changed measurement; say which.',
   '6. Each option the agent favours gives what it prevents (the cost seen here, or in which cases) and what it costs ' +
-    'the owner each week; an option that adds a running cost with no cost seen here leans later, except, before a ' +
-    'migration starts, a check that ends with the move (checklist step 7, docs/applying-lessons.md step 5). Write every ' +
+    'the owner each week; an option that adds a running cost with no cost seen here leans later (checklist step 7, ' +
+    'docs/applying-lessons.md step 5). The one exception is in the migration route only: before the move starts, a check ' +
+    'that ends with it may rest on the cases (checklist step 7). Write every ' +
     'finding in the template in full, the last as the first (Links, a ' +
     'trade-off for each option, "leave as it is" included, the reading\'s two reasons, Owner\'s choice); one not worth ' +
     'that goes under "Other findings", one line. Save the whole report, as you show it, to a file outside the project and ' +

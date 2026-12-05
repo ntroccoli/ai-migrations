@@ -61,8 +61,10 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
    readable (rows, hashes, saves), and data old and new code must both write while they run side
    by side (dual writes, shared tables). Give the change rate in scope over the last quarter
    (`git log --since="3 months ago" --numstat --format=%ad --date=short -- <scope>`): commits and
-   lines per week, active days, last change. Code still changing fast: ask the owner whether to
-   wait, or delete the old code in the change that ports it so later edits conflict (P3).
+   lines per week, active days, last change. Code in scope that changed in the last month (ours),
+   or that the owner plans to change during the move, is still changing: say so in the finding,
+   and put it to the owner as a question, even if you lean one way: wait, or delete the old code
+   in the change that ports it so later edits conflict (P3).
    Lessons: PLN-3, PLN-10, ROL-4, TOL-1, TOL-3, MSR-8, SEC-10.
    Guide: [guide/q4.md](guide/q4.md).
 5. **Can the work ship in small units, with old and new side by side?**
@@ -187,8 +189,9 @@ Check's measurement stands on its own.
    one, and its trade-off is what the problem goes on costing. You may say which option the measurements favour, labelled "agent's reading", with two
    reasons: "Prevents:", the cost seen, with its source ("seen here: <evidence>" or "seen in cases
    <X, Y>"), and "Costs the owner:", what the option adds each week. An option that adds a running
-   cost (a prompt, a gate, a weekly step) needs a cost seen here; without one, lean "later" and
-   name the event that would make it "do" (P13). A one-off step before something hard to undo (a
+   cost (a prompt, a gate, a weekly step) needs a cost seen here; without one, lean "later",
+   however strong the lesson or plausible the risk, and name the event that would make it "do"
+   (P13). A one-off step before something hard to undo (a
    baseline, a golden set, a rollback path) may rest on the cost seen in the cases. So may a check
    that lasts only while the move runs and ends with it (a retry limit, a per-diff scope check, a
    stop-and-ask list), while the move has not started and so has no history here: give its cost

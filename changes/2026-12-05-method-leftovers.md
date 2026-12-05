@@ -186,7 +186,7 @@ MSR-10 ca2e74fb
 Q1 3f13db6b
 Q2 09194821
 Q3 af591718
-Q4 08774d14
+Q4 c56c8248
 Q5 077cef29
 Q6 25c8cf71
 Q7 ce5f5062
@@ -198,7 +198,7 @@ Q12 b63c14a2
 Q1.check 211d0878
 Q2.check bef37ad0
 Q3.check ac73c93b
-Q4.check d4e94445
+Q4.check a45a03e4
 Q5.check 5229fb6b
 Q6.check f247f606
 Q7.check 534dd6f8
@@ -215,8 +215,8 @@ Bytes of each file an agent may read whole (LF line ends). The validator reports
 
 ```text
 AGENTS.md 5886
-llms.txt 14491
-checklist.md 24105
+llms.txt 14565
+checklist.md 24324
 lessons/index.md 8738
 lessons/evidence.md 44470
 lessons/planning.md 17394

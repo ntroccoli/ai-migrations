@@ -35,6 +35,12 @@ first.
   scope check, a stop-and-ask list) may rest on the cost seen in cases, with its cost per week of
   the move, when it ends, and the pilot (question 5) as the event that keeps or drops it. A move
   not started has no history here, so the rule as it stood left a planned move little to recommend.
+  The rule now says to lean "later" however strong the lesson or plausible the risk, and the
+  report templates allow "Prevents: no cost seen" only on a "later" or "no lean" reading: in the
+  behaviour checks of this entry, agents on the lessons route favoured an approval on every
+  golden-file change with no cost seen in the project, against the published text before this
+  entry too (0 of 3 runs), 1 of 3 after the rewording; llms.txt now says the move-long exception
+  holds in the migration route only.
 - **Due and the revisit trigger:** "due" no longer counts commits that change only the record, nor
   rows the owner put off ("later"), which wait for a newer log entry. llms.txt names the newest log
   entry on a line of its own; README step 3 of both routes says to compare it with the record's
@@ -54,7 +60,11 @@ first.
 - **Changed lessons:** none.
 - **Checklist:** every question: question 4's Check now lists data old and new code must both
   write meanwhile (dual writes, shared tables), and its Lessons line adds SEC-10 (1Password's
-  backfill order); the other eleven changed through their guides only (each guide's opening says
+  backfill order). Its "code still changing fast" (P3) had no rate: code in scope that changed in
+  the last month (ours), or that the owner plans to change during the move, is now "still
+  changing", said so in the finding before the owner is asked to wait or delete; in three
+  behaviour-check runs an agent measured the rate, did not call it fast, and chose for the owner.
+  The other eleven changed through their guides only (each guide's opening says
   to read it before measuring; Q12's guide asks whether spend is recorded per tier and calls
   CST-10 a lever the Check does not measure). "How to run": steps 1, 2, 6, 7 (P13), 8, 9 and 10
   changed as above; P13's provenance row names checks that end with the move.

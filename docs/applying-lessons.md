@@ -47,10 +47,10 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
    - The agent's reading gives two reasons: "Prevents:", the cost seen, with its source ("seen
      here: <evidence>" or "seen in cases <X, Y>"), and "Costs the owner:", what the option adds
      each week. An option that adds a running cost (a prompt, a gate, a weekly step) needs a cost
-     seen here; without one, lean "later" and name the event that would make it "do" (P7). A
+     seen here; without one, lean "later", however strong the lesson or plausible the risk, and
+     name the event that would make it "do" (P7). A
      one-off step before something hard to undo (a baseline, a golden set, a rollback path) may
-     rest on the cost seen in the cases (a check that ends with a migration is the checklist's
-     case, step 7). Look for the cost seen here in the project's own record:
+     rest on the cost seen in the cases. Look for the cost seen here in the project's own record:
      git history (reverts, fix-after-fix commits, rework on the same files), issues and CI
      failures, session logs, rules the owner wrote more than once.
    - An option that cuts or moves text in instruction files gives as its "Check now" each sentence
