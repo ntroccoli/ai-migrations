@@ -56,7 +56,9 @@ runs all but the linter), and so must the tests after a change to the validator.
   `log.md` and the limits table, then prints a size report (bytes of each file an agent may read
   whole and growth since the previous log entry; never a failure). A case staged
   outside `cases/` validates in place with `node scripts/validate.mjs --cases-dir cases <staged case>`
-  (its links to other cases resolve in `cases/`).
+  (its links to other cases resolve in `cases/`). `node scripts/validate.mjs --staged` checks a
+  writer's scratch copy with lesson proposals applied: it skips only the newest log entry's impact
+  part.
 - `npx markdownlint-cli2@0.24.2 "**/*.md"`: the Markdown linter (pinned; the version in
   markdownlint-cli2-action v25.1.0; rules in `.markdownlint-cli2.jsonc`).
 - `node scripts/build.mjs --check`: writes nothing and exits 1 when a generated file is out of

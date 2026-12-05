@@ -131,8 +131,12 @@ Body rules (all checked):
 - "Practices to copy": one line per practice, `- [stated] text ([Section](source link))` or
   `- [ours] text ([Section](source link))`. `[stated]`: the source recommends it or reports it
   as what worked. `[ours]`: we infer it from what the source reports (often from a failure). The
-  link goes to the source section it comes from. The text is at most 200 characters, with no
-  number; never drop a qualifier to fit: split the practice in two.
+  link goes to the source section it comes from, and its label names that section's heading,
+  quoting at most four of its words ("Section 3.1" names a numbered one; a label of several parts,
+  comma-separated, names one heading each). The text is at most 200 characters, with no
+  number; never drop a qualifier to fit: split the practice in two. A lesson names the practice it
+  rests on by a few of its words ([lesson-rules.md](lesson-rules.md)): a reworded practice may need
+  that lesson's words changed too, and the validator names the lesson.
 - "Numbers": one row per number as the source writes it, with its unit. Basis: `measured` (the
   source says how it counted: logs, repository history, a benchmark), `reported` (stated as
   fact, method not given), `estimate` (the source calls it an estimate), `self-estimate` (a team

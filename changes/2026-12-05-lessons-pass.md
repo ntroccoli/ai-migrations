@@ -377,7 +377,7 @@ Q12.check 3c257c6f
 Bytes of each file an agent may read whole (LF line ends). The validator reports each file's growth since the previous entry's sizes; a size is never a failure.
 
 ```text
-AGENTS.md 5886
+AGENTS.md 6039
 llms.txt 14641
 checklist.md 24324
 lessons/index.md 8738
