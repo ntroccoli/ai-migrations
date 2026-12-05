@@ -5,6 +5,8 @@
 // Usage: node scripts/validate.mjs            (all of cases/, lessons/, checklist.md and pitfalls.md)
 //        node scripts/validate.mjs <file|dir>  (only those cases; no checklist check)
 //        node scripts/validate.mjs --cases-dir cases <staged case>  (its links resolve in cases/)
+//        node scripts/validate.mjs --staged  (a writer's scratch copy with proposals applied: the newest
+//          log entry's impact part is not checked, since only the merger's own entry lists those edits)
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import {
@@ -752,6 +754,7 @@ function sizeReport() {
 // those two lines ("every lesson" in the second covers all changed ones), each lesson gone anywhere in
 // the part, and each added, changed or gone question by number in its "- **Checklist:**" line ("every
 // question" covers all). A revisit reads only what these list since its record's entry.
+// With --staged the newest entry's impact part is skipped (a note says so); every other check runs.
 function validateLog(ids) {
   if (!existsSync(LOG)) { err('log.md', 'missing'); return; }
   const entries = logEntries(readFileSync(LOG, 'utf8'));
@@ -761,6 +764,7 @@ function validateLog(ids) {
     const f = join(CHANGES_DIR, `${e.slug}.md`);
     const lists = existsSync(f) ? parseChanges(readFileSync(f, 'utf8')).lists : null;
     if (!lists) err('log.md', `${e.head}: no changes/${e.slug}.md; run node scripts/build.mjs`);
+    if (staged && e === entries[0]) { warnings.push(`--staged: the impact part of log.md's newest entry (${e.head}) is not checked`); continue; }
     const impact = e.body.split(/^### Checklist and lessons impact\n/m)[1]?.split(/^### /m)[0];
     if (impact === undefined) { err('log.md', `${e.head}: needs a "### Checklist and lessons impact" part`); continue; }
     const gone = new Set(lists?.['Lessons gone'] || []);
@@ -793,6 +797,9 @@ function validatePitfalls() {
 
 // ---- Run ------------------------------------------------------------------------------------
 const args = process.argv.slice(2);
+// --staged: a writer's scratch copy with lesson proposals applied; skips only the newest log entry's impact part.
+const staged = args.includes('--staged');
+if (staged) args.splice(args.indexOf('--staged'), 1);
 // --cases-dir <dir>: resolve a case's relative links there instead of beside the file, so a
 // staged case that links to published cases validates where it is.
 const cd = args.indexOf('--cases-dir');

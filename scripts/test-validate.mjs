@@ -488,7 +488,17 @@ test('a change to a question\'s guide alone lists it under Guide only, not Chang
   node(d, 'build.mjs', []);
   if (!/^- Changed questions: none\n- Guide only: Q5$/m.test(changes(d))) throw new Error(changes(d).slice(0, 900));
 }, null, 'its "- **Checklist:**" line misses question Q5');
-const NEWEST_SLUG = logEntries(readFileSync(LOG, 'utf8'))[0].slug;
+// --staged (a writer's scratch copy, #72): lessons changed after the newest entry fail its impact part
+// without the flag; with it only that part is skipped, and other problems still fail.
+const NEWEST = logEntries(readFileSync(LOG, 'utf8'))[0];
+const changedAfterNewest = d => { edit(L(d, 'review'), '- **REV-2** [stated]', '- **REV-2** [ours]'); node(d, 'build.mjs', []); };
+test('a scratch copy with a lesson changed after the newest entry fails without --staged', 1,
+  d => { changedAfterNewest(d); }, null, `${NEWEST.head}: the impact part misses REV-2`);
+test('--staged skips only the newest entry\'s impact part', 0,
+  d => { changedAfterNewest(d); return ['--staged']; }, null, '--staged: the impact part of log.md\'s newest entry');
+test('--staged still fails on other problems', 1,
+  d => { changedAfterNewest(d); edit(caseFile(d, ONEPW), 'kind: architecture', 'kind: restructuring'); return ['--staged']; }, null, 'kind must be one of');
+const NEWEST_SLUG = NEWEST.slug;
 test('build --check fails after hand-editing the newest changes file', 1,
   d => { appendFileSync(join(d, 'changes', `${NEWEST_SLUG}.md`), '\nA hand edit.\n'); return ['--check']; },
   null, `out of date: changes/${NEWEST_SLUG}.md`, 'build.mjs');
