@@ -174,14 +174,14 @@ versions apart. It gives no test counts, coverage, defect figures or how many re
 ## Practices to copy
 
 - [stated] Make the codebase ready for agents before the migration: fast builds, lint and type checks, context files, guardrails, visual tests. ([Getting the line ready](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
-- [stated] Treat the old code as the spec: have agents extract its behaviour, then ask them again whether they missed any, until the list stops growing. ([The plan vs. the reality](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
+- [stated] Treat the old code as the spec: have agents extract its behaviour, then ask them again whether they missed any, until the list stops growing. ([Plan vs. the reality](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 - [stated] Work one phase at a time with a person steering, rather than running many phases side by side in one autonomous system. ([Remodeling room by room](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
-- [stated] Watch for time spent building the agent machinery itself instead of the migration; stop when the contraption becomes the project. ([The dark factory is a trap](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
+- [stated] Watch for time spent building the agent machinery itself instead of the migration; stop when the contraption becomes the project. ([The dark factory](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 - [stated] Keep the rewrite to parity: no new features in the same project. ([The bet](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 - [stated] Put generated code behind flags so merging and exposure are separate decisions, and let staff use it before customers. ([Control layer](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
-- [stated] Plan for review to become the slow step once code is cheap to write. ([What I’d tell you before you try this](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
-- [stated] Keep the friction of working beside the agent: where it slows or gets stuck is information that full automation throws away. ([The dark factory is a trap](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
-- [stated] Do the thinking about intent up front; agents amplify vague intent into vague results. ([What I’d tell you before you try this](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
+- [stated] Plan for review to become the slow step once code is cheap to write. ([What I’d tell you](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
+- [stated] Keep the friction of working beside the agent: where it slows or gets stuck is information that full automation throws away. ([The dark factory](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
+- [stated] Do the thinking about intent up front; agents amplify vague intent into vague results. ([What I’d tell you](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 - [ours] Expect a behaviour list drawn by agents to be incomplete, and budget for phases added later, since this plan grew by more than half. ([Phases](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 - [ours] Record total time and what the spend covered, not only the planned box, so the overrun can be measured. ([Phases](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/))
 

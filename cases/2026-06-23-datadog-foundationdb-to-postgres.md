@@ -165,7 +165,7 @@ fixtures; the post gives that as the reason for the live comparison.
 
 - [stated] Redesign the data model by hand before bringing in AI, so the schema matches how the entities relate. ([Schema](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#designing-a-schema-that-matches-the-data))
 - [ours] Before porting a store, measure whether the old access pattern on the new database is fast enough; round trips, not the engine, may be the limit. ([KV limits](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#when-the-kv-model-stopped-scaling))
-- [stated] Keep the storage layer behind one interface so the new back end is a second implementation of it. ([What made the migration safe](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#what-made-the-migration-safe))
+- [stated] Keep the storage layer behind one interface so the new back end is a second implementation of it. ([Made the migration safe](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#what-made-the-migration-safe))
 - [stated] Before porting, have a model write notes on why each old function exists, and give them with every prompt. ([Map](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#phase-1-building-a-map))
 - [stated] Port one method at a time: stub it to fail, run the whole test suite, give the model the old code, new schema and failure. ([Loop](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#phase-2-stub-test-iterate))
 - [stated] Scope each prompt to one method or one failing test; broad prompts gave worse code. ([Loop](https://www.datadoghq.com/blog/engineering/ai-assisted-storage-migration/#phase-2-stub-test-iterate))

@@ -144,7 +144,7 @@ reviewed the diffs or compared test counts before and after is not stated
 - [stated] Make the build and test runner support old and new framework side by side before changing any test. ([Prerequisites](https://www.uber.com/blog/junit-migration/))
 - [stated] Gate each file on a list of supported patterns, and skip files the rules cannot fully convert instead of leaving them half migrated. ([Maximizing Our Migration’s Scale](https://www.uber.com/blog/junit-migration/))
 - [stated] Count how often each runner, rule and base class is used across the code base, and build the transforms around the most used. ([Transformation logic](https://www.uber.com/blog/junit-migration/))
-- [stated] Accept a unit only when it builds and its tests pass after the change, then send each unit as its own diff through CI. ([Orchestrating the End-to-End Migration Process, Executing Automated Code Changes with Shepherd](https://www.uber.com/blog/junit-migration/))
+- [stated] Accept a unit only when it builds and its tests pass after the change, then send each unit as its own diff through CI. ([Orchestrating, Executing Automated Code Changes](https://www.uber.com/blog/junit-migration/))
 - [stated] Roll out in waves: run, group failure logs, add rules for common failures, run again; revert what fails tests. ([Rollouts](https://www.uber.com/blog/junit-migration/))
 - [stated] In a large code base with many custom test patterns, prefer a deterministic rewrite on a typed syntax tree to an AI-driven migration. ([Key learnings](https://www.uber.com/blog/junit-migration/))
 - [ours] Record a failed AI attempt in enough detail (model, unit size, failure) for others to reuse; this source gives none. ([Key learnings](https://www.uber.com/blog/junit-migration/))

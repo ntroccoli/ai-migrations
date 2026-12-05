@@ -206,7 +206,7 @@ later. The single Zig compilation unit was split into about 100 Rust crates
 
 ## Practices to copy
 
-- [stated] Port first as a faithful line-by-line translation that keeps the architecture; refactor to idiomatic code after it ships. ([Claude, rewrite Bun in Rust](https://bun.com/blog/bun-in-rust#claude-rewrite-bun-in-rust))
+- [stated] Port first as a faithful line-by-line translation that keeps the architecture; refactor to idiomatic code after it ships. ([Rewrite Bun in Rust](https://bun.com/blog/bun-in-rust#claude-rewrite-bun-in-rust))
 - [stated] Before porting, have agents write a pattern-mapping guide and an ownership table for tricky fields, reviewed adversarially and by a person. ([Prep work](https://bun.com/blog/bun-in-rust#prep-work))
 - [stated] Trial the whole loop on a handful of files before running it on the full codebase. ([Trial run](https://bun.com/blog/bun-in-rust#trial-run))
 - [stated] Give each change one writer and at least two reviewers in separate contexts that see only the diff and are told to find faults. ([Adversarial review](https://bun.com/blog/bun-in-rust#adversarial-review))
