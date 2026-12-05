@@ -166,7 +166,7 @@ const NO_CHANGE_RULE = 'Change nothing until the owner chooses, the record inclu
 const DUE = 'due: a row waiting for first use, or open on a "do" that waits on something, with commits in the project ' +
   'since the record last changed other than ones that change only the record, or any row past its check-by date; a row ' +
   'put off as "later" waits for a newer log entry';
-const GUIDE_NOTE ='The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
+const GUIDE_NOTE = 'The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
   'Each question\'s guide gives the lessons in our words with links, what it looks like in a project, questions to ask, the ' +
   'trade-offs and when not to apply it; "ours" marks the maintainer\'s reading. A review reports findings and options with ' +
   'their trade-offs, and the project\'s owner chooses: do, later or skip.';
