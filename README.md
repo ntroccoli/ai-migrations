@@ -55,7 +55,8 @@ agent looks for the route's record in your project (`docs/migration-review.md` o
 `docs/ai-lessons-review.md`). With none, it runs the first review; with one, it revisits: it reads
 [corrections.md](corrections.md) first (what we published wrong, and how to repair it), then only
 what is new in the collection or due in your project, and stops when nothing is. It says in one
-line which it did and why. Step 1 only reads your project and changes nothing: you get numbered
+line which it did and why. Step 1 only reads your project and changes nothing, the record
+included (step 2 updates it): you get numbered
 findings, each with options and their trade-offs (the agent may say which one the measurements
 favour, labelled as its reading, with the cost it prevents and what it costs you each week),
 and you choose for each: do an option, later, or skip. To find costs already paid, it may read
@@ -109,8 +110,10 @@ file outside the project.
 
 #### Step 3: revisit
 
-Run step 1 again in a fresh session. Because the record exists, it does the revisit. An older
-revisit prompt that starts "Read docs/migration-review.md" still works.
+Run step 1 again in a fresh session when [llms.txt](llms.txt)'s "Newest log entry:" line names a
+newer entry than your record's "Log entry:" line, or after a few weeks of work. Because the record
+exists, it does the revisit. An older revisit prompt that starts "Read docs/migration-review.md"
+still works.
 
 #### Step 4: share what you learned (optional)
 
@@ -162,8 +165,10 @@ file outside the project (your user-level setup, another repository).
 
 #### Step 3: revisit
 
-Run step 1 again in a fresh session. Because the record exists, it does the revisit. An older
-revisit prompt that starts "Read docs/ai-lessons-review.md" still works.
+Run step 1 again in a fresh session when [llms.txt](llms.txt)'s "Newest log entry:" line names a
+newer entry than your record's "Log entry:" line, or after a few weeks of work. Because the record
+exists, it does the revisit. An older revisit prompt that starts "Read docs/ai-lessons-review.md"
+still works.
 
 #### Step 4: share what you learned (optional)
 

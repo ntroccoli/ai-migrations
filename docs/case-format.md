@@ -101,7 +101,10 @@ Field rules (all checked):
 - `ai_share`: `most`, `part`, `little` or `unstated`: the share of the changed code AI produced,
   only as the source states it, never guessed. The basis goes in "Who did what".
 - `tools`, `models`: inline lists; `[unstated]` when the source names none. Models are named
-  exactly as the source names them.
+  exactly as the source names them. A case that holds several moves lists every model named for
+  any of them, and its Context ("Model era") says which move each model belongs to: a lesson's
+  Era and the "By model" row take the case's models whole, so a reader of a lesson that rests on
+  another move checks the case before reading its model from them.
 - `period`: when the work ran, `YYYY`, `YYYY-MM`, a range `A..B` of those, or `unstated`. When the
   work ended before publication and the source gives no end, end the range at the publication
   month (`YYYY-MM`), not its year. With `models` it fixes the model era.

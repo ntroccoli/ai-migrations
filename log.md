@@ -3,6 +3,62 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-12-05 — method leftovers
+
+- **Covered:** no new sources; the method findings the sweep 4 outside review left for a method
+  pass, and the leftovers of the 2026-11-15 review of the guides.
+- **Changes files:** a question now has two fingerprints, its whole text with its guide and its
+  title and Check alone. A changes file lists under "Changed questions" only the questions whose
+  wording or Check changed, which a revisit measures again; a new line, "Guide only", lists those
+  whose guide or Lessons line alone changed, which a revisit neither measures again nor reopens a
+  closed row for. Why: sweep 4 listed all twelve questions as changed because every guide changed,
+  and in one behaviour-check run a revisit proposed a skipped Q12 row again on that ground. The
+  sweep 4 file is rebuilt: Q2, Q7, Q8 and Q9 changed, the other eight guide only (the
+  "sentence diff public" state got Check fingerprints computed from the commit it records, whose
+  whole fingerprints match). Older files keep listing both kinds as changed. A line now marks
+  where the maintainer's fingerprints start, so a revisit stops reading there.
+- **One rule before the owner chooses:** README, llms.txt, corrections.md, checklist step 10 and
+  `docs/applying-lessons.md` step 7 gave three wordings of what a revisit may write before the
+  owner chooses. Now all say: change nothing until the owner chooses, the record included; its
+  "Corrections checked:" and "Log entry:" lines change at the apply step with the rest. A revisit
+  that stops at its Start step writes nothing; corrections.md is read first at every revisit
+  anyway.
+- **Report and record:** both first-review templates and the revisit template carry a "Read:"
+  line (the collection's commit or date, the newest log entry) and "Run by:", which the apply step
+  copies into the record, so a fresh step-2 session can fill them. The saved report is the whole
+  report as shown, kept outside the download folder until step 2 has written the record (llms.txt
+  deleted that folder once the user ended the review). The record's column is now "Event that
+  proves it", as in the report; older records keep "Event that shows it". On a small project where
+  every option is under a day, the report adds each one's hours to the letter.
+- **Checks that end with the move:** checklist step 7 adds a third kind to the cost-seen rule
+  (P13): before a migration starts, a check that lasts only while it runs (a retry limit, a per-diff
+  scope check, a stop-and-ask list) may rest on the cost seen in cases, with its cost per week of
+  the move, when it ends, and the pilot (question 5) as the event that keeps or drops it. A move
+  not started has no history here, so the rule as it stood left a planned move little to recommend.
+- **Due and the revisit trigger:** "due" no longer counts commits that change only the record, nor
+  rows the owner put off ("later"), which wait for a newer log entry. llms.txt names the newest log
+  entry on a line of its own; README step 3 of both routes says to compare it with the record's
+  "Log entry:" line.
+- **Smaller:** the guide is read before measuring its question (checklist step 2, each guide's
+  opening, llms.txt), not only before writing a finding; "first review" names its steps (1 to 8,
+  1 to 5) and "read-only run" is defined. `pitfalls.md` lists, as ours, four JavaScript behaviours
+  no case reports yet: the regular-expression dialect, sort stability, lone surrogates and invalid
+  UTF-8, case folding. `docs/case-format.md`: a case holding several moves says which move each
+  named model belongs to (Meltwater's model is the Rails rebuild's, not the Java port's that
+  ROL-12 rests on). LaunchDarkly's 36,000 lines existed by week six, most generated within two
+  weeks, as the post puts it.
+
+### Checklist and lessons impact
+
+- **New lessons:** none.
+- **Changed lessons:** none.
+- **Checklist:** every question: question 4's Check now lists data old and new code must both
+  write meanwhile (dual writes, shared tables), and its Lessons line adds SEC-10 (1Password's
+  backfill order); the other eleven changed through their guides only (each guide's opening says
+  to read it before measuring; Q12's guide asks whether spend is recorded per tier and calls
+  CST-10 a lever the Check does not measure). "How to run": steps 1, 2, 6, 7 (P13), 8, 9 and 10
+  changed as above; P13's provenance row names checks that end with the move.
+
 ## 2026-11-28 — sweep 4: four cases
 
 - **Covered:** four cases from sources published between 2025-12 and 2026-08: ServiceTitan's

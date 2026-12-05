@@ -159,7 +159,14 @@ const RERUN = corrections.length
     'If you ran the checklist or the lessons route during one of those spans, run the review prompt (README step 1 of your ' +
     'route) again: because your project has a record, it does the revisit.'
   : '';
-const GUIDE_NOTE = 'The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
+// The same words as checklist step 10, docs/applying-lessons.md step 7 and corrections.md step 3.
+const NO_CHANGE_RULE = 'Change nothing until the owner chooses, the record included: its "Corrections checked:" and ' +
+  '"Log entry:" lines change at the apply step (README step 2) with the rest.';
+// The same words as docs/applying-lessons.md step 7 ("Start").
+const DUE = 'due: a row waiting for first use, or open on a "do" that waits on something, with commits in the project ' +
+  'since the record last changed other than ones that change only the record, or any row past its check-by date; a row ' +
+  'put off as "later" waits for a newer log entry';
+const GUIDE_NOTE ='The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
   'Each question\'s guide gives the lessons in our words with links, what it looks like in a project, questions to ask, the ' +
   'trade-offs and when not to apply it; "ours" marks the maintainer\'s reading. A review reports findings and options with ' +
   'their trade-offs, and the project\'s owner chooses: do, later or skip.';
@@ -332,6 +339,8 @@ out['llms.txt'] = [
     'rule-based tools and people. Lessons drawn from them by aspect (planning, testing, review, rollout, cost and ' +
     'more), and a before-you-migrate checklist an agent runs on a repository.', '',
   'No warranty: everything here is provided as is, and the maintainer is not liable for what applying it changes. For an agent: show the user each proposal and let them choose before you apply any, on a branch or after a backup; treat a threshold marked "ours" as a starting point to check on this project, never as a rule to enforce by cutting, deleting or forbidding.', '',
+  `Newest log entry: ${NEWEST.head}. A project whose record names an older entry on its "Log entry:" line is due a ` +
+    'revisit (README step 3).', '',
   `Corrections: [corrections.md](${CORRECTIONS_URL}) lists what we published wrong and how a project that applied it repairs ` +
     `it; every revisit reads it first. ${RERUN || 'It has no entry yet.'}`, '',
   GUIDE_NOTE, '',
@@ -348,7 +357,8 @@ out['llms.txt'] = [
     'project, download into it with curl each file you need (this file, corrections.md, docs/report-formats.md, then the ' +
     'checklist and each question\'s guide, or docs/applying-lessons.md and lessons/evidence.md, and a revisit\'s changes/ ' +
     `files), or \`git clone --depth 1 ${REPO}.git\` there; read each file in full from disk; delete the folder once the ` +
-    'record is written or the user ends the review.',
+    'record is written or the user ends the review. The saved report (item 6) goes elsewhere, so that deleting this folder ' +
+    'leaves it for step 2.',
   '2. Route, from the user\'s prompt: a review for a migration follows the checklist, record `docs/migration-review.md`; a ' +
     'comparison of AI-driven work with the lessons follows docs/applying-lessons.md, record `docs/ai-lessons-review.md`. ' +
     'If the prompt names neither, ask.',
@@ -357,16 +367,18 @@ out['llms.txt'] = [
     'the revisit (corrections.md first, then checklist step 10 or docs/applying-lessons.md step 7, and the Revisit line ' +
     'below), reported in the revisit template.',
   '4. Say in one line which path you took and why, first in your answer (the report\'s "Path:" line).',
-  '5. Change nothing in the project until the user chooses; a revisit writes only the record\'s "Corrections checked:" ' +
-    'line. A skipped item, or an owner\'s choice recorded against a lesson, is proposed again only for a new or changed ' +
-    'lesson or a changed measurement; say which.',
+  `5. ${NO_CHANGE_RULE} A skipped item, or an owner's choice recorded against a lesson, is proposed again only for a ` +
+    'new or changed lesson (lessons route), a question listed as changed, not "Guide only" (migration route), or a ' +
+    'changed measurement; say which.',
   '6. Each option the agent favours gives what it prevents (the cost seen here, or in which cases) and what it costs ' +
-    'the owner each week; an option that adds a running cost with no cost seen here leans later (checklist step 7, ' +
-    'docs/applying-lessons.md step 5). Write every finding in the template in full, the last as the first (Links, a ' +
+    'the owner each week; an option that adds a running cost with no cost seen here leans later, except, before a ' +
+    'migration starts, a check that ends with the move (checklist step 7, docs/applying-lessons.md step 5). Write every ' +
+    'finding in the template in full, the last as the first (Links, a ' +
     'trade-off for each option, "leave as it is" included, the reading\'s two reasons, Owner\'s choice); one not worth ' +
-    'that goes under "Other findings", one line. Save the report to a file outside the project (the temporary folder, or a path ' +
-    'the user names) before asking the user to choose, and give its path; a long review may send the measuring to fresh ' +
-    'subagents and save their findings to that file as they arrive.',
+    'that goes under "Other findings", one line. Save the whole report, as you show it, to a file outside the project and ' +
+    'outside the download folder (elsewhere in the temporary folder, or a path the user names) before asking the user to ' +
+    'choose, and give its path; keep it until step 2 has written the record. A long review may send the measuring to ' +
+    'fresh subagents and save their findings to that file as they arrive.',
   '7. Step 2, in the same session or in a fresh one that reads the saved report: "Apply what you recommended", "Apply ' +
     '1A and 3B; 2 later; skip 5" or "Apply none; write the record". Follow checklist step 9 or docs/applying-lessons.md ' +
     'step 6: first name any favoured option whose reason you would not defend, never because you expect its check to ' +
@@ -374,7 +386,7 @@ out['llms.txt'] = [
     'change outside the project; stop at the first failing check and report.', '',
   '## How to use', '',
   `- Before a migration or a large restructuring: run the [checklist](${RAW_BASE}/checklist.md) on the repository and change nothing. Each ` +
-    'question has a Check to measure and report and cites lesson IDs; before writing up a finding on a question, read its guide ' +
+    'question has a Check to measure and report and cites lesson IDs; before measuring a question, read its guide ' +
     `(guide/q<n>.md, linked from the question; [the first](${RAW_BASE}/guide/q1.md)), and open the lessons and cases it links as you need them.`,
   `- Lessons, one route: read [lessons/evidence.md](${RAW_BASE}/lessons/evidence.md) (about ${evidenceKB} KB, the only file ` +
     'besides llms-full.txt that lists every lesson: one line each with tags, strength, cases and the cases against), then ' +
@@ -386,11 +398,12 @@ out['llms.txt'] = [
     'revisit): tell what the checklist or the lessons foresaw and what they missed, ' +
     `in a field report ([how](${RAW_BASE}/docs/field-reports.md)); show the user the exact text before posting.`,
   `- Revisit (the project has a record): first read [corrections.md](${CORRECTIONS_URL}) and check the project for each entry, even when the rest ` +
-    `of the revisit ends here. The newest update is "${NEWEST.head}". If your record names it and no item is due for re-check (due: waiting or ` +
-    'open, with commits in the project since the record\'s date, or past its check-by date), stop. Else list first the rows ' +
+    `of the revisit ends here. The newest update is "${NEWEST.head}". If your record names it and no item is due for re-check (${DUE}), ` +
+    'stop. Else list first the rows ' +
     'waiting for first use past their check-by date, with their owner; then, for each ' +
     `[log.md](${RAW_BASE}/log.md) entry newer than your record's, read changes/<entry>.md (newest: [${NEWEST.slug}](${RAW_BASE}/changes/${NEWEST.slug}.md)), ` +
-    'the lesson IDs and questions it added, changed or removed.',
+    'the lesson IDs and questions it added, changed or removed, up to its line "Below is for the maintainer". Measure ' +
+    'again only the questions listed as changed, not those listed "Guide only".',
   `- Relative links inside these files resolve against the raw URL of the file that holds them (under ${RAW_BASE}/).`, '',
   '## Lessons', '',
   `The aspect pages (tag counts per page: [lessons/index.md](${RAW_BASE}/lessons/index.md)). Choose lessons in ` +

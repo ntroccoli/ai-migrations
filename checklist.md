@@ -57,12 +57,13 @@ adapt it. A revisit reads [corrections.md](corrections.md) first.
    code (GPU too), tests, build scripts, and other languages (shaders, generated files,
    templates or DSLs of the old stack). For a change across call sites, list every site with a
    code index or static analyzer, not text search alone, and keep the list. Add code tangled with
-   the scope. List the data and asset formats both builds read, and stored data that must stay
-   readable (rows, hashes, saves). Give the change rate in scope over the last quarter
+   the scope. List the data and asset formats both builds read, stored data that must stay
+   readable (rows, hashes, saves), and data old and new code must both write while they run side
+   by side (dual writes, shared tables). Give the change rate in scope over the last quarter
    (`git log --since="3 months ago" --numstat --format=%ad --date=short -- <scope>`): commits and
    lines per week, active days, last change. Code still changing fast: ask the owner whether to
    wait, or delete the old code in the change that ports it so later edits conflict (P3).
-   Lessons: PLN-3, PLN-10, ROL-4, TOL-1, TOL-3, MSR-8.
+   Lessons: PLN-3, PLN-10, ROL-4, TOL-1, TOL-3, MSR-8, SEC-10.
    Guide: [guide/q4.md](guide/q4.md).
 5. **Can the work ship in small units, with old and new side by side?**
    Check: split the scope into units (files, components, packages, repositories), draw their
@@ -158,10 +159,11 @@ Check's measurement stands on its own.
 ## How to run this checklist
 
 1. Run it in a fresh session on the repository to migrate, changing nothing there (P10). Look for
-   the record `docs/migration-review.md` first: with none, this is the first review, up to step 9;
-   with one, a revisit (step 10). Say in one line which and why, the report's "Path:" line. The
+   the record `docs/migration-review.md` first: with none, this is the first review, steps 1 to 8,
+   then step 9 once the owner has chosen; with one, a revisit (step 10). Say in one line which and why, the report's "Path:" line. The
    cases are few and mostly their teams' own accounts: read "What went wrong" before relying on them.
-2. Measure first: answer each Check with a number, file or command output, not from memory.
+2. Measure first: read the question's guide (what the question looks like in a project, what to
+   ask of this one), then answer each Check with a number, file or command output, not from memory.
 3. A check you may not run: write the exact command, mark it "not run" with the reason, never
    guess its result (P11). The command is the line you would type (`GOOS=linux go build ./...`,
    not "a cross-compile"); a figure for the target that you estimate is labelled an estimate. Logs or
@@ -175,7 +177,7 @@ Check's measurement stands on its own.
    measurement; or "nothing missing", or "not applicable yet" with what must exist first. A finding
    is a measurement for the owner to weigh, not a verdict; a Check part that does not fit the
    project's size or kind of move, as its guide's "When not to apply it" says, is reported as such.
-6. Before writing a finding up, read the question's guide. Where its "When not to apply it" fits
+6. Before writing a finding up, go back to the question's guide. Where its "When not to apply it" fits
    this project, say so: it may be the reason to leave things as they are. Build the options on
    the guide and, if you can, the cited lessons (their "Against" lines and oracle tags) and the case
    sections they link, above all "Practices to copy". Compare numbers across cases only in matching
@@ -187,7 +189,11 @@ Check's measurement stands on its own.
    <X, Y>"), and "Costs the owner:", what the option adds each week. An option that adds a running
    cost (a prompt, a gate, a weekly step) needs a cost seen here; without one, lean "later" and
    name the event that would make it "do" (P13). A one-off step before something hard to undo (a
-   baseline, a golden set, a rollback path) may rest on the cost seen in the cases. Look for the
+   baseline, a golden set, a rollback path) may rest on the cost seen in the cases. So may a check
+   that lasts only while the move runs and ends with it (a retry limit, a per-diff scope check, a
+   stop-and-ask list), while the move has not started and so has no history here: give its cost
+   per week of the move and when it ends, and name the pilot (question 5) as the event that keeps
+   or drops it (P13). Look for the
    cost seen here in the project's own record: git history (reverts, fix-after-fix commits,
    rework on the same files), issues and CI failures, session logs, rules the owner wrote more
    than once. An option that cuts or moves text gives as its "Check now" each sentence that
@@ -196,13 +202,16 @@ Check's measurement stands on its own.
    the oracle, the baseline and the end state.
 8. Report as below and wait for the owner's choice (P10): for each finding, do (which option),
    later or skip is theirs. One change per option (or parts 3a, 3b). Before you wait, save the
-   report to a file outside the project (in the temporary folder, or a path the owner names) and
-   give its path: step 9 may then run in a fresh session from that file. A long review may send
+   whole report, as you show it, to a file outside the project and outside the folder the
+   collection was downloaded into (elsewhere in the temporary folder, or a path the owner names),
+   give its path, and keep it until step 9 has written the record: step 9 may then run in a fresh
+   session from that file. A long review may send
    the measuring to fresh subagents: save each one's findings to that file as they arrive, since
    findings held only in a session's context are lost at a compaction.
 9. Apply and record, once the owner has chosen (P10) ("Apply what you recommended": the options your
    reading favoured, the rest later; "Apply 1A and 3B; 2 later; skip 5"; "Apply none; write the
-   record"). In a read-only run, write no file (P10); show the record after the report. Else:
+   record"). In a read-only run (one the owner, or the session's permissions, allow no writes in
+   the project), write no file (P10); show the record after the report. Else:
    - "Apply what you recommended": first drop each favoured option whose reason you would not
      defend if the owner pushed back (P15); name it with that reason and record it as later. Never
      drop one because you expect its check to fail: that check runs, and the stop below holds
@@ -211,7 +220,8 @@ Check's measurement stands on its own.
      there; format below) before changing anything, with each chosen proposal's baseline: how
      often its problem has happened so far, with the evidence. Complete it with every finding,
      the later and skipped ones too, the corrections.md entries checked ("none listed" if it has
-     none), the newest log.md entry this review covered and who ran it ("Run by:").
+     none), the newest log.md entry this review covered and who ran it ("Run by:"), copied with the
+     collection's commit or date from the report's "Read:" and "Run by:" lines.
    - Each row waiting for first use gets the owner (who looks for its event) and check-by date the
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open (an
@@ -228,10 +238,16 @@ Check's measurement stands on its own.
      check, apply no later proposal, and report what failed and what is left. The owner decides.
 10. Revisit: read [corrections.md](corrections.md) first, then go on as step 7 of
     [applying the lessons](docs/applying-lessons.md) says, with the questions its `changes/` files
-    list as well as the lessons. There, each applied item's trigger events since the record's date
-    are counted; one that was used in few of them is offered as retire or apply again, and one with
-    no trigger yet stays waiting for first use. Report in the revisit format; change nothing but the
-    record (P10) until the owner chooses, then apply as in step 9.
+    list as well as the lessons. A question listed under "Changed questions" (its wording or Check
+    changed) is measured again, and a closed row on it may reopen. One listed under "Guide only"
+    (its guide or Lessons line changed) is not measured again and reopens no closed row, nor do
+    changed lessons it cites: name what changed in one line under "Still closed", and read its
+    guide only if you write up a finding on it for another reason. As that step says, each applied item's
+    trigger events since the record's date are counted; one that was used in few of them is
+    offered as retire or apply again, and one with no trigger yet stays waiting for first use.
+    Report in the revisit format. Change nothing until the owner chooses, the record included: its
+    "Corrections checked:" and "Log entry:" lines change at the apply step (README step 2) with the
+    rest (P10). Then apply as in step 9.
 11. Share (optional): a [field report](docs/field-reports.md) once an item has met its problem.
 
 ## Report format
@@ -257,7 +273,7 @@ Levels: `published case` (one), `published cases` (two or more), `others' measur
 | P10 | ours | ours | changes the owner did not choose | skipping read-only builds and tests, or no record after the owner chose |
 | P11 | ours | ours | invented measurements | marking checks "not run" that could run safely |
 | P12 | ours | ours | later changes piled on a failed one, so the failure points nowhere | stopping for a check that failed before the change too; report that, and let the owner decide |
-| P13 | ours (one-off steps: the costs the cited cases report) | ours | rules that add a weekly cost against a risk this project has not paid, applied and then not followed | holding back a one-off baseline, golden set or rollback path because nothing has gone wrong here yet |
+| P13 | ours (one-off steps, and checks that end with the move: the costs the cited cases report) | ours | rules that add a weekly cost against a risk this project has not paid, applied and then not followed | holding back a one-off baseline, golden set or rollback path because nothing has gone wrong here yet; keeping a check that ends with the move after the pilot showed no need for it |
 | P14 | ours | ours | a trim or move that drops sentences that still drive behaviour | listing sentences for a change that moves nothing out of the files loaded at the start |
 | P15 | ours | ours | an option applied on a reason that would not survive the owner's question; an option held back to get round the stop at a failing check | holding back every option the owner might question, so nothing is applied |
 | P16 | ours | ours | changes to the owner's user-level setup or other repositories that the owner never saw | asking for a yes on each file inside the project, which the choice in step 8 already covers |

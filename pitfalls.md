@@ -21,6 +21,15 @@ does underneath them.
 - (ours) Locale; typed arrays and float width; exceptions against error values; shared mutable
   references against ownership; callbacks and closures held across frames; an event loop against
   threads; `undefined`, `null` and absent fields in parsed JSON; DOM or `window` access.
+- (ours; no case reports these yet) Regular expressions in JavaScript's dialect (lookbehind,
+  backreferences, Unicode property classes, the `u` and `y` flags), which RE2-style engines such
+  as Go's `regexp` and Rust's `regex` crate do not accept or read differently; `Array.prototype.sort`,
+  stable since ES2019, against a target sort that need not be (Go's `sort.Slice`, Rust's
+  `sort_unstable`); lone surrogates, which JavaScript's UTF-16 strings allow and a UTF-8 string
+  type rejects or replaces; input that is not valid UTF-8, which JavaScript's decoders replace
+  without an error while the target may fail on it (Rust's `String::from_utf8`) or pass it
+  through (Go's strings); case folding and `toLowerCase` under the target's Unicode and locale
+  rules.
 
 ## Python to a compiled language (ours; no case covers it)
 

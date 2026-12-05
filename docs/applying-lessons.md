@@ -11,8 +11,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
 ## How to run it
 
 1. Run it in a fresh session on the project, changing nothing there (P1). Look for the record
-   `docs/ai-lessons-review.md` first: with none, this is the first review, up to step 6; with one, a
-   revisit (step 7). Say in one line which and why, the report's "Path:" line. If the session that did the
+   `docs/ai-lessons-review.md` first: with none, this is the first review, steps 1 to 5, then step 6
+   once the owner has chosen; with one, a revisit (step 7). Say in one line which and why, the report's "Path:" line. If the session that did the
    work is still running, first ask it to write an events file with counts of what went wrong in
    its coordination (lost messages, reruns, requests outside its scope), each figure labelled
    "recorded"; measure everything else from the repository.
@@ -49,19 +49,22 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      each week. An option that adds a running cost (a prompt, a gate, a weekly step) needs a cost
      seen here; without one, lean "later" and name the event that would make it "do" (P7). A
      one-off step before something hard to undo (a baseline, a golden set, a rollback path) may
-     rest on the cost seen in the cases. Look for the cost seen here in the project's own record:
+     rest on the cost seen in the cases (a check that ends with a migration is the checklist's
+     case, step 7). Look for the cost seen here in the project's own record:
      git history (reverts, fix-after-fix commits, rework on the same files), issues and CI
      failures, session logs, rules the owner wrote more than once.
    - An option that cuts or moves text in instruction files gives as its "Check now" each sentence
      that leaves, where it goes and whether it still drives behaviour (P8).
-   - Before you wait, save the report to a file outside the project (in the temporary folder, or a
-     path the owner names) and give its path: step 6 may then run in a fresh session from that
-     file. A long review may send the measuring to fresh subagents: save each one's findings to
+   - Before you wait, save the whole report, as you show it, to a file outside the project and
+     outside the folder the collection was downloaded into (elsewhere in the temporary folder, or a
+     path the owner names), give its path, and keep it until step 6 has written the record: step 6
+     may then run in a fresh session from that file. A long review may send the measuring to fresh subagents: save each one's findings to
      that file as they arrive, since findings held only in a session's context are lost at a
      compaction.
 6. Apply and record, once the owner has chosen (P1) ("Apply what you recommended": the options your
    reading favoured, the rest later; "Apply 1A and 3B; 2 later; skip 5"; "Apply none; write the
-   record"). In a read-only run, write no file (P1); show the record after the report. Else:
+   record"). In a read-only run (one the owner, or the session's permissions, allow no writes in
+   the project), write no file (P1); show the record after the report. Else:
    - "Apply what you recommended": first drop each favoured option whose reason you would not
      defend if the owner pushed back (P9); name it with that reason and record it as later. Never
      drop one because you expect its check to fail: that check runs, and the stop below holds
@@ -70,7 +73,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      before changing anything, with each chosen proposal's baseline: how often its problem has
      happened so far, with the evidence. Complete it with every finding, the later and skipped
      ones too, the corrections.md entries checked ("none listed" if it has none), the newest
-     log.md entry this review covered and who ran it ("Run by:").
+     log.md entry this review covered and who ran it ("Run by:"), copied with the collection's
+     commit or date from the report's "Read:" and "Run by:" lines.
    - Each row waiting for first use gets the owner (who looks for its event) and check-by date the
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open
@@ -90,11 +94,12 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
 7. Revisit, in a fresh session, when the collection has grown or after a few weeks of work:
    - Corrections, before anything else: read [corrections.md](../corrections.md) and follow it,
      even when the rest of the revisit ends at the Start step; with no entry, say so in a line and go on.
-     Write what you checked on the record's "Corrections checked:" line.
+     What you checked goes on the record's "Corrections checked:" line at the apply step.
    - Start: compare the log entry the record names (date and title) with the newest one
-     [llms.txt](../llms.txt) names. If they match and no item is due for re-check (due: waiting
-     or open, with commits in the project since the record's date, or past its check-by date), say
-     so and stop (P3).
+     [llms.txt](../llms.txt) names. If they match and no item is due for re-check (due: a row
+     waiting for first use, or open on a "do" that waits on something, with commits in the project
+     since the record last changed other than ones that change only the record, or any row past its
+     check-by date; a row put off as "later" waits for a newer log entry), say so and stop (P3).
    - Re-check: list first the rows waiting for first use whose check-by date has passed, with
      their owner. Rerun each applied item's "Check now" unchanged (skipped items were not
      applied: they stay skipped unless the owner reopens them) and look for its "Event that proves it"
@@ -111,8 +116,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      retires gets status "retired", with the counts and the owner's words.
    - New: for each [log.md](../log.md) entry newer than the record's, read its file in
      `changes/`, named by the entry's date and title (`2026-11-14 — third update` is
-     `changes/2026-11-14-third-update.md`): the lesson IDs and checklist questions added, changed
-     or removed; open
+     `changes/2026-11-14-third-update.md`), up to its line "Below is for the maintainer": the
+     lesson IDs and checklist questions added, changed or removed; open
      only those lessons, and measure them as in step 4.
    - Lint: list the applied lessons that a newer lesson now contradicts or supersedes, and the
      record's items whose lesson changed.
@@ -122,8 +127,9 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
    - Give options only for the new or changed lessons, earlier "later" items, applied items that stopped
      holding, applied rules used in few of their triggers (retire or apply again), what the lint found and closed items reopened as above, each as options with their
      trade-offs, for the owner's do, later or skip, in the
-     [revisit format](report-formats.md#revisit-report). Change nothing but the record (P1) until the
-     owner chooses, then apply as in step 6. Update the record in its
+     [revisit format](report-formats.md#revisit-report). Change nothing until the owner chooses,
+     the record included: its "Corrections checked:" and "Log entry:" lines change at the apply
+     step (README step 2) with the rest (P1). Then apply as in step 6: update the record in its
      existing layout and name in it the newest log entry read, by date and title.
    - The too-early rule below holds for the re-check only: new lessons can be proposed before
      anything has met its problem.

@@ -29,12 +29,13 @@ of [applying the lessons](https://raw.githubusercontent.com/ntroccoli/ai-migrati
    started in another folder (the home folder, a coordinator's folder) loads other instruction
    files and another memory store than one started in the repository, so read the history of each.
 3. Report what you found for each entry, and turn its "What to propose" into options for the
-   project's owner, each with its trade-off. Change nothing until the owner chooses (P1), except
-   the record's "Corrections checked:" line (step 4). A repair proposes the repair only: every
+   project's owner, each with its trade-off. Change nothing until the owner chooses, the record
+   included: its "Corrections checked:" and "Log entry:" lines change at the apply step (README
+   step 2) with the rest (P1). A repair proposes the repair only: every
    other gap the revisit finds, its new or changed lessons and questions included, gets one line
    each, with no recommendation, so the owner can ask for them once the repair is chosen.
-4. In the record, write the entries you checked on its "Corrections checked:" line, with the date
-   and what you found ("COR-1: not found", "COR-2: found, proposal 4"); with no entry, "none listed".
+4. At the apply step, write the entries you checked on the record's "Corrections checked:" line,
+   with the date and what you found ("COR-1: not found", "COR-2: found, proposal 4"); with no entry, "none listed".
    Once a repair is applied, the line says who made it: "COR-2: found, repaired by <who>, <date>".
    A shared file (a user-level setup several projects load) may already have been repaired by
    another project's revisit: check its history, and record "COR-1: repaired by <who>, <date>"
@@ -895,12 +896,13 @@ adapt it. A revisit reads [corrections.md](https://raw.githubusercontent.com/ntr
    code (GPU too), tests, build scripts, and other languages (shaders, generated files,
    templates or DSLs of the old stack). For a change across call sites, list every site with a
    code index or static analyzer, not text search alone, and keep the list. Add code tangled with
-   the scope. List the data and asset formats both builds read, and stored data that must stay
-   readable (rows, hashes, saves). Give the change rate in scope over the last quarter
+   the scope. List the data and asset formats both builds read, stored data that must stay
+   readable (rows, hashes, saves), and data old and new code must both write while they run side
+   by side (dual writes, shared tables). Give the change rate in scope over the last quarter
    (`git log --since="3 months ago" --numstat --format=%ad --date=short -- <scope>`): commits and
    lines per week, active days, last change. Code still changing fast: ask the owner whether to
    wait, or delete the old code in the change that ports it so later edits conflict (P3).
-   Lessons: PLN-3, PLN-10, ROL-4, TOL-1, TOL-3, MSR-8.
+   Lessons: PLN-3, PLN-10, ROL-4, TOL-1, TOL-3, MSR-8, SEC-10.
    Guide: [guide/q4.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/guide/q4.md).
 5. **Can the work ship in small units, with old and new side by side?**
    Check: split the scope into units (files, components, packages, repositories), draw their
@@ -996,10 +998,11 @@ Check's measurement stands on its own.
 ### How to run this checklist
 
 1. Run it in a fresh session on the repository to migrate, changing nothing there (P10). Look for
-   the record `docs/migration-review.md` first: with none, this is the first review, up to step 9;
-   with one, a revisit (step 10). Say in one line which and why, the report's "Path:" line. The
+   the record `docs/migration-review.md` first: with none, this is the first review, steps 1 to 8,
+   then step 9 once the owner has chosen; with one, a revisit (step 10). Say in one line which and why, the report's "Path:" line. The
    cases are few and mostly their teams' own accounts: read "What went wrong" before relying on them.
-2. Measure first: answer each Check with a number, file or command output, not from memory.
+2. Measure first: read the question's guide (what the question looks like in a project, what to
+   ask of this one), then answer each Check with a number, file or command output, not from memory.
 3. A check you may not run: write the exact command, mark it "not run" with the reason, never
    guess its result (P11). The command is the line you would type (`GOOS=linux go build ./...`,
    not "a cross-compile"); a figure for the target that you estimate is labelled an estimate. Logs or
@@ -1013,7 +1016,7 @@ Check's measurement stands on its own.
    measurement; or "nothing missing", or "not applicable yet" with what must exist first. A finding
    is a measurement for the owner to weigh, not a verdict; a Check part that does not fit the
    project's size or kind of move, as its guide's "When not to apply it" says, is reported as such.
-6. Before writing a finding up, read the question's guide. Where its "When not to apply it" fits
+6. Before writing a finding up, go back to the question's guide. Where its "When not to apply it" fits
    this project, say so: it may be the reason to leave things as they are. Build the options on
    the guide and, if you can, the cited lessons (their "Against" lines and oracle tags) and the case
    sections they link, above all "Practices to copy". Compare numbers across cases only in matching
@@ -1025,7 +1028,11 @@ Check's measurement stands on its own.
    <X, Y>"), and "Costs the owner:", what the option adds each week. An option that adds a running
    cost (a prompt, a gate, a weekly step) needs a cost seen here; without one, lean "later" and
    name the event that would make it "do" (P13). A one-off step before something hard to undo (a
-   baseline, a golden set, a rollback path) may rest on the cost seen in the cases. Look for the
+   baseline, a golden set, a rollback path) may rest on the cost seen in the cases. So may a check
+   that lasts only while the move runs and ends with it (a retry limit, a per-diff scope check, a
+   stop-and-ask list), while the move has not started and so has no history here: give its cost
+   per week of the move and when it ends, and name the pilot (question 5) as the event that keeps
+   or drops it (P13). Look for the
    cost seen here in the project's own record: git history (reverts, fix-after-fix commits,
    rework on the same files), issues and CI failures, session logs, rules the owner wrote more
    than once. An option that cuts or moves text gives as its "Check now" each sentence that
@@ -1034,13 +1041,16 @@ Check's measurement stands on its own.
    the oracle, the baseline and the end state.
 8. Report as below and wait for the owner's choice (P10): for each finding, do (which option),
    later or skip is theirs. One change per option (or parts 3a, 3b). Before you wait, save the
-   report to a file outside the project (in the temporary folder, or a path the owner names) and
-   give its path: step 9 may then run in a fresh session from that file. A long review may send
+   whole report, as you show it, to a file outside the project and outside the folder the
+   collection was downloaded into (elsewhere in the temporary folder, or a path the owner names),
+   give its path, and keep it until step 9 has written the record: step 9 may then run in a fresh
+   session from that file. A long review may send
    the measuring to fresh subagents: save each one's findings to that file as they arrive, since
    findings held only in a session's context are lost at a compaction.
 9. Apply and record, once the owner has chosen (P10) ("Apply what you recommended": the options your
    reading favoured, the rest later; "Apply 1A and 3B; 2 later; skip 5"; "Apply none; write the
-   record"). In a read-only run, write no file (P10); show the record after the report. Else:
+   record"). In a read-only run (one the owner, or the session's permissions, allow no writes in
+   the project), write no file (P10); show the record after the report. Else:
    - "Apply what you recommended": first drop each favoured option whose reason you would not
      defend if the owner pushed back (P15); name it with that reason and record it as later. Never
      drop one because you expect its check to fail: that check runs, and the stop below holds
@@ -1049,7 +1059,8 @@ Check's measurement stands on its own.
      there; format below) before changing anything, with each chosen proposal's baseline: how
      often its problem has happened so far, with the evidence. Complete it with every finding,
      the later and skipped ones too, the corrections.md entries checked ("none listed" if it has
-     none), the newest log.md entry this review covered and who ran it ("Run by:").
+     none), the newest log.md entry this review covered and who ran it ("Run by:"), copied with the
+     collection's commit or date from the report's "Read:" and "Run by:" lines.
    - Each row waiting for first use gets the owner (who looks for its event) and check-by date the
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open (an
@@ -1066,10 +1077,16 @@ Check's measurement stands on its own.
      check, apply no later proposal, and report what failed and what is left. The owner decides.
 10. Revisit: read [corrections.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/corrections.md) first, then go on as step 7 of
     [applying the lessons](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/applying-lessons.md) says, with the questions its `changes/` files
-    list as well as the lessons. There, each applied item's trigger events since the record's date
-    are counted; one that was used in few of them is offered as retire or apply again, and one with
-    no trigger yet stays waiting for first use. Report in the revisit format; change nothing but the
-    record (P10) until the owner chooses, then apply as in step 9.
+    list as well as the lessons. A question listed under "Changed questions" (its wording or Check
+    changed) is measured again, and a closed row on it may reopen. One listed under "Guide only"
+    (its guide or Lessons line changed) is not measured again and reopens no closed row, nor do
+    changed lessons it cites: name what changed in one line under "Still closed", and read its
+    guide only if you write up a finding on it for another reason. As that step says, each applied item's
+    trigger events since the record's date are counted; one that was used in few of them is
+    offered as retire or apply again, and one with no trigger yet stays waiting for first use.
+    Report in the revisit format. Change nothing until the owner chooses, the record included: its
+    "Corrections checked:" and "Log entry:" lines change at the apply step (README step 2) with the
+    rest (P10). Then apply as in step 9.
 11. Share (optional): a [field report](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/field-reports.md) once an item has met its problem.
 
 ### Report format
@@ -1095,7 +1112,7 @@ Levels: `published case` (one), `published cases` (two or more), `others' measur
 | P10 | ours | ours | changes the owner did not choose | skipping read-only builds and tests, or no record after the owner chose |
 | P11 | ours | ours | invented measurements | marking checks "not run" that could run safely |
 | P12 | ours | ours | later changes piled on a failed one, so the failure points nowhere | stopping for a check that failed before the change too; report that, and let the owner decide |
-| P13 | ours (one-off steps: the costs the cited cases report) | ours | rules that add a weekly cost against a risk this project has not paid, applied and then not followed | holding back a one-off baseline, golden set or rollback path because nothing has gone wrong here yet |
+| P13 | ours (one-off steps, and checks that end with the move: the costs the cited cases report) | ours | rules that add a weekly cost against a risk this project has not paid, applied and then not followed | holding back a one-off baseline, golden set or rollback path because nothing has gone wrong here yet; keeping a check that ends with the move after the pilot showed no need for it |
 | P14 | ours | ours | a trim or move that drops sentences that still drive behaviour | listing sentences for a change that moves nothing out of the files loaded at the start |
 | P15 | ours | ours | an option applied on a reason that would not survive the owner's question; an option held back to get round the stop at a failing check | holding back every option the owner might question, so nothing is applied |
 | P16 | ours | ours | changes to the owner's user-level setup or other repositories that the owner never saw | asking for a yes on each file inside the project, which the choice in step 8 already covers |
@@ -1106,8 +1123,9 @@ Levels: `published case` (one), `published cases` (two or more), `others' measur
 
 ## Q1 guide: Is the move allowed, possible and worth it?
 
-For question 1 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 1 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1166,8 +1184,9 @@ dropped its first, autonomous approach when it missed its time box. The rest is 
 
 ## Q2 guide: Is there a test oracle that survives the move and that the agent cannot edit?
 
-For question 2 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 2 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1255,8 +1274,9 @@ rebuilt the old reports from the new metric store and compared them with the old
 
 ## Q3 guide: Can an agent build, check and test alone, fast, and in parallel, in both toolchains?
 
-For question 3 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 3 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1321,8 +1341,9 @@ than one phase at a time.
 
 ## Q4 guide: How big is the job, really?
 
-For question 4 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 4 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1342,6 +1363,9 @@ which is our inference from its cases.
   on too many.
 - [MSR-8](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/measurement.md): finding the sites was often the hard part, done by tools,
   not the model.
+- [SEC-10](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/security.md): the order of schema changes and backfills, and who owns a
+  table shared with the old code, were kept from agents after one agent's order would have lost
+  rows.
 
 Cases, in our words: GitHub's scope grew about threefold as code moved in and the old code kept
 growing. Google's code index beat text search but listed irrelevant sites; 1Password's analyzer
@@ -1356,6 +1380,10 @@ it had skipped, scope found in the old code rather than code written meanwhile.
   other variables ([Google](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2025-04-13-google-int64-ids.md#what-went-wrong)).
 - Code in scope still changing every week, so a port started now chases a moving target (PLN-3).
 - Stored data (rows, hashes, saved files) the new build must keep reading (ours).
+- Tables both the old and the new code write while they run side by side; at 1Password an agent
+  tried to backfill new columns before changing the code that inserts rows, and agents treated
+  tables shared with the monolith as the new service's alone
+  ([1Password](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/cases/2026-04-20-1password-monolith-refactor.md#what-went-wrong), SEC-10).
 
 ### Questions to ask of this project
 
@@ -1363,6 +1391,8 @@ it had skipped, scope found in the old code rather than code written meanwhile.
 - How were the call sites found, and is the list kept?
 - How fast is the code in scope changing, and who is changing it?
 - Which data formats and stored data must stay readable across the move?
+- Which data must old and new code both write meanwhile (dual writes), and who orders the code
+  change and the backfill?
 
 ### Trade-offs
 
@@ -1381,8 +1411,9 @@ it had skipped, scope found in the old code rather than code written meanwhile.
 
 ## Q5 guide: Can the work ship in small units, with old and new side by side?
 
-For question 5 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 5 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1446,8 +1477,9 @@ of lines each, and review became its slow step. The cost of a mixed build is our
 
 ## Q6 guide: Is the end state written, and is the scope held?
 
-For question 6 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 6 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1512,8 +1544,9 @@ engineering into the validator, with a goals file defining done.
 
 ## Q7 guide: What does the old stack do implicitly?
 
-For question 7 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 7 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1577,8 +1610,9 @@ person's audit against the main branch.
 
 ## Q8 guide: Is the code uniform enough for one prompt, and what context goes with it?
 
-For question 8 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 8 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1663,8 +1697,9 @@ per slice.
 
 ## Q9 guide: How will you work the long tail, stop, and learn from failures?
 
-For question 9 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 9 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1750,8 +1785,9 @@ among the gains, without saying the team did.
 
 ## Q10 guide: What may the agent decide and reach alone, and who reviews?
 
-For question 10 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 10 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1823,8 +1859,9 @@ unclear), and people kept the risky rest; LaunchDarkly merged freely behind flag
 
 ## Q11 guide: How will changes reach users?
 
-For question 11 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 11 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1892,8 +1929,9 @@ per unit is ours.
 
 ## Q12 guide: How will you measure cost and result?
 
-For question 12 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before writing up a finding on that
-question. It walks through what the cases show; the project's owner decides. Each point names its
+For question 12 of the [checklist](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md): read it before measuring that
+question and again before writing up a finding on it. It walks through what the cases show;
+the project's owner decides. Each point names its
 evidence: a lesson ID (its strength, its cases and the cases against it are in
 [lessons/evidence.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/lessons/evidence.md); its page links the case sections) or a case link.
 "(ours)" marks the maintainer's reading, evidence level `ours`; so does a lesson tagged `[ours]` there,
@@ -1939,6 +1977,8 @@ Recording reverts is ours.
 - Where will tokens or spend, people's hours, pull requests, regressions after merge and reverts be
   recorded?
 - Which figures will be measured, and which estimated?
+- Where steps go to scripts, a cheap model or a stronger one (CST-10), is spend recorded per
+  tier?
 
 ### Trade-offs
 
@@ -1946,6 +1986,8 @@ Recording reverts is ours.
   answered where the time went, and a bill rebuilt afterwards rests on estimates (KNW-3, MSR-9).
 - A benchmark amid other changes credits the move with gains it did not make; separating them costs
   extra runs (MSR-4).
+- Routing steps by tier (CST-10) is a lever on cost, not something the Check measures; without
+  spend recorded per tier its saving stays unmeasured, as at monday.com (ours).
 
 ### When not to apply it
 
@@ -1968,6 +2010,7 @@ agent's own reading, when it gives one, is labelled as such.
 # Before-you-migrate review: <repository>, <YYYY-MM-DD>
 
 Path: first review — <no docs/migration-review.md in the repository>.
+Read: ai-migrations <commit or date>, log entry <date and title of the newest log.md entry>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 Migration: <from> to <to>. Scope measured: <lines and files by kind, units, change rate>.
 Bearing on going ahead: <the findings that bear on it, and the decision the owner faces, as the agent's reading>. The decision is the owner's.
 
@@ -2000,8 +2043,8 @@ Bearing on going ahead: <the findings that bear on it, and the decision the owne
    When not to apply: <the guide's points that fit this project, or "none fit">.
    Depends on: <finding numbers, or none>.
    Agent's reading: <the option the measurements favour, "later" (name the event that would make it "do"), or "no lean">, because:
-   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step only); or "no cost seen">.
-   - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>">.
+   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step, or a check that ends with the move, before it starts); or "no cost seen">.
+   - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>"; for a check that ends with the move, its cost per week of the move and when it ends>.
    Check now: <for each option, a command or count that passes once it is applied; for an option that cuts or moves text, each sentence that leaves, where it goes, and whether it still drives behaviour>.
    Event that proves it: <what later work must show>.
    Owner's choice: <left blank for the owner: do 1A | do 1B | later | skip>.
@@ -2015,7 +2058,9 @@ This report is saved at <path outside the project>; step 2 can run in this sessi
 Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow checklist "How to run" step 9: first I name any favoured option whose reason I would not defend and keep it later; the record first, with each chosen proposal's baseline; one proposal at a time, on a branch; I stop at the first failing check, apply nothing after it, and report.
 ```
 
-Cost: S under a day of agent work, M a few days, L a week or more.
+Cost: S under a day of agent work, M a few days, L a week or more. On a small project where every
+option is under a day, add each one's estimate in hours after the letter, so the owner can still
+tell them apart.
 
 In both reports and the revisit report, every finding under "Findings and options", the last as the
 first, carries every line of the form under these labels (Links, the trade-off of each option, the
@@ -2028,6 +2073,7 @@ revisits and field reports read them by label. A finding you would not write out
 # AI lessons review: <project>, <YYYY-MM-DD>
 
 Path: first review — <no docs/ai-lessons-review.md in the project>.
+Read: ai-migrations <commit or date>, log entry <date and title of the newest log.md entry>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 Work measured: <what agents do here: sessions, tasks, reviews, tests, releases>.
 
 ## Limits of this run
@@ -2078,6 +2124,7 @@ step 7). Each finding takes the first review's finding format, numbered after th
 Path: revisit — <the record found>, which names log entry <date and title>.
 Corrections: <each entry: applies or not, what was found, the options; or "corrections.md has no entry">.
 Newest log entry: <date and title>. Stop: <yes: same entry and nothing due | no: why>.
+Read: ai-migrations <commit or date>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 
 ## Due first
 - #<row> <ID>: waiting for first use, check by <YYYY-MM-DD> passed; owner <who>.
@@ -2112,7 +2159,7 @@ Log entry: <date and title of the newest log.md entry when the files were read, 
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
 
-| # | Question | Proposal | Baseline | Status | Owner | Check by | Event that shows it | Date |
+| # | Question | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Q<n> | <the option the owner chose, in one line> | <how often, evidence> | <status> | <who looks for the event> | <YYYY-MM-DD> | <commit, test run or number> | <YYYY-MM-DD> |
 ```
@@ -2125,7 +2172,7 @@ Log entry: <date and title of the newest log.md entry when the files were read, 
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
 
-| # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that shows it | Date |
+| # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | <ID> | <the option the owner chose, in one line> | <how often, evidence> | <status> | <who looks for the event> | <YYYY-MM-DD> | <commit, test run, count or incident> | <YYYY-MM-DD> |
 | 3a | <ID> | <one part of a bundled proposal> | ... | ... | ... | ... | ... | ... |
@@ -2137,15 +2184,19 @@ keeps its finding in that cell. One status per row: a proposal with parts gets a
 "Assumed: <question> — <default>, <date>". An owner's choice that differs from a lesson or a
 question's guide goes there too, one line each: "Owner's choice: #<row> <ID> — <what was chosen>;
 reason: <why>; words: "<the owner's words>"; <date>". A revisit proposes a skipped row or an owner's
-choice again only for a new or changed lesson or a changed measurement, and says which.
+choice again only for a new or changed lesson (an AI lessons record), a question listed under
+"Changed questions", not "Guide only" (a migration record), or a changed measurement, and says which.
+"Event that proves it" is the report's line of that name; records written before 2026-12-05 call
+the column "Event that shows it" and keep it.
 
 Corrections checked: the [corrections.md](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/corrections.md) entries the last review or revisit
 compared with this project, with what it found and the date; a first review writes "none listed"
 when the file has no entry.
 
 Log entry and Run by: the field report's "Log entry the run read" and "Who ran the review"
-([field reports](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/field-reports.md)), so the agent that drafts a report copies them from here. A
-revisit updates both; a record written before "Run by:" existed gets it at its next revisit
+([field reports](https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/field-reports.md)), so the agent that drafts a report copies them from here. The
+apply step copies them, and the collection's commit or date, from the report's "Read:" and "Run
+by:" lines, so a fresh session can fill them. A revisit's apply step updates both; a record written before "Run by:" existed gets it at its next revisit
 ("unstated" for the earlier runs).
 
 Baseline: written before any change, how often the proposal's problem happened so far, with the
@@ -2191,6 +2242,15 @@ does underneath them.
 - (ours) Locale; typed arrays and float width; exceptions against error values; shared mutable
   references against ownership; callbacks and closures held across frames; an event loop against
   threads; `undefined`, `null` and absent fields in parsed JSON; DOM or `window` access.
+- (ours; no case reports these yet) Regular expressions in JavaScript's dialect (lookbehind,
+  backreferences, Unicode property classes, the `u` and `y` flags), which RE2-style engines such
+  as Go's `regexp` and Rust's `regex` crate do not accept or read differently; `Array.prototype.sort`,
+  stable since ES2019, against a target sort that need not be (Go's `sort.Slice`, Rust's
+  `sort_unstable`); lone surrogates, which JavaScript's UTF-16 strings allow and a UTF-8 string
+  type rejects or replaces; input that is not valid UTF-8, which JavaScript's decoders replace
+  without an error while the target may fail on it (Rust's `String::from_utf8`) or pass it
+  through (Go's strings); case folding and `toLowerCase` under the target's Unicode and locale
+  rules.
 
 ### Python to a compiled language (ours; no case covers it)
 

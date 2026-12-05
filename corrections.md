@@ -21,12 +21,13 @@ of [applying the lessons](docs/applying-lessons.md).
    started in another folder (the home folder, a coordinator's folder) loads other instruction
    files and another memory store than one started in the repository, so read the history of each.
 3. Report what you found for each entry, and turn its "What to propose" into options for the
-   project's owner, each with its trade-off. Change nothing until the owner chooses (P1), except
-   the record's "Corrections checked:" line (step 4). A repair proposes the repair only: every
+   project's owner, each with its trade-off. Change nothing until the owner chooses, the record
+   included: its "Corrections checked:" and "Log entry:" lines change at the apply step (README
+   step 2) with the rest (P1). A repair proposes the repair only: every
    other gap the revisit finds, its new or changed lessons and questions included, gets one line
    each, with no recommendation, so the owner can ask for them once the repair is chosen.
-4. In the record, write the entries you checked on its "Corrections checked:" line, with the date
-   and what you found ("COR-1: not found", "COR-2: found, proposal 4"); with no entry, "none listed".
+4. At the apply step, write the entries you checked on the record's "Corrections checked:" line,
+   with the date and what you found ("COR-1: not found", "COR-2: found, proposal 4"); with no entry, "none listed".
    Once a repair is applied, the line says who made it: "COR-2: found, repaired by <who>, <date>".
    A shared file (a user-level setup several projects load) may already have been repaired by
    another project's revisit: check its history, and record "COR-1: repaired by <who>, <date>"

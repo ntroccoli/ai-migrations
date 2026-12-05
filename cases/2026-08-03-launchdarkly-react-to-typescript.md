@@ -68,7 +68,7 @@ code was JavaScript or which framework the new TypeScript uses
 ## Who did what
 
 - **AI:** Claude Code agents (model not named) read the old implementation to list every behaviour
-  of the targeting view, generated about 36,000 lines in the first six weeks (most within two),
+  of the targeting view, by week six had about 36,000 lines, most of them generated within two weeks,
   then generated the new code phase by phase; an agent reviewed code behind each flag. Basis for `ai_share: unstated`: the post says the code was generated and that people
   steered and reviewed, but it gives no share of the code agents wrote and does not say whether
   people wrote any by hand

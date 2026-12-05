@@ -196,7 +196,9 @@ each move alone has too little detail to stand as a case
   one model, and a post in August 2026 that says the work ran over the past year
   ([source](https://underthehood.meltwater.com/blog/2026/08/26/how-ai-assisted-our-legacy-cleanup/#the-rewrite)).
   The post does not say when the team settled on that model, so it may not be the one used from
-  the start of the rebuild; check its release date before reading the era from it.
+  the start of the rebuild; check its release date before reading the era from it. The model is
+  named for the Rails rebuild only: a lesson resting on the Java port (ROL-12) has no model from
+  this case.
 - Related: another app port in gated checkpoints,
   [Shopify React Native to native](2026-09-10-shopify-react-native-to-native.md); ports checked
   against the old system by machine (golden files, tests run on both) rather than by eye,

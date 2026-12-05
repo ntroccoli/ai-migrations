@@ -12,6 +12,7 @@ agent's own reading, when it gives one, is labelled as such.
 # Before-you-migrate review: <repository>, <YYYY-MM-DD>
 
 Path: first review — <no docs/migration-review.md in the repository>.
+Read: ai-migrations <commit or date>, log entry <date and title of the newest log.md entry>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 Migration: <from> to <to>. Scope measured: <lines and files by kind, units, change rate>.
 Bearing on going ahead: <the findings that bear on it, and the decision the owner faces, as the agent's reading>. The decision is the owner's.
 
@@ -44,8 +45,8 @@ Bearing on going ahead: <the findings that bear on it, and the decision the owne
    When not to apply: <the guide's points that fit this project, or "none fit">.
    Depends on: <finding numbers, or none>.
    Agent's reading: <the option the measurements favour, "later" (name the event that would make it "do"), or "no lean">, because:
-   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step only); or "no cost seen">.
-   - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>">.
+   - Prevents: <the cost seen, with its source: "seen here: <reverts, fix-after-fix commits, rework, issues, CI failures, session-log counts, a rule the owner wrote twice>" or "seen in cases <X, Y>" (a one-off step, or a check that ends with the move, before it starts); or "no cost seen">.
+   - Costs the owner: <what the option adds each week: prompts, gates, waiting, review hours, tokens; or "once: <what>"; for a check that ends with the move, its cost per week of the move and when it ends>.
    Check now: <for each option, a command or count that passes once it is applied; for an option that cuts or moves text, each sentence that leaves, where it goes, and whether it still drives behaviour>.
    Event that proves it: <what later work must show>.
    Owner's choice: <left blank for the owner: do 1A | do 1B | later | skip>.
@@ -59,7 +60,9 @@ This report is saved at <path outside the project>; step 2 can run in this sessi
 Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow checklist "How to run" step 9: first I name any favoured option whose reason I would not defend and keep it later; the record first, with each chosen proposal's baseline; one proposal at a time, on a branch; I stop at the first failing check, apply nothing after it, and report.
 ```
 
-Cost: S under a day of agent work, M a few days, L a week or more.
+Cost: S under a day of agent work, M a few days, L a week or more. On a small project where every
+option is under a day, add each one's estimate in hours after the letter, so the owner can still
+tell them apart.
 
 In both reports and the revisit report, every finding under "Findings and options", the last as the
 first, carries every line of the form under these labels (Links, the trade-off of each option, the
@@ -72,6 +75,7 @@ revisits and field reports read them by label. A finding you would not write out
 # AI lessons review: <project>, <YYYY-MM-DD>
 
 Path: first review — <no docs/ai-lessons-review.md in the project>.
+Read: ai-migrations <commit or date>, log entry <date and title of the newest log.md entry>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 Work measured: <what agents do here: sessions, tasks, reviews, tests, releases>.
 
 ## Limits of this run
@@ -122,6 +126,7 @@ step 7). Each finding takes the first review's finding format, numbered after th
 Path: revisit — <the record found>, which names log entry <date and title>.
 Corrections: <each entry: applies or not, what was found, the options; or "corrections.md has no entry">.
 Newest log entry: <date and title>. Stop: <yes: same entry and nothing due | no: why>.
+Read: ai-migrations <commit or date>. Run by: <agent and model>, <a fresh session | fresh subagents sent by a session | the session that built the work | a person>.
 
 ## Due first
 - #<row> <ID>: waiting for first use, check by <YYYY-MM-DD> passed; owner <who>.
@@ -156,7 +161,7 @@ Log entry: <date and title of the newest log.md entry when the files were read, 
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
 
-| # | Question | Proposal | Baseline | Status | Owner | Check by | Event that shows it | Date |
+| # | Question | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Q<n> | <the option the owner chose, in one line> | <how often, evidence> | <status> | <who looks for the event> | <YYYY-MM-DD> | <commit, test run or number> | <YYYY-MM-DD> |
 ```
@@ -169,7 +174,7 @@ Log entry: <date and title of the newest log.md entry when the files were read, 
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
 
-| # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that shows it | Date |
+| # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | <ID> | <the option the owner chose, in one line> | <how often, evidence> | <status> | <who looks for the event> | <YYYY-MM-DD> | <commit, test run, count or incident> | <YYYY-MM-DD> |
 | 3a | <ID> | <one part of a bundled proposal> | ... | ... | ... | ... | ... | ... |
@@ -181,15 +186,19 @@ keeps its finding in that cell. One status per row: a proposal with parts gets a
 "Assumed: <question> — <default>, <date>". An owner's choice that differs from a lesson or a
 question's guide goes there too, one line each: "Owner's choice: #<row> <ID> — <what was chosen>;
 reason: <why>; words: "<the owner's words>"; <date>". A revisit proposes a skipped row or an owner's
-choice again only for a new or changed lesson or a changed measurement, and says which.
+choice again only for a new or changed lesson (an AI lessons record), a question listed under
+"Changed questions", not "Guide only" (a migration record), or a changed measurement, and says which.
+"Event that proves it" is the report's line of that name; records written before 2026-12-05 call
+the column "Event that shows it" and keep it.
 
 Corrections checked: the [corrections.md](../corrections.md) entries the last review or revisit
 compared with this project, with what it found and the date; a first review writes "none listed"
 when the file has no entry.
 
 Log entry and Run by: the field report's "Log entry the run read" and "Who ran the review"
-([field reports](field-reports.md)), so the agent that drafts a report copies them from here. A
-revisit updates both; a record written before "Run by:" existed gets it at its next revisit
+([field reports](field-reports.md)), so the agent that drafts a report copies them from here. The
+apply step copies them, and the collection's commit or date, from the report's "Read:" and "Run
+by:" lines, so a fresh session can fill them. A revisit's apply step updates both; a record written before "Run by:" existed gets it at its next revisit
 ("unstated" for the earlier runs).
 
 Baseline: written before any change, how often the proposal's problem happened so far, with the
