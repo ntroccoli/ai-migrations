@@ -36,8 +36,8 @@ The legend of the tags, the Era and the strength rule heads every aspect page.
 
 "May be outdated" marks a lesson about what models can or cannot do (tagged "Depends on model ability: yes") whose most recent case (the later of its publication date and the end of its work) is more than 12 months older than the newest update in the log: newer models may no longer behave so; re-check it against recent work before you rely on it.
 
-- **TOL-2** ([Rule-based tools and AI](tooling.md)) Run a rule-based codemod first and give the model its partial output, with a note wherever the rules gave up; it anchors the model.
-- **AGF-8** ([Agent failure modes](agent-failures.md)) Check how well the model handles each language in scope; one poorly supported language fell back to people.
+- **TOL-2** ([Rule-based tools and AI](tooling.md)) A rule-based codemod ran first and the model got its partial output, with a note wherever the rules gave up; that output anchored the model.
+- **AGF-8** ([Agent failure modes](agent-failures.md)) Models handled the languages in scope unevenly, and one poorly supported language fell back to people, so support per language was worth checking.
 
 ## By model
 

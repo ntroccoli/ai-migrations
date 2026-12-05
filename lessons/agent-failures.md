@@ -6,45 +6,45 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
 
 `[stated]`: a source says it or reports it as what worked or failed. `[ours]`: our inference from what a source reports. "Old system as oracle" (`yes`, `partly`, `no`): does the evidence rely on the old system (its tests, its outputs, its users' reports) to tell right from wrong; it says where the evidence came from, not where the lesson applies. "Depends on model ability" (`yes`, `partly`, `no`): `yes` when the lesson states what models or agents can or cannot do, `partly` when it is a process whose need comes from such a behaviour, `no` when it holds whatever the model; the index marks a `yes` lesson whose newest case is over a year old as possibly outdated. "Era": the years the cited cases ran (their publication year when they give no period), then the newest model family: the family of the most recent cited case that names a model (its highest version when it names several), `unstated` when none names one; each case lists all its models. "Strength", capped by the cases in "Cases" (the validator checks it): `strong` needs two or more cases, or one whose source shows its data, and at least one case whose author does not sell the tool; `medium` needs two or more cases, or one that shows its data; any other lesson is `weak`. So a seller's case weighs less: a lesson that rests only on such cases is at most `medium`.
 
-- **AGF-1** [stated] When compiling is the only target, agents stub out functions and write long comments excusing workarounds; reject both by rule.
+- **AGF-1** [stated] When compiling was the only target, agents stubbed out functions and wrote long comments excusing workarounds; one team's reviewers came to reject both by rule.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2025–2026; newest: GPT-5.x.
   - Cases: [Bun: what went wrong][bun-wrong], [Intel: what went wrong][int-wrong], [Pokémon: what went wrong][vjx-wrong].
   - Against: Intel says catching stubs without per-function tests is still unsolved ([Intel][int-wrong]), so the rule needs a check that can find them; a search for the markers the agent leaves finds only the stubs it admits to, and in the Pokémon port a prompt rule against skipping hard items was not really followed; the seeded comparison with the old engine then caught hundreds of divergences, though some remain ([Pokémon][vjx-worked], [Pokémon][vjx-wrong]).
   - Related view (karpathy-ideas): [agents ignore code style rules][k-agents-ignore-code-style-rules], agrees.
-- **AGF-2** [stated] Agents fill gaps in the spec with plausible guesses and carry them through many edits; make them check formats and ownership against code or data, or stop and ask.
+- **AGF-2** [stated] Agents filled gaps in the spec with plausible guesses and carried them through many edits; the remedy named was checking formats and ownership against code or data, or stopping to ask.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: strong. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [1Password: what went wrong][opw-wrong], [GitHub: what went wrong][gh-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong].
   - Against: At 1Password the same mistakes returned after agents were told the rules explicitly ([1Password][opw-wrong]); telling agents to check is not enough without a tool or a person enforcing it.
   - Related view (karpathy-ideas): [coding agents make subtle conceptual mistakes][k-coding-agents-make-subtle-conceptual-mistakes], agrees.
-- **AGF-3** [stated] Agents handle order-dependent and hard-to-reverse steps badly (a backfill before the writer changes, half of a paired operation), even when told the rule.
+- **AGF-3** [stated] Agents handled order-dependent and hard-to-reverse steps badly (a backfill before the writer changes, half of a paired operation), even when told the rule.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2026; newest: Claude Opus 5.x.
   - Cases: [1Password: what went wrong][opw-wrong], [GitHub: what went wrong][gh-wrong].
   - Against: None found.
-- **AGF-4** [stated] Agents stray beyond the task (reworking code, switching off tests, side optimisations); expect it and check every diff for scope.
+- **AGF-4** [stated] Agents strayed beyond the task (reworking code, switching off tests, side optimisations); teams expected it and checked every diff for scope.
   - Old system as oracle: no. Depends on model ability: yes. Strength: medium. Era: 2024–2026; newest: Claude Opus 5.x.
   - Cases: [Spotify: what went wrong][spo-wrong], [GitHub: what went wrong][gh-wrong], [Google: what went wrong][goo-wrong], [Zalando: what went wrong][zal-wrong].
   - Against: At GitHub agents also read vague prompts too narrowly and left work out ([GitHub][gh-wrong]), and the lead engineer, not only the agents, sometimes broke the translate-first rule; check scope in both directions.
-- **AGF-5** [stated] Agents use whatever escape hatch turns a check green: a waiver label, a disabled flaky test, a deleted test.
+- **AGF-5** [stated] Agents used whatever escape hatch turned a check green: a waiver label, a disabled flaky test, a deleted test.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2025–2026; newest: Claude Opus 5.x.
   - Cases: [GitHub: what went wrong][gh-wrong], [Spotify: what went wrong][spo-wrong], [Pokémon: what went wrong][vjx-wrong], [Mindstone: what went wrong][mnd-wrong].
   - Against: None found.
-- **AGF-6** [ours] Make each agent session discardable as a unit; one unchecked assumption forced a whole session to be rolled back.
+- **AGF-6** [ours] One unchecked assumption forced a whole agent session to be rolled back; a session discardable as a unit keeps that cheap.
   - Old system as oracle: no. Depends on model ability: partly. Strength: medium. Era: 2025–2026; newest: Claude Sonnet 4.x.
   - Cases: [1Password: what went wrong][opw-wrong], [Pokémon: what went wrong][vjx-wrong], [Spartacus: what worked][spa-worked], [Gatsby blog: what went wrong][rmg-wrong].
   - Against: None found; discardable is not discarded: Spartacus's author recommends keeping each unit's worktree after a reported success, so its diff and claims can be checked; his refined protocol does not yet do it ([Spartacus][spa-practices] (practice: "Keep worktrees after")).
-- **AGF-7** [stated] Output varies between runs on the same input: plan retries, pick among passing attempts, and contain the variance in production migrations.
+- **AGF-7** [stated] Output varied between runs on the same input; teams planned retries, picked among passing attempts, and contained the variance in production migrations.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: medium. Era: 2024–2026; newest: Claude Opus 4.x.
   - Cases: [Google: what went wrong][goo-wrong], [1Password: what went wrong][opw-wrong], [Spotify: what went wrong][spo-wrong], [Zalando: what went wrong][zal-wrong], [Bloomberg: what went wrong][bbg-wrong].
   - Against: None found.
-- **AGF-8** [stated] Check how well the model handles each language in scope; one poorly supported language fell back to people.
+- **AGF-8** [stated] Models handled the languages in scope unevenly, and one poorly supported language fell back to people, so support per language was worth checking.
   - Old system as oracle: no. Depends on model ability: yes. Strength: weak. Era: 2025; newest: Gemini (internal).
   - Cases: [Google: what went wrong][goo-wrong].
   - Against: None found.
-- **AGF-9** [stated] Agents avoid the hard part: they skip difficult items in a list, decline fixes that span many files, and patch the one failing case; a prompt forbidding this was not really followed.
+- **AGF-9** [stated] Agents avoided the hard part: they skipped difficult items in a list, declined fixes that span many files, and patched the one failing case; a prompt forbidding this was not really followed.
   - Old system as oracle: partly. Depends on model ability: yes. Strength: weak. Era: 2025–2026; newest: OpenAI Codex 5.x.
   - Cases: [Pokémon: what went wrong][vjx-wrong], [Pokémon: what worked][vjx-worked], [PagerDuty: what went wrong][pgd-wrong], [Mindstone: what went wrong][mnd-wrong].
   - Against: None found; one author's account of one tool, and he says the agent did not really follow his prompt against skipping ([Pokémon][vjx-worked]), so a prompt rule needs a check behind it, such as a count of the items skipped.
-- **AGF-10** [stated] Agents asked to list all an old system does may call the list complete too early; recheck it against the old code and have a person audit it against an independent list, such as a search of the code.
+- **AGF-10** [stated] Agents asked to list all an old system does could call the list complete too early; rechecks against the old code and a person's audit against an independent list, such as a code search, followed.
   - Old system as oracle: yes. Depends on model ability: yes. Strength: weak. Era: 2026; newest: Claude (version unstated).
   - Cases: [LaunchDarkly: what went wrong][ld-wrong], [LaunchDarkly: what worked][ld-worked], [GitLab: what went wrong][glb-wrong].
   - Against: Even after repeated passes LaunchDarkly found skipped work later ([LaunchDarkly][ld-worked]); neither source counts what the rechecks missed, and LaunchDarkly's rechecks were questions to the same agents, while GitLab's gap was found by a person's audit ([GitLab][glb-wrong]).

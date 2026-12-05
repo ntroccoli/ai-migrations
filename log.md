@@ -6,6 +6,35 @@ first.
 ## 2026-12-05 — lessons pass
 
 - **Covered:** no new sources; one pass over every lesson page.
+- **Lessons describe:** every lesson line now says what the cases did or showed ("Teams piloted
+  the whole pipeline...", "Gains differed by class of work...") instead of telling the reader what
+  to do. Why: a guide describes what its sources showed rather than ordering the reader; the
+  checklist has done so since 2026-11-15, and `lessons/evidence.md`, the file agents read most, was
+  the most imperative one. Tags, strength, Cases and Against stay as they were, except as below. A
+  fresh reader compared each old line with its new one for narrowed or widened claims and flagged
+  39 lines, all fixed: most said "teams did X" where one case did, or where a "Disagree:" line says
+  others did not, and a few turned a purpose into a reported outcome.
+- **Practice anchors:** a link to a case's "Practices to copy", in Cases or Against, now names the
+  practice line it rests on by a few of its words (`(practice: "tests really executed")`, found in
+  exactly one line of the case), so a reworded practice fails the check instead of silently
+  pointing elsewhere. The `[stated]` rule for a lesson citing only practices reads the named line;
+  before, it took the line sharing most words with the lesson, which for CTX-4 was a line about
+  test coverage. The sentence that left `docs/lesson-rules.md` ("when it cites only practices, the
+  practice line closest to it ... must be `[stated]` too") is replaced there by the named-line rule.
+- **Oracle tags:** `docs/lesson-rules.md` now says that a regression, a defect or a reviewer's miss
+  counting as wrong only against the old system's behaviour makes the evidence at least `partly`
+  (the rule behind the 2026-11-14 spot check, which flipped REV-5, AGF-3 and AGF-5; all three stay
+  `partly`). A read of all 99 `no` lessons against it moved sixteen to `partly`: AGF-1, AGF-2,
+  AGF-9, CST-6, CTX-3, CTX-4, KNW-1, KNW-4, OVS-5, PLN-9, ROL-2, ROL-4, ROL-5, TOL-1 and VER-8,
+  and CTX-12 under the definition as it stood (its rounds were counted against tests the old code
+  passed). ROL-3 stays `no`: its users' errors are wrong on their face.
+- **Single lessons:** VER-9 now cites monday.com's "What went wrong" too, where repos with no tests
+  gave the agents no signal (sweep 4 review). TOL-6 keeps `strong`: it names static checks, and
+  GitHub, Slack, Airbnb, Temporal and LaunchDarkly support those without the test-gate cases. No
+  `[stated]` lesson rests only on a Context or Source section beside practices.
+- **Docs:** `AGENTS.md` names `validate.mjs --staged`; `docs/case-format.md` says a practice's link
+  label names its source heading, quoting at most four of its words, and that a reworded practice
+  may need a lesson's words changed.
 
 ### Checklist and lessons impact
 

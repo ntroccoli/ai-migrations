@@ -134,13 +134,13 @@ test('a model name on a line after "Lessons:" is not a lesson ID', 0,
 
 // Lessons (docs/lesson-rules.md "Lessons"): one broken copy per rule.
 const L = (d, page) => join(d, 'lessons', `${page}.md`);
-const REV1 = '- **REV-1** [stated] Never let the writing agent review its own change;';
+const REV1 = '- **REV-1** [stated] '; // the lesson's start, so the tests survive a rewording
 test('lesson with an unknown tag fails', 1,
   d => edit(L(d, 'review'), '- **REV-1** [stated]', '- **REV-1** [maybe]'), null, 'REV-1: tag must be [stated] or [ours]');
 test('lesson text over 200 characters fails', 1,
-  d => edit(L(d, 'review'), REV1, `${REV1} ${'and then some more words '.repeat(6)}`), null, ['REV-1: lesson text must be one line of 1 to 200 characters', 'never drop a qualifier to fit']);
+  d => edit(L(d, 'review'), REV1, `${REV1}${'and then some more words '.repeat(8)}`), null, ['REV-1: lesson text must be one line of 1 to 200 characters', 'never drop a qualifier to fit']);
 test('lesson text with a number fails', 1,
-  d => edit(L(d, 'review'), REV1, '- **REV-1** [stated] Never let the writing agent review its own 3 changes;'), null, 'REV-1: lesson text holds a number');
+  d => edit(L(d, 'review'), REV1, `${REV1}In 3 changes, `), null, 'REV-1: lesson text holds a number');
 test('duplicate lesson ID fails', 1,
   d => edit(L(d, 'review'), '- **REV-2** [stated]', '- **REV-1** [stated]'), null, 'REV-1 is used twice');
 test('lesson ID with the wrong prefix for its page fails', 1,
