@@ -173,7 +173,7 @@ made changes risky
   ([source](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#rolling-out-to-customers)).
 - The title and the opening claim zero incidents, though the retry failure hit internal accounts
   on production traffic; the post does not define an incident. It also says the harness
-  guarantees consistent behaviour before rollout, which the retry gap and the edge-case bugs
+  makes behaviour certain to match before rollout, which the retry gap and the edge-case bugs
   contradict, and claims faster shipping and fewer alerts without figures
   ([source](https://www.checklyhq.com/blog/agentic-rewrite-nodejs-to-go/#improved-developer-experience)).
 - **Not reported:** the number of bugs found in rollout; how many people worked on it and for how

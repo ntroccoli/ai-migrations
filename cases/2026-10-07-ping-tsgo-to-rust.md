@@ -67,7 +67,7 @@ one model against another.
 ## What was migrated
 
 TypeScript 7's native compiler, which Microsoft wrote in Go (formerly typescript-go): command line,
-type checker, emitter, language server and API. The aim was a direct port that keeps Go's
+type checker, emitter, language server and API. The aim was a direct port that holds to Go's
 algorithms and behaviour, the same command line and the same outputs, so Go at a pinned upstream
 revision could serve as the reference. The port also carries the Effect plugin's diagnostics and editor features, ported from the Go version of that plugin, and ships as an npm package
 ([later README](https://github.com/pingdotgg/ts-rust/blob/704a83520fef65f080c944c1a21581cf5eb4401e/README.md#what-actually-is-this)).
