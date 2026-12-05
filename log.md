@@ -3,6 +3,16 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-12-05 — lessons pass
+
+- **Covered:** no new sources; one pass over every lesson page.
+
+### Checklist and lessons impact
+
+- **New lessons:** none.
+- **Changed lessons:** every lesson.
+- **Checklist:** none.
+
 ## 2026-12-05 — method leftovers
 
 - **Covered:** no new sources; the method findings the sweep 4 outside review left for a method
