@@ -37,7 +37,7 @@ PLN-12 4d05b985
 PLN-13 1705fc66
 PLN-14 26fc3d6a
 TST-1 51adf486
-TST-2 1a24a5f2
+TST-2 4b5265f1
 TST-3 a4b0bc35
 TST-4 7b288f3c
 TST-5 82dc6918
@@ -85,7 +85,7 @@ ROL-6 f3c59ad0
 ROL-7 123340be
 ROL-8 7090c70a
 ROL-9 9299a069
-ROL-10 02cec738
+ROL-10 830a5e2c
 ROL-11 1bced3eb
 ROL-12 a901e5c5
 OPS-1 bb6f169e
@@ -381,12 +381,12 @@ AGENTS.md 6039
 llms.txt 14641
 checklist.md 24324
 lessons/index.md 8786
-lessons/evidence.md 45862
+lessons/evidence.md 45861
 lessons/planning.md 17619
 lessons/testing.md 15943
 lessons/verification.md 13894
 lessons/review.md 11683
-lessons/rollout.md 10621
+lessons/rollout.md 10620
 lessons/operations.md 7447
 lessons/security.md 8309
 lessons/cost.md 8617

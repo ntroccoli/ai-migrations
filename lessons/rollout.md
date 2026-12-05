@@ -42,7 +42,7 @@ Evidence base: every lesson here comes from the **migrations** in [this collecti
   - Old system as oracle: no. Depends on model ability: no. Strength: weak. Era: 2025–2026; newest: Claude Opus 4.x.
   - Cases: [Bloomberg: what went wrong][bbg-wrong].
   - Against: None found; both remedies are plans the authors have not yet tried.
-- **ROL-10** [stated] Shadow agreement on light traffic proved little; teams aimed the old-against-new comparison at the largest and oddest inputs, checked each answer was possible at all, and labelled mismatches by kind.
+- **ROL-10** [stated] Shadow agreement on light traffic proved little; teams aimed the old-against-new comparison at the largest and oddest inputs, checked each answer could occur at all, and labelled mismatches by kind.
   - Old system as oracle: partly. Depends on model ability: no. Strength: medium. Era: 2026; newest: Claude (version unstated).
   - Cases: [GitLab: what worked][glb-worked], [GitLab: what went wrong][glb-wrong], [Temporal: what worked][tmp-worked], [Temporal: how it was checked][tmp-checked].
   - Against: None found; GitLab is a seller's account that shows no data, and Temporal reports one defect and does not say whether agents wrote the query that overflowed ([Temporal][tmp-wrong]).
