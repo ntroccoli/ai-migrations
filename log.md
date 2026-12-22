@@ -3,6 +3,31 @@
 Each update of the collection: when it ran, the sources it covered, and what changed. Newest
 first.
 
+## 2026-12-21 — follow-up reminder
+
+- **Covered:** no new sources; one change to the method, both routes.
+- **Why:** two of the maintainer's own projects applied our lessons on 2026-11-14 and neither opened its
+  record again until asked on 2026-12-21; in one, the condition for reopening a skipped row had been
+  met four days after the record was written, and nobody looked. The check-by dates and `llms.txt`'s
+  "Newest log entry" line help only a session that already has the record or `llms.txt` open.
+- **Next review:** the record's head now names the next check-by date or event and the rows to look at
+  then, rows put off or skipped on a condition included.
+- **Reminder line:** step 1's report shows one line and its place in a file the project's sessions
+  already read at the start (`AGENTS.md`, say); step 2 writes it with the record once the owner has
+  chosen, and only as shown. A revisit moves it to the next date, or removes it when no row waits for
+  anything. The line tells the owner and starts nothing by itself. It is ours, from those two
+  projects; no published case shows it. (Checklist P17, `docs/applying-lessons.md` P11.)
+- **Due and reopened:** an event the "Next review:" line names, once it has happened, makes a revisit
+  due though the log entry is the same, and a row skipped on a condition may be proposed again once
+  that condition is met.
+- **Older records** get both lines at their next revisit.
+
+### Checklist and lessons impact
+
+- **New lessons:** none.
+- **Changed lessons:** none.
+- **Checklist:** none (its "How to run" steps 8 to 10 changed, no question).
+
 ## 2026-12-05 — lessons pass
 
 - **Covered:** no new sources; one pass over every lesson page.

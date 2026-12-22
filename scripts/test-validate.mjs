@@ -633,12 +633,14 @@ test('a limit row without its blind failure fails', 1,
 test('a record table without Owner and Check by fails', 1,
   d => edit(join(d, 'docs', 'report-formats.md'), '| # | Lesson | Proposal | Baseline | Status | Owner | Check by |', '| # | Lesson | Proposal | Baseline | Status |'), null, 'needs "| Status | Owner | Check by |"');
 
-test('a record template without "Corrections checked:" fails', 1,
-  d => edit(join(d, 'docs', 'report-formats.md'), 'the one this review covered>.\nCorrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.\nRun by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.\n\n| # | Lesson |',
-    'the one this review covered>.\nChecked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.\nRun by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.\n\n| # | Lesson |'), null, 'needs a "Corrections checked: " line');
-test('a record template without "Run by:" fails', 1,
-  d => edit(join(d, 'docs', 'report-formats.md'), 'Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.\n\n| # | Lesson |',
-    'Reviewer: <agent and model>.\n\n| # | Lesson |'), null, 'needs a "Run by: " line (found 1 of 2)');
+test('a record template without "Corrections checked:" fails', 1, d => {
+  const p = join(d, 'docs', 'report-formats.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/^Corrections checked: </m, 'Checked: <'));
+}, null, 'needs a "Corrections checked: " line');
+test('a record template without "Run by:" fails', 1, d => {
+  const p = join(d, 'docs', 'report-formats.md');
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/^Run by: </m, 'Reviewer: <'));
+}, null, 'needs a "Run by: " line (found 1 of 2)');
 test('a record status list without "retired" fails', 1,
   d => edit(join(d, 'docs', 'report-formats.md'), 'stopped holding, skipped, retired. A proposal', 'stopped holding, skipped. A proposal'), null, '"Status, one of:" must list "retired"');
 
@@ -652,8 +654,12 @@ test('a report template without "Prevents:" fails', 1,
 test('a report template without "Costs the owner:" fails', 1,
   d => edit(RF(d), '   - Costs the owner: ', '   - Costs: '), null, 'the Migration review report template needs its "- Costs the owner:" line');
 test('a report template without "Other findings" fails', 1,
-  d => edit(RF(d), '## Other findings\n- <A finding not written out in full, in one line; the owner can ask for it in full.>\n\n## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows docs/applying-lessons.md',
-    '## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows docs/applying-lessons.md'), null, 'the AI lessons review report template needs its "## Other findings" line');
+  d => edit(RF(d), '## Other findings\n- <A finding not written out in full, in one line; the owner can ask for it in full.>\n\n## Reminder line\nIn <the file this project\'s sessions read at the start>, <after which line or heading>: `AI lessons review',
+    '## Reminder line\nIn <the file this project\'s sessions read at the start>, <after which line or heading>: `AI lessons review'), null, 'the AI lessons review report template needs its "## Other findings" line');
+test('a record template without "Next review:" fails', 1,
+  d => writeFileSync(RF(d), readFileSync(RF(d), 'utf8').replace(/^Next review: </m, 'Review: <')), null, 'needs a "Next review: ... Reminder line: " line (found 1 of 2)');
+test('a report template without "Reminder line" fails', 1,
+  d => edit(RF(d), '## Reminder line\n<The first review', '## Reminder\n<The first review'), null, 'the Revisit report template needs its "## Reminder line" line');
 test('a report template without "Next step" fails', 1,
   d => edit(RF(d), `## Next step\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (${RAW}checklist.md) or`,
     `## Then\nThis report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (${RAW}checklist.md) or`), null, 'the Revisit report template needs its "## Next step" line');

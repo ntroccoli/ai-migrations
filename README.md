@@ -106,13 +106,17 @@ The agent follows the checklist's "How to run" step 9: it writes the record
 time on a branch, stops at the first failing check and reports it. Asked to apply what it
 recommended, it first names any option whose reason it would not defend if you pushed back, and
 keeps it for later. It shows you the exact text, and waits for your yes, before it changes a
-file outside the project.
+file outside the project. With the record it writes the one reminder line step 1's report showed you, in
+a file your sessions already read at the start, so that one of them tells you when the next review
+is due; add "no reminder line" to your reply to leave it out.
 
 #### Step 3: revisit
 
 Run step 1 again in a fresh session when [llms.txt](llms.txt)'s "Newest log entry:" line names a
-newer entry than your record's "Log entry:" line, or after a few weeks of work. Because the record
-exists, it does the revisit. An older revisit prompt that starts "Read docs/migration-review.md"
+newer entry than your record's "Log entry:" line, when the record's "Next review:" date or event has
+come (the reminder line in your project says so), or, without such a line, after a few weeks of work.
+Because the record exists, it does the revisit; once you have chosen, it moves the reminder to the
+next date, or takes it out when nothing is waiting. An older revisit prompt that starts "Read docs/migration-review.md"
 still works.
 
 #### Step 4: share what you learned (optional)
@@ -161,13 +165,18 @@ The agent follows step 6 of [applying the lessons](docs/applying-lessons.md): it
 time on a branch, stops at the first failing check and reports it. Asked to apply what it
 recommended, it first names any option whose reason it would not defend if you pushed back, and
 keeps it for later. It shows you the exact text, and waits for your yes, before it changes a
-file outside the project (your user-level setup, another repository).
+file outside the project (your user-level setup, another repository). With the record it writes the
+one reminder line step 1's report showed you, in a file your sessions already read at the start, so
+that one of them tells you when the next review is due; add "no reminder line" to your reply to
+leave it out.
 
 #### Step 3: revisit
 
 Run step 1 again in a fresh session when [llms.txt](llms.txt)'s "Newest log entry:" line names a
-newer entry than your record's "Log entry:" line, or after a few weeks of work. Because the record
-exists, it does the revisit. An older revisit prompt that starts "Read docs/ai-lessons-review.md"
+newer entry than your record's "Log entry:" line, when the record's "Next review:" date or event has
+come (the reminder line in your project says so), or, without such a line, after a few weeks of work.
+Because the record exists, it does the revisit; once you have chosen, it moves the reminder to the
+next date, or takes it out when nothing is waiting. An older revisit prompt that starts "Read docs/ai-lessons-review.md"
 still works.
 
 #### Step 4: share what you learned (optional)

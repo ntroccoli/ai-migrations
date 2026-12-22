@@ -681,6 +681,9 @@ function validateRecordFormat() {
   // Each names who ran the review, the field report's "Who ran the review" (#60).
   const r = (readFileSync(p, 'utf8').match(/^Run by: </gm) || []).length;
   if (r < 2) err(f, `each record template needs a "Run by: " line (found ${r} of 2)`);
+  // Each says when the project comes back to it, and where the reminder line stands (#76).
+  const nr = (readFileSync(p, 'utf8').match(/^Next review: <.*Reminder line: </gm) || []).length;
+  if (nr < 2) err(f, `each record template needs a "Next review: ... Reminder line: " line (found ${nr} of 2)`);
   // The statuses a row may take: the revisit and field reports count by them, "retired" included (#60).
   const line = readFileSync(p, 'utf8').replace(/\r\n/g, '\n').match(/^Status, one of: ([^.]*)\./m);
   if (!line) err(f, 'needs the "Status, one of: ..." sentence under the record');
@@ -689,7 +692,7 @@ function validateRecordFormat() {
 }
 
 // The report templates (docs/report-formats.md): behaviour checks, step 2, revisits and field reports read
-// them by label (#57, #60). Each keeps its "Path:" line and a "## Next step" block whose step 2 names
+// them by label (#57, #60, #76). Each keeps its "Path:" line, a "## Reminder line" part and a "## Next step" block whose step 2 names
 // each file it follows by its raw URL, and the reply the owner gives. The two first-review templates also
 // keep "- Prevents:", "- Costs the owner:" and "## Other findings"; the revisit takes their finding format.
 const RAW_URL = 'https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/';
@@ -703,7 +706,7 @@ function validateReportTemplates(f, text) {
     // The first markdown block after the heading is its template.
     const block = text.split(new RegExp(`^## ${t.head}\\n`, 'm'))[1]?.match(/^```markdown\n([\s\S]*?)^```$/m)?.[1];
     if (!block) { err(f, `"## ${t.head}" needs its template in a markdown code block`); continue; }
-    const need = [['Path:', /^Path: \S/m], ['## Next step', /^## Next step$/m]];
+    const need = [['Path:', /^Path: \S/m], ['## Reminder line', /^## Reminder line$/m], ['## Next step', /^## Next step$/m]];
     if (t.first) need.push(['- Prevents:', /^\s+- Prevents: \S/m], ['- Costs the owner:', /^\s+- Costs the owner: \S/m], ['## Other findings', /^## Other findings$/m]);
     for (const [label, re] of need) if (!re.test(block)) err(f, `the ${t.head} template needs its "${label}" line (step 2, revisits and behaviour checks read it)`);
     const next = block.split(/^## Next step$/m)[1] ?? '';

@@ -164,8 +164,8 @@ const NO_CHANGE_RULE = 'Change nothing until the owner chooses, the record inclu
   '"Log entry:" lines change at the apply step (README step 2) with the rest.';
 // The same words as docs/applying-lessons.md step 7 ("Start").
 const DUE = 'due: a row waiting for first use, or open on a "do" that waits on something, with commits in the project ' +
-  'since the record last changed other than ones that change only the record, or any row past its check-by date; a row ' +
-  'put off as "later" waits for a newer log entry';
+  'since the record last changed other than ones that change only the record, any row past its check-by date, or an ' +
+  'event the record\'s "Next review:" line names that has happened; any other row put off as "later" waits for a newer log entry';
 const GUIDE_NOTE = 'The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
   'Each question\'s guide gives the lessons in our words with links, what it looks like in a project, questions to ask, the ' +
   'trade-offs and when not to apply it; "ours" marks the maintainer\'s reading. A review reports findings and options with ' +
@@ -369,8 +369,8 @@ out['llms.txt'] = [
   '4. Say in one line which path you took and why, first in your answer (the report\'s "Path:" line).',
   `5. ${NO_CHANGE_RULE} A skipped item, or an owner's choice recorded against a lesson, is proposed again only for a ` +
     'lesson listed as new or changed, not "Citations only" (lessons route), a question listed as changed, not "Guide ' +
-    'only" (migration route), or a ' +
-    'changed measurement; say which.',
+    'only" (migration route), a ' +
+    'changed measurement, or the condition it was skipped on, now met; say which.',
   '6. Each option the agent favours gives what it prevents (the cost seen here, or in which cases) and what it costs ' +
     'the owner each week; an option that adds a running cost with no cost seen here leans later (checklist step 7, ' +
     'docs/applying-lessons.md step 5). The one exception is in the migration route only: before the move starts, a check ' +
@@ -379,12 +379,13 @@ out['llms.txt'] = [
     'trade-off for each option, "leave as it is" included, the reading\'s two reasons, Owner\'s choice); one not worth ' +
     'that goes under "Other findings", one line. Save the whole report, as you show it, to a file outside the project and ' +
     'outside the download folder (elsewhere in the temporary folder, or a path the user names) before asking the user to ' +
-    'choose, and give its path; keep it until step 2 has written the record. A long review may send the measuring to ' +
+    'choose, and give its path; it shows the reminder line that would bring a later session back to the record, and ' +
+    'its place in a file the project\'s sessions read at the start; keep it until step 2 has written the record. A long review may send the measuring to ' +
     'fresh subagents and save their findings to that file as they arrive.',
   '7. Step 2, in the same session or in a fresh one that reads the saved report: "Apply what you recommended", "Apply ' +
     '1A and 3B; 2 later; skip 5" or "Apply none; write the record". Follow checklist step 9 or docs/applying-lessons.md ' +
     'step 6: first name any favoured option whose reason you would not defend, never because you expect its check to ' +
-    'fail; the record first, then one proposal at a time on a branch; the exact text and the user\'s yes before any ' +
+    'fail; the record first, with its "Next review:" line, and the reminder line as the owner saw it, then one proposal at a time on a branch; the exact text and the user\'s yes before any ' +
     'change outside the project; stop at the first failing check and report.', '',
   '## How to use', '',
   `- Before a migration or a large restructuring: run the [checklist](${RAW_BASE}/checklist.md) on the repository and change nothing. Each ` +

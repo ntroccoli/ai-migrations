@@ -55,6 +55,9 @@ Bearing on going ahead: <the findings that bear on it, and the decision the owne
 ## Other findings
 - <A finding not written out in full, in one line; the owner can ask for it in full.>
 
+## Reminder line
+In <the file this project's sessions read at the start>, <after which line or heading>: `Migration review (docs/migration-review.md): due <YYYY-MM-DD>, or <event> if sooner. Then tell the owner; on their yes, a fresh session runs step 1 of https://github.com/ntroccoli/ai-migrations#planning-a-migration.` It costs every session one line. Your choice below covers it; add "no reminder line" to leave it out. <Or: none, because <no such file | no row would wait for a date or an event>.>
+
 ## Next step
 This report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md) and writes the record in the format of docs/report-formats.md "The record" (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/report-formats.md); a fresh session downloads those files with curl and reads them from disk first.
 Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow checklist "How to run" step 9: first I name any favoured option whose reason I would not defend and keep it later; the record first, with each chosen proposal's baseline; one proposal at a time, on a branch; I stop at the first failing check, apply nothing after it, and report.
@@ -110,6 +113,9 @@ Work measured: <what agents do here: sessions, tasks, reviews, tests, releases>.
 ## Other findings
 - <A finding not written out in full, in one line; the owner can ask for it in full.>
 
+## Reminder line
+In <the file this project's sessions read at the start>, <after which line or heading>: `AI lessons review (docs/ai-lessons-review.md): due <YYYY-MM-DD>, or <event> if sooner. Then tell the owner; on their yes, a fresh session runs step 1 of https://github.com/ntroccoli/ai-migrations#learning-from-the-lessons.` It costs every session one line. Your choice below covers it; add "no reminder line" to leave it out. <Or: none, because <no such file | no row would wait for a date or an event>.>
+
 ## Next step
 This report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows docs/applying-lessons.md step 6 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/applying-lessons.md) and writes the record in the format of docs/report-formats.md "The record" (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/report-formats.md); a fresh session downloads those files with curl and reads them from disk first.
 Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow docs/applying-lessons.md step 6: first I name any favoured option whose reason I would not defend and keep it later; the record first, with each chosen proposal's baseline; one proposal at a time, on a branch; I stop at the first failing check, apply nothing after it, and report.
@@ -142,6 +148,10 @@ Read: ai-migrations <commit or date>. Run by: <agent and model>, <a fresh sessio
 
 ## Findings and options
 <Only new or changed lessons and questions, earlier "later" items, items that stopped holding, applied rules used in few of their triggers (options: retire it, or apply it again, each with its trade-off), what the lint found, and closed items reopened (say why: which new lesson, or which measurement changed).>
+
+## Reminder line
+<The first review's form, with the next date or event: "moves from <old date or event> to <new>", or the exact line and its place when the project has none yet. Or: "goes: no row waits for a date or an event".>
+
 ## Next step
 This report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md) or docs/applying-lessons.md step 6 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/applying-lessons.md) and writes the record in the format of docs/report-formats.md "The record" (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/report-formats.md); a fresh session downloads those files with curl and reads them from disk first.
 Reply "Apply what you recommended", "Apply 1A and 3B; 2 later; skip 5" or "Apply none; write the record". I then follow checklist "How to run" step 9 or docs/applying-lessons.md step 6: first I name any favoured option whose reason I would not defend and keep it later; the record first, with each chosen proposal's baseline; one proposal at a time, on a branch; I stop at the first failing check, apply nothing after it, and report.
@@ -160,6 +170,7 @@ Checklist: <ai-migrations commit or date>. Migration: <from> to <to>.
 Log entry: <date and title of the newest log.md entry when the files were read, the one this review covered>.
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
+Next review: <YYYY-MM-DD, the earliest check-by date below, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
 
 | # | Question | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -173,6 +184,7 @@ Lessons: <ai-migrations commit or date>.
 Log entry: <date and title of the newest log.md entry when the files were read, the one this review covered>.
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
+Next review: <YYYY-MM-DD, the earliest check-by date below, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
 
 | # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -187,7 +199,7 @@ keeps its finding in that cell. One status per row: a proposal with parts gets a
 question's guide goes there too, one line each: "Owner's choice: #<row> <ID> — <what was chosen>;
 reason: <why>; words: "<the owner's words>"; <date>". A revisit proposes a skipped row or an owner's
 choice again only for a lesson listed as new or changed, not "Citations only" (an AI lessons record), a question listed under
-"Changed questions", not "Guide only" (a migration record), or a changed measurement, and says which.
+"Changed questions", not "Guide only" (a migration record), a changed measurement, or the condition the row was skipped on, now met, and says which.
 "Event that proves it" is the report's line of that name; records written before 2026-12-05 call
 the column "Event that shows it" and keep it.
 
@@ -200,6 +212,14 @@ Log entry and Run by: the field report's "Log entry the run read" and "Who ran t
 apply step copies them, and the collection's commit or date, from the report's "Read:" and "Run
 by:" lines, so a fresh session can fill them. A revisit's apply step updates both; a record written before "Run by:" existed gets it at its next revisit
 ("unstated" for the earlier runs).
+
+Next review: what brings the project back to this record. The date is the earliest Check by date in
+the table, or an event if one may come first; the rows are those to look at then. A row put off or
+skipped may name in its event cell what would bring it back ("reopen when <event>"; for "later", the
+event the report's reading named), and counts here. The reminder line is that date or event in a file
+the project's sessions read at the start, one line per route, found again by the record's path in it;
+it tells the owner and starts nothing by itself. A revisit's apply step updates both, and a record
+written before 2026-12-21 gets both at its next revisit.
 
 Baseline: written before any change, how often the proposal's problem happened so far, with the
 evidence (a count from the history, logs or incidents), marked "(recorded)" when it comes from notes

@@ -55,6 +55,11 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      failures, session logs, rules the owner wrote more than once.
    - An option that cuts or moves text in instruction files gives as its "Check now" each sentence
      that leaves, where it goes and whether it still drives behaviour (P8).
+   - Show in the report's "Reminder line" part the exact line that would bring a later session back
+     to the record, and its place: a file this project's sessions read at the start (AGENTS.md or
+     CLAUDE.md, else its handoff or plan file). Its date is the earliest check-by date you propose for
+     the options you favour, or an event if one may come first. Step 6 writes it only as the owner
+     saw it (P11).
    - Before you wait, save the whole report, as you show it, to a file outside the project and
      outside the folder the collection was downloaded into (elsewhere in the temporary folder, or a
      path the owner names), give its path, and keep it until step 6 has written the record: step 6
@@ -79,6 +84,16 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open
      stays open.
+   - Next review: the record's "Next review:" line names the earliest check-by date, or an event if
+     one may come first, and the rows to look at then, with those put off or skipped on a condition
+     that would bring them back. Right after the record, before the first proposal, put the report's
+     reminder line in the file it names; the owner's choice covers it as shown, its date or event
+     changed only to fit the options chosen (P11). When the report shows no line, show one now,
+     in the words of the [report template](report-formats.md#ai-lessons-review-report)'s "Reminder line" part (the
+     record, the date or event, what to run then), with its place, and wait for the owner's yes (P11); go on with the proposals meanwhile, and let the
+     record say the line awaits that yes. When the owner says no, or the project has no such file, the
+     record says so and the date stands there only. When no row waits for a date or an event, write
+     "Next review: none" and no reminder line (P11).
    - Do the work the way this project normally runs work (yourself, or by briefing workers), one
      proposal at a time, on a branch. First state its "Check now" and its "Event that proves it";
      it is applied when the check now passes (waiting for first use), proven only once later work
@@ -98,8 +113,9 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
    - Start: compare the log entry the record names (date and title) with the newest one
      [llms.txt](../llms.txt) names. If they match and no item is due for re-check (due: a row
      waiting for first use, or open on a "do" that waits on something, with commits in the project
-     since the record last changed other than ones that change only the record, or any row past its
-     check-by date; a row put off as "later" waits for a newer log entry), say so and stop (P3).
+     since the record last changed other than ones that change only the record, any row past its
+     check-by date, or an event the record's "Next review:" line names that has happened; any other row
+     put off as "later" waits for a newer log entry), say so and stop (P3).
    - Re-check: list first the rows waiting for first use whose check-by date has passed, with
      their owner. Rerun each applied item's "Check now" unchanged (skipped items were not
      applied: they stay skipped unless the owner reopens them) and look for its "Event that proves it"
@@ -125,7 +141,7 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      record's items whose lesson changed.
    - Closed items stay closed (P6): a skipped or declined item, or an owner's choice recorded
      against a lesson, comes back as a proposal only for a new or changed lesson that bears on it,
-     or a measurement that changed since the record; say which. Else list it under "Still closed".
+     a measurement that changed since the record, or the condition it was skipped on, now met; say which. Else list it under "Still closed".
    - Give options only for the new or changed lessons, earlier "later" items, applied items that stopped
      holding, applied rules used in few of their triggers (retire or apply again), what the lint found and closed items reopened as above, each as options with their
      trade-offs, for the owner's do, later or skip, in the
@@ -133,6 +149,11 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      the record included: its "Corrections checked:" and "Log entry:" lines change at the apply
      step (README step 2) with the rest (P1). Then apply as in step 6: update the record in its
      existing layout and name in it the newest log entry read, by date and title.
+   - Next review, in the same apply step: move the "Next review:" line and the reminder line to the next
+     date or event, each replacing the old one, so a route has one reminder line, or remove the
+     reminder line when no row waits for anything (P11). A row still waiting past its check-by date
+     first gets a new date, for the owner to confirm. A record without these lines gets them now. The
+     revisit report's "Reminder line" part shows the new line, or that the old one goes.
    - The too-early rule below holds for the re-check only: new lessons can be proposed before
      anything has met its problem.
 8. Share what you learned (optional): a field report, as below.
@@ -163,3 +184,4 @@ fails applied blindly.
 | P8 | ours | ours | a trim or move that drops sentences that still drive behaviour | listing sentences for a change that moves nothing out of the files loaded at the start |
 | P9 | ours | ours | an option applied on a reason that would not survive the owner's question; an option held back to get round the stop at a failing check | holding back every option the owner might question, so nothing is applied |
 | P10 | ours | ours | changes to the owner's user-level setup or other repositories that the owner never saw | asking for a yes on each file inside the project, which the owner's choice in step 5 already covers |
+| P11 | ours (seen in two of the maintainer's own projects; no published case) | ours | a record nobody opens again: its check-by dates pass, and the condition for reopening a skipped row is met unseen | a reminder line kept after nothing is left to review, or put in a file the owner did not agree to |

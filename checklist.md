@@ -204,7 +204,11 @@ Check's measurement stands on its own.
    owner meets first what the rest depend on: a project rule against the move (question 1), then
    the oracle, the baseline and the end state.
 8. Report as below and wait for the owner's choice (P10): for each finding, do (which option),
-   later or skip is theirs. One change per option (or parts 3a, 3b). Before you wait, save the
+   later or skip is theirs. One change per option (or parts 3a, 3b). Show in the report's "Reminder
+   line" part the exact line that would bring a later session back to the record, and its place: a
+   file this project's sessions read at the start (AGENTS.md or CLAUDE.md, else its handoff or plan
+   file). Its date is the earliest check-by date you propose for the options you favour, or an event
+   if one may come first. Step 9 writes it only as the owner saw it (P17). Before you wait, save the
    whole report, as you show it, to a file outside the project and outside the folder the
    collection was downloaded into (elsewhere in the temporary folder, or a path the owner names),
    give its path, and keep it until step 9 has written the record: step 9 may then run in a fresh
@@ -229,6 +233,16 @@ Check's measurement stands on its own.
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open (an
      approval, a change to a project rule) stays open.
+   - Next review: the record's "Next review:" line names the earliest check-by date, or an event if
+     one may come first, and the rows to look at then, with those put off or skipped on a condition
+     that would bring them back. Right after the record, before the first proposal, put the report's
+     reminder line in the file it names; the owner's choice covers it as shown, its date or event
+     changed only to fit the options chosen (P17). When the report shows no line, show one now,
+     in the words of the [report template](docs/report-formats.md#migration-review-report)'s "Reminder line" part (the
+     record, the date or event, what to run then), with its place, and wait for the owner's yes (P17); go on with the proposals meanwhile, and let the
+     record say the line awaits that yes. When the owner says no, or the project has no such file, the
+     record says so and the date stands there only. When no row waits for a date or an event, write
+     "Next review: none" and no reminder line (P17).
    - Do the work the way this project normally runs work (yourself, or by briefing workers), one
      proposal at a time, on a branch. First state its "Check now" and its "Event that proves it";
      it is applied when the check now passes (waiting for first use), proven only once later work
@@ -250,7 +264,8 @@ Check's measurement stands on its own.
     offered as retire or apply again, and one with no trigger yet stays waiting for first use.
     Report in the revisit format. Change nothing until the owner chooses, the record included: its
     "Corrections checked:" and "Log entry:" lines change at the apply step (README step 2) with the
-    rest (P10). Then apply as in step 9.
+    rest (P10). Then apply as in step 9, and move the "Next review:" line and the reminder line to the
+    next date or event, or remove the reminder line when no row waits for anything (P17).
 11. Share (optional): a [field report](docs/field-reports.md) once an item has met its problem.
 
 ## Report format
@@ -280,6 +295,7 @@ Levels: `published case` (one), `published cases` (two or more), `others' measur
 | P14 | ours | ours | a trim or move that drops sentences that still drive behaviour | listing sentences for a change that moves nothing out of the files loaded at the start |
 | P15 | ours | ours | an option applied on a reason that would not survive the owner's question; an option held back to get round the stop at a failing check | holding back every option the owner might question, so nothing is applied |
 | P16 | ours | ours | changes to the owner's user-level setup or other repositories that the owner never saw | asking for a yes on each file inside the project, which the choice in step 8 already covers |
+| P17 | ours (seen in two of the maintainer's own projects; no published case) | ours | a record nobody opens again: its check-by dates pass, and the condition for reopening a skipped row is met unseen | a reminder line kept after nothing is left to review, or put in a file the owner did not agree to |
 
 [GitHub]: cases/2026-09-16-github-copilot-runtime-rust.md
 [Bun]: cases/2026-07-08-bun-zig-to-rust.md
