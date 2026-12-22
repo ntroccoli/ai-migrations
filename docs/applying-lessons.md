@@ -84,8 +84,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open
      stays open.
-   - Next review: the record's "Next review:" line names the earliest check-by date, or an event if
-     one may come first, and the rows to look at then, with those put off or skipped on a condition
+   - Next review: the record's "Next review:" line names the earliest check-by date of a row still
+     waiting, or an event if one may come first, and the rows to look at then, with those put off or skipped on a condition
      that would bring them back. Right after the record, before the first proposal, put the report's
      reminder line in the file it names; the owner's choice covers it as shown, its date or event
      changed only to fit the options chosen (P11). When the report shows no line, show one now,
@@ -93,7 +93,9 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
      record, the date or event, what to run then), with its place, and wait for the owner's yes (P11); go on with the proposals meanwhile, and let the
      record say the line awaits that yes. When the owner says no, or the project has no such file, the
      record says so and the date stands there only. When no row waits for a date or an event, write
-     "Next review: none" and no reminder line (P11).
+     "Next review: none" and no reminder line (P11). When the work ends, early or not, correct
+     both to match the rows as they ended; tell the owner that both reach the project's sessions
+     once the branch they are on is merged.
    - Do the work the way this project normally runs work (yourself, or by briefing workers), one
      proposal at a time, on a branch. First state its "Check now" and its "Event that proves it";
      it is applied when the check now passes (waiting for first use), proven only once later work
@@ -113,8 +115,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
    - Start: compare the log entry the record names (date and title) with the newest one
      [llms.txt](../llms.txt) names. If they match and no item is due for re-check (due: a row
      waiting for first use, or open on a "do" that waits on something, with commits in the project
-     since the record last changed other than ones that change only the record, any row past its
-     check-by date, or an event the record's "Next review:" line names that has happened; any other row
+     since the record last changed other than ones that change only the record, any row still
+     open or waiting past its check-by date, or an event the record's "Next review:" line names that has happened; any other row
      put off as "later" waits for a newer log entry), say so and stop (P3).
    - Re-check: list first the rows waiting for first use whose check-by date has passed, with
      their owner. Rerun each applied item's "Check now" unchanged (skipped items were not
@@ -152,7 +154,8 @@ report and record ([docs/report-formats.md](report-formats.md)), so both routes 
    - Next review, in the same apply step: move the "Next review:" line and the reminder line to the next
      date or event, each replacing the old one, so a route has one reminder line, or remove the
      reminder line when no row waits for anything (P11). A row still waiting past its check-by date
-     first gets a new date, for the owner to confirm. A record without these lines gets them now. The
+     first gets a new date, for the owner to confirm. A record without these lines gets them now, except a
+     reminder line the owner said no to: it is not proposed again, and the date stays in the record. The
      revisit report's "Reminder line" part shows the new line, or that the old one goes.
    - The too-early rule below holds for the re-check only: new lessons can be proposed before
      anything has met its problem.

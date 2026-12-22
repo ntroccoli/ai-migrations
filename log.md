@@ -20,7 +20,8 @@ first.
 - **Due and reopened:** an event the "Next review:" line names, once it has happened, makes a revisit
   due though the log entry is the same, and a row skipped on a condition may be proposed again once
   that condition is met.
-- **Older records** get both lines at their next revisit.
+- **Older records** get both lines at their next revisit; a reminder line the owner said no to is not
+  proposed again.
 
 ### Checklist and lessons impact
 

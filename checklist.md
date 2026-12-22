@@ -233,8 +233,8 @@ Check's measurement stands on its own.
      owner named, or ones you propose for the owner to confirm. A question of fact left
      unanswered: assume the report's default and record the assumption; a decision left open (an
      approval, a change to a project rule) stays open.
-   - Next review: the record's "Next review:" line names the earliest check-by date, or an event if
-     one may come first, and the rows to look at then, with those put off or skipped on a condition
+   - Next review: the record's "Next review:" line names the earliest check-by date of a row still
+     waiting, or an event if one may come first, and the rows to look at then, with those put off or skipped on a condition
      that would bring them back. Right after the record, before the first proposal, put the report's
      reminder line in the file it names; the owner's choice covers it as shown, its date or event
      changed only to fit the options chosen (P17). When the report shows no line, show one now,
@@ -242,7 +242,9 @@ Check's measurement stands on its own.
      record, the date or event, what to run then), with its place, and wait for the owner's yes (P17); go on with the proposals meanwhile, and let the
      record say the line awaits that yes. When the owner says no, or the project has no such file, the
      record says so and the date stands there only. When no row waits for a date or an event, write
-     "Next review: none" and no reminder line (P17).
+     "Next review: none" and no reminder line (P17). When the work ends, early or not, correct
+     both to match the rows as they ended; tell the owner that both reach the project's sessions
+     once the branch they are on is merged.
    - Do the work the way this project normally runs work (yourself, or by briefing workers), one
      proposal at a time, on a branch. First state its "Check now" and its "Event that proves it";
      it is applied when the check now passes (waiting for first use), proven only once later work

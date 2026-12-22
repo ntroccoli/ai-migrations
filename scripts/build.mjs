@@ -164,7 +164,7 @@ const NO_CHANGE_RULE = 'Change nothing until the owner chooses, the record inclu
   '"Log entry:" lines change at the apply step (README step 2) with the rest.';
 // The same words as docs/applying-lessons.md step 7 ("Start").
 const DUE = 'due: a row waiting for first use, or open on a "do" that waits on something, with commits in the project ' +
-  'since the record last changed other than ones that change only the record, any row past its check-by date, or an ' +
+  'since the record last changed other than ones that change only the record, any row still open or waiting past its check-by date, or an ' +
   'event the record\'s "Next review:" line names that has happened; any other row put off as "later" waits for a newer log entry';
 const GUIDE_NOTE = 'The checklist and the lessons guide an agent through what the cases show; they do not decide for a project. ' +
   'Each question\'s guide gives the lessons in our words with links, what it looks like in a project, questions to ask, the ' +

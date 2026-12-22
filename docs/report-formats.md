@@ -150,7 +150,7 @@ Read: ai-migrations <commit or date>. Run by: <agent and model>, <a fresh sessio
 <Only new or changed lessons and questions, earlier "later" items, items that stopped holding, applied rules used in few of their triggers (options: retire it, or apply it again, each with its trade-off), what the lint found, and closed items reopened (say why: which new lesson, or which measurement changed).>
 
 ## Reminder line
-<The first review's form, with the next date or event: "moves from <old date or event> to <new>", or the exact line and its place when the project has none yet. Or: "goes: no row waits for a date or an event".>
+<The first review's form, with the next date or event: "moves from <old date or event> to <new>", or the exact line and its place when the project has none yet. Or: "none: the owner said no on <date>". Or: "goes: no row waits for a date or an event".>
 
 ## Next step
 This report is saved at <path outside the project>; step 2 can run in this session or in a fresh one that reads it. Step 2 follows checklist "How to run" step 9 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/checklist.md) or docs/applying-lessons.md step 6 (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/applying-lessons.md) and writes the record in the format of docs/report-formats.md "The record" (https://raw.githubusercontent.com/ntroccoli/ai-migrations/main/docs/report-formats.md); a fresh session downloads those files with curl and reads them from disk first.
@@ -170,7 +170,7 @@ Checklist: <ai-migrations commit or date>. Migration: <from> to <to>.
 Log entry: <date and title of the newest log.md entry when the files were read, the one this review covered>.
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
-Next review: <YYYY-MM-DD, the earliest check-by date below, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
+Next review: <YYYY-MM-DD, the earliest check-by date of a row still open or waiting, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
 
 | # | Question | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -184,7 +184,7 @@ Lessons: <ai-migrations commit or date>.
 Log entry: <date and title of the newest log.md entry when the files were read, the one this review covered>.
 Corrections checked: <COR IDs with what was found, or "none listed">, <YYYY-MM-DD>.
 Run by: <agent and model>, <the session that built the work | a fresh session | fresh subagents sent by a session | a person>.
-Next review: <YYYY-MM-DD, the earliest check-by date below, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
+Next review: <YYYY-MM-DD, the earliest check-by date of a row still open or waiting, or <event> if sooner | none>: <the rows to look at then, those put off or skipped on a condition included>. Reminder line: <the file it is in | awaits the owner's yes | none: <the owner said no | no such file | no row waits>>.
 
 | # | Lesson | Proposal | Baseline | Status | Owner | Check by | Event that proves it | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -213,8 +213,8 @@ apply step copies them, and the collection's commit or date, from the report's "
 by:" lines, so a fresh session can fill them. A revisit's apply step updates both; a record written before "Run by:" existed gets it at its next revisit
 ("unstated" for the earlier runs).
 
-Next review: what brings the project back to this record. The date is the earliest Check by date in
-the table, or an event if one may come first; the rows are those to look at then. A row put off or
+Next review: what brings the project back to this record. The date is the earliest Check by date
+among the rows still open or waiting, or an event if one may come first; the rows are those to look at then. A row put off or
 skipped may name in its event cell what would bring it back ("reopen when <event>"; for "later", the
 event the report's reading named), and counts here. The reminder line is that date or event in a file
 the project's sessions read at the start, one line per route, found again by the record's path in it;
