@@ -1,25 +1,39 @@
 // SPDX-License-Identifier: MIT
 // Broken-copy tests for scripts/validate.mjs: copy the repository's cases, checklist and scripts
 // into .test-tmp/ (git-ignored), break one thing per test, and check the validator's exit code.
-// Usage: node scripts/test-validate.mjs   (exit 1 when a test fails; .test-tmp/ is removed)
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+// Usage: node scripts/test-validate.mjs [--jobs N]   (exit 1 when a test fails; .test-tmp/ is removed)
+// The tests run in N worker processes, by default three quarters of the processors, 16 at most; --jobs 1 runs them
+// one after the other. This process registers the tests, hands their numbers out one at a time and prints the results
+// in the order of this file; each worker loads this same file (--worker) and runs the numbers it is given.
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { once } from 'node:events';
+import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { fork, spawnSync } from 'node:child_process';
 import { ROOT, parseCase, expectedEra, eraText, LOG, logEntries, modelFamily, parseChanges, byteSize } from './lib.mjs';
 
 const TMP = join(ROOT, '.test-tmp');
+const [flag, value, ...rest] = process.argv.slice(2);
+const WORKER = flag === '--worker';
+if (!WORKER && flag !== undefined && (flag !== '--jobs' || !/^[1-9]\d*$/.test(value ?? '') || rest.length)) {
+  console.error('Usage: node scripts/test-validate.mjs [--jobs N]   (N: 1 or more)');
+  process.exit(2);
+}
+const JOBS = flag === '--jobs' ? Number(value) : Math.min(16, Math.max(1, Math.floor(availableParallelism() * 0.75)));
+const RUN = WORKER ? value : join(TMP, `run-${process.pid}`); // one folder per run, so two runs never share one
 const PARTS = ['scripts', 'cases', 'lessons', 'checklist.md', 'pitfalls.md', 'NOTICE.md', 'index.md', 'llms.txt', 'llms-full.txt',
   'README.md', 'CONTRIBUTING.md', 'docs', 'changes', 'LICENSE-CONTENT.md', '.github', 'lychee.toml', 'log.md', 'AGENTS.md',
   'guide', 'corrections.md'];
 const ONEPW = '2026-04-20-1password-monolith-refactor.md';
 const INTEL = '2026-08-24-intel-ideas-c-to-rust.md';
 const BUN = '2026-07-08-bun-zig-to-rust.md';
-let n = 0;
+const tests = [];
 const failed = [];
 
 // A fresh copy of the repository; returns its root.
-function copy() {
-  const dir = join(TMP, String(++n));
+function copy(name) {
+  const dir = join(RUN, name);
   for (const p of PARTS) if (existsSync(join(ROOT, p))) cpSync(join(ROOT, p), join(dir, p), { recursive: true });
   return dir;
 }
@@ -32,20 +46,75 @@ const node = (dir, script, args) => spawnSync(process.execPath, [join(dir, 'scri
 const run = (dir, args = []) => node(dir, 'validate.mjs', args);
 // expect: 0 (valid), 1 (problems), 2 (usage); `want` (a string, or a list of them) must appear in the output when given.
 // `script` runs another script than validate.mjs (build.mjs for the --check tests).
+// It only registers the test; a worker runs it.
 function test(name, expect, setup, args, want, script = 'validate.mjs') {
-  const dir = copy();
+  tests.push({ name, expect, setup, args, want, script });
+}
+// Runs test number i in its own copy; returns its line, and the reason when it failed.
+function runTest(i) {
+  const { name, expect, setup, args, want, script } = tests[i];
+  const dir = copy(String(i + 1));
   let r;
-  try { r = node(dir, script, setup(dir) || args || []); } catch (e) { failed.push(`${name}: ${e.message}`); return; }
+  try { r = node(dir, script, setup(dir) || args || []); } catch (e) {
+    return { line: `FAIL ${name} (setup)`, failure: `${name}: ${e.message}` };
+  }
   const out = r.stdout + r.stderr;
   const ok = r.status === expect && (!want || [want].flat().every(w => out.includes(w)));
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} (exit ${r.status})`);
-  if (!ok) failed.push(`${name}: wanted exit ${expect}${want ? ` with "${want}"` : ''}, got ${r.status}\n${out}`);
+  return { line: `${ok ? 'ok  ' : 'FAIL'} ${name} (exit ${r.status})`,
+    failure: ok ? null : `${name}: wanted exit ${expect}${want ? ` with "${want}"` : ''}, got ${r.status}\n${out}` };
+}
+// Runs every registered test in `jobs` workers; resolves when all workers have ended. A worker that dies fails the
+// run, as does a test left without a result, so a crash never reads as a pass.
+function runAll(jobs) {
+  const results = [];
+  let next = 0, printed = 0, live = Math.min(jobs, tests.length);
+  return new Promise(resolve => {
+    const start = () => {
+      const child = fork(fileURLToPath(import.meta.url), ['--worker', RUN], { stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+      let current = null, finished = false, ended = false, errors = '';
+      child.stderr.setEncoding('utf8').on('data', d => { errors += d; });
+      const give = () => {
+        if (next < tests.length) child.send(current = next++);
+        else { current = null; finished = true; child.disconnect(); }
+      };
+      const end = how => {
+        if (ended) return;
+        ended = true;
+        if (!finished || how !== 'exit code 0') {
+          failed.push(`a worker died (${how}) ${current === null ? 'outside a test' : `while running "${tests[current].name}"`}\n${errors}`);
+        }
+        if (--live) return;
+        const missing = tests.filter((_, i) => !results[i]).map(t => t.name);
+        if (missing.length) failed.push(`${missing.length} test(s) gave no result:\n${missing.join('\n')}`);
+        for (const r of results.slice(printed)) if (r) console.log(r.line); // those after a gap a dead worker left
+        resolve(results.filter(Boolean).length);
+      };
+      child.on('message', r => {
+        if (ended) return;
+        if (r.ready) return give();
+        results[current] = r;
+        if (r.failure) failed.push(r.failure);
+        while (results[printed]) console.log(results[printed++].line);
+        give();
+      });
+      child.on('error', e => end(e.message));
+      // Not the child's own 'close' event: after a disconnect() in a message handler, Node 22 never sends it.
+      const closed = once(child.stderr, 'close');
+      child.on('exit', (code, signal) => closed.then(() => end(signal ? `signal ${signal}` : `exit code ${code}`)));
+    };
+    for (let k = live; k > 0; k--) start();
+  });
+}
+// Removes the folders of runs that ended without cleaning up (a killed process); a live run keeps its own.
+function removeDeadRuns() {
+  for (const name of existsSync(TMP) ? readdirSync(TMP) : []) {
+    const pid = name.match(/^run-(\d+)$/)?.[1];
+    try { if (pid) { process.kill(Number(pid), 0); continue; } } catch (e) { if (e.code !== 'ESRCH') continue; }
+    rmSync(join(TMP, name), { recursive: true, force: true });
+  }
 }
 const caseFile = (dir, f) => join(dir, 'cases', f);
 const sourceOf = (dir, f) => readFileSync(caseFile(dir, f), 'utf8').match(/^source_url: (\S+)/m)[1];
-
-rmSync(TMP, { recursive: true, force: true });
-mkdirSync(TMP, { recursive: true });
 
 test('baseline copy is valid', 0, () => {});
 
@@ -754,6 +823,25 @@ test('without a correction entry README carries no rerun notice', 0, d => {
 test('pitfalls broken link fails', 1,
   d => edit(join(d, 'pitfalls.md'), '[Intel]: cases/2026-08-24-intel-ideas-c-to-rust.md', '[Intel]: cases/2026-08-24-intel-gone.md'), null, 'pitfalls.md: broken link');
 
-rmSync(TMP, { recursive: true, force: true });
-if (failed.length) { console.error(`\n${failed.length} test(s) failed:\n` + failed.join('\n\n')); process.exit(1); }
-console.log(`\nall ${n} tests passed`);
+if (WORKER) {
+  process.on('message', i => {
+    const result = runTest(i);
+    try { rmSync(join(RUN, String(i + 1)), { recursive: true, force: true }); } catch { /* a locked file: the end of the run removes it */ }
+    process.send(result);
+  });
+  process.send({ ready: true });
+} else {
+  removeDeadRuns();
+  rmSync(RUN, { recursive: true, force: true }); // a killed run may have had this process id
+  mkdirSync(RUN, { recursive: true });
+  let ran = 0;
+  try {
+    ran = await runAll(JOBS);
+    if (failed.length) console.error(`\n${failed.length} failure(s):\n` + failed.join('\n\n'));
+  } finally {
+    rmSync(RUN, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    try { rmdirSync(TMP); } catch { /* another run still uses it */ }
+  }
+  console.log(failed.length ? `\nFAILED: ${ran} of ${tests.length} tests ran` : `\nall ${ran} tests passed`);
+  process.exitCode = failed.length ? 1 : 0;
+}
